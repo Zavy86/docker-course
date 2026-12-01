@@ -12,12 +12,12 @@ So how does Compose know which containers belong specifically to that stack?
 
 Let's say we want to keep two instances of the same application open: one for development and one for testing.
 
-Both will have a service called `web`, we don't need to come up with a different name for each service. Instead, we
-can assign a different name to the entire **project**.
+Both will have a service called `web`, we don't need to come up with a different name for each service. Instead, we can
+assign a different name to the entire **project**.
 
-The project is the grouping that Docker Compose uses to identify and manage the resources for a particular instance
-of the stack. The `compose.yaml` file describes what to create, while the project name distinguishes one execution
-from others.
+The project is the grouping that Docker Compose uses to identify and manage the resources for a particular instance of
+the stack. The `compose.yaml` file describes what to create, while the project name distinguishes one execution from
+others.
 
 Let's see it in practice.
 
@@ -46,8 +46,8 @@ services:
         host_ip: 0.0.0.0
 ```
 
-It's still our Nginx. This time we're indicating the container's port `80`, but we let Docker choose a free port on
-the host.
+It's still our Nginx. This time we're indicating the container's port `80`, but we let Docker choose a free port on the
+host.
 
 Let's start the two project instances:
 
@@ -68,10 +68,10 @@ $ docker compose -p green up -d
  ✔ Container green-web-1  Started                                                                                   0.2s
 ```
 
-The `-p` option allows us to choose the name of the project, by the way. With the default settings, we'll see names
-like `blue-web-1` and `green-web-1` (project-service-container).
+The `-p` option allows us to choose the name of the project, by the way. With the default settings, we'll see names like
+`blue-web-1` and `green-web-1` (project-service-container).
 
-The default networks are also distinct: `blue_default` and `green_default`. If we declared a volume named `data`,
+The default networks are also distinct: `blue_default` and `green_default`. If we declared a volume named `data`, 
 without customizing its name, we would similarly have `blue_data` and `green_data`.
 
 If we ran the `ps` command now, Compose wouldn't find any active stacks in the current directory.
@@ -106,13 +106,13 @@ $ docker compose -p green port web 80
 
 If we open these two URLs in the browser, we'll see the same pages, but served by two different containers.
 
-Obviously, the actual ports depend on the machine; on yours, they might be different and can also change after
-recreating the containers.
+Obviously, the actual ports depend on the machine, on yours they might be different and can also change after recreating
+the containers.
 
 ***
 
-Although container names can help us spot them in the list, if we like working with scripts, Compose also provides
-handy _labels_, which are metadata about various resources.
+Although container names can help us spot them in the list, if we like working with scripts, Compose also provides handy
+_labels_, which are metadata about various resources.
 
 With example containers using the command:
 
@@ -191,8 +191,8 @@ $ docker compose -p blue start
  ✔ Container blue-web-1 Started                                                                                     0.2s
 ```
 
-The same rule applies to `logs`, `restart`, and `down`. If we launch a stack with the `up` command and specify a
-project name manually, we'll always need to continue using that name to interact with it.
+The same rule applies to `logs`, `restart`, and `down`. If we launch a stack with the `up` command and specify a project
+name manually, we'll always need to continue using that name to interact with it.
 
 If we omit the `-p` parameter, Compose might show us an empty stack:
 
@@ -224,11 +224,11 @@ We'll see that both projects are still active, but Compose didn't know which sta
 > - explicit project name
 > - directory default
 
-Besides using `-p`, we can set the project name in `compose.yaml` or specify it through an environment variable.
-That way we don't have to remember to pass `-p` with every command.
+Besides using `-p`, we can set the project name in `compose.yaml` or specify it through an environment variable. That
+way we don't have to remember to pass `-p` with every command.
 
-The priority Docker Compose uses to determine the project name is first the command-line option, then the
-environment variable, followed by the name assigned within the file, and lastly the name of the project directory.
+The priority Docker Compose uses to determine the project name is first the command-line option, then the environment
+variable, followed by the name assigned within the file, and lastly the name of the project directory.
 
 ***
 
@@ -240,8 +240,8 @@ name: demo
 
 Let's remember in these cases to use simple names with lowercase letters, numbers, or dashes to avoid issues.
 
-Changing the project name doesn't rename or migrate the previous stack if we launch it again with the new name. If
-we run something like:
+Changing the project name doesn't rename or migrate the previous stack if we launch it again with the new name. If we
+run something like:
 
 ```shell
 $ docker compose up -d
@@ -262,8 +262,8 @@ We'll look at a third project called `demo`, with its own network and containers
 > - avoid fixed container names
 > - isolation has boundaries
 
-If you remember, in the `compose.yaml` file configuration, we didn't specify which port on the host to use for the
-`web` service. Instead, we only exposed port `80` of the container.
+If you remember, in the `compose.yaml` file configuration, we didn't specify which port on the host to use for the `web`
+service. Instead, we only exposed port `80` of the container.
 
 ```yaml
 services:
@@ -274,12 +274,12 @@ services:
         host_ip: 0.0.0.0
 ```
 
-In this example, it was intentional because if we had specified a fixed port, like `"8080:80"`, when we tried to
-launch the second instance of the project, it wouldn't have worked since port `8080` would already be in use by the
-first project.
+In this example, it was intentional because if we had specified a fixed port, like `"8080:80"`, when we tried to launch
+the second instance of the project, it wouldn't have worked since port `8080` would already be in use by the first
+project.
 
-Two containers can't occupy the same combination of address, port, and protocol simultaneously, even if they belong
-to different projects, because they are sharing the host's resources.
+Two containers can't occupy the same combination of address, port, and protocol simultaneously, even if they belong to
+different projects, because they are sharing the host's resources.
 
 Another obstacle could be the `container_name` option, which allows us to assign a fixed name to the container that
 Compose will create. In this case, the second project copy would try to reuse it, resulting in an error. This also
@@ -311,21 +311,21 @@ And even the person controlling the Docker daemon can intervene in both.
 > - shared reverse proxy
 > - explicit network ownership
 
-Now let's think about a host where we want to run multiple independent applications, each with its own lifecycle,
-but all accessible through the host's `80` or `443` port.
+Now let's think about a host where we want to run multiple independent applications, each with its own lifecycle, but
+all accessible through the host's `80` or `443` port.
 
-In these situations, a reverse proxy can route requests to the right containers. That way we can avoid publishing a
-port for every service and prevent _race conditions_ when services compete for host ports.
+In these situations, a reverse proxy can route requests to the right containers. That way we can avoid publishing a port
+for every service and prevent _race conditions_ when services compete for host ports.
 
-In these cases, it's best to run the reverse proxy in a separate project with its own "public" network, and then
-connect all the services we want to make accessible from the outside to that network.
+In these cases, it's best to run the reverse proxy in a separate project with its own "public" network, and then connect
+all the services we want to make accessible from the outside to that network.
 
 ***
 
-In this simple example, we won't see a real reverse proxy in action, but let's first see how to set up a network
-that is shareable by the projects.
+In this simple example, we won't see a real reverse proxy in action, but let's first see how to set up a network that is
+shareable by the projects.
 
-First, let's stop and remove the `demo` project so we can also delete its default network before we change the
+First, let's stop and remove the `demo` project so we can also delete its default network before we change the 
 configuration.
 
 ```shell
@@ -366,8 +366,8 @@ services:
       - ingress
 ```
 
-In the `web` service, we're telling it to use the `ingress` network, while at the top level, we've added a new
-`networks` section where we declare the `ingress` network as external, using the name we created earlier.
+In the `web` service, we're telling it to use the `ingress` network, while at the top level we've added a new `networks`
+section where we declare the `ingress` network as external, using the name we created earlier.
 
 Restart the project with:
 
@@ -408,13 +408,13 @@ As we can see, the container `demo-web-1` has been correctly connected to the ne
 
 The reverse proxy project will then declare the same external network and will need to reserve ports `80` and `443`.
 
-We'll then point our DNS records there, and the proxy can route requests to the correct containers without them
-having to expose their ports.
+We'll then point our DNS records there, and the proxy can route requests to the correct containers without them having
+to expose their ports.
 
-In this case, the shared network remains under the responsibility of whoever manages the infrastructure.
-Alternatively, we could have declared the network within the reverse proxy project to have Compose create it, but in
-that case, the reverse proxy project would have needed to be started before all the others. I always prefer to
-create the network manually.
+In this case, the shared network remains under the responsibility of whoever manages the infrastructure. Alternatively, 
+we could have declared the network within the reverse proxy project to have Compose create it, but in that case, the
+reverse proxy project would have needed to be started before all the others. I always prefer to create the network
+manually.
 
 ***
 

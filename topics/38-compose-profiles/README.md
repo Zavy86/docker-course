@@ -56,9 +56,9 @@ We can see that the `web` service doesn't have any profile assigned, so it's par
 
 While the `debug` and `info` services belong to the `debug` profile.
 
-The service name and the profile name match for one of the services, but they are two separate things. A profile is
-just a simple label that you can use to group multiple services together. You don't need to have a service with the
-same name.
+The service name and the profile name match for one of the services, but they are two separate things. A profile is just
+a simple label that you can use to group multiple services together. You don't need to have a service with the same
+name.
 
 The `debug` service, with the `sleep` command running, stays up so we can run commands inside it.
 
@@ -187,12 +187,12 @@ If everything goes well, we'll receive the HTML of the page.
 
 ***
 
-In more complex cases, we might need to select multiple profiles simultaneously. In those cases, we can simply
-repeat the `--profile` flag multiple times, for example, `--profile debug --profile tools`. Alternatively, we can
-set the environment variable `COMPOSE_PROFILES=debug,tools` directly in the console or in a `.env` file.
+In more complex cases, we might need to select multiple profiles simultaneously. In those cases, we can simply repeat
+the `--profile` flag multiple times, for example, `--profile debug --profile tools`. Alternatively, we can set the
+environment variable `COMPOSE_PROFILES=debug,tools` directly in the console or in a `.env` file.
 
-A service can also belong to several profiles. We list them in the array in the Compose file. The service starts
-when **at least one** of those profiles is active, so we don't have to enable both.
+A service can also belong to several profiles. We list them in the array in the Compose file. The service starts when
+**at least one** of those profiles is active, so we don't have to enable both.
 
 Now let's stop the stack with:
 
@@ -261,16 +261,16 @@ $ docker compose --profile "*" down
 > - validate each combination
 > - avoid hidden dependencies
 
-In our example, the direction of the dependency is intentional. The optional `debug` tool requires `web`, not the
-other way around. An essential service shouldn't depend on a tool that is typically disabled.
+In our example, the direction of the dependency is intentional. The optional `debug` tool requires `web`, not the other
+way around. An essential service shouldn't depend on a tool that is typically disabled.
 
-When a dependency involves services assigned to different profiles, activating a profile doesn't automatically
-activate the others. Compose only selects the services included in the requested combination, so the configuration
-can become invalid if a dependency remains excluded.
+When a dependency involves services assigned to different profiles, activating a profile doesn't automatically activate
+the others. Compose only selects the services included in the requested combination, so the configuration can become
+invalid if a dependency remains excluded.
 
-In these cases, we need to explicitly define the correct combination, enable the profile that contains the
-dependency, or assign related services to a common profile, or leave the service without a profile if it needs to be
-always available.
+In these cases, we need to explicitly define the correct combination, enable the profile that contains the dependency,
+or assign related services to a common profile, or leave the service without a profile if it needs to be always
+available.
 
 ***
 
@@ -280,9 +280,9 @@ always available.
 > - keep project identity explicit
 > - stop tools explicitly
 
-Profiles act on the selection of services to include and not on the main sections of the configuration like
-networks, volumes, configs, and secrets. A profile doesn't change the image, port, or variables of a service; it
-only decides whether to include the service or not in the selection.
+Profiles act on the selection of services to include and not on the main sections of the configuration like networks,
+volumes, configs, and secrets. A profile doesn't change the image, port, or variables of a service; it only decides
+whether to include the service or not in the selection.
 
 This means we shouldn't treat them as separate environments. A profile named `debug`, `tools`, or `admin` enables
 additional services, but it doesn't automatically transform the stack into a different configuration.
@@ -294,9 +294,9 @@ The identity of the project remains the same, with the same project name, Compos
 containers, the same networks, and the same volumes. Activating or deactivating a profile doesn't create a separate
 boundary, doesn't isolate data, and doesn't add special protections.
 
-Finally, remember that restarting the stack without specifying a profile doesn't automatically shut down the
-optional containers that are already running. Profiles control which services are selected by the current command,
-they're not an automatic cleanup system.
+Finally, remember that restarting the stack without specifying a profile doesn't automatically shut down the optional
+containers that are already running. Profiles control which services are selected by the current command, they're not an
+automatic cleanup system.
 
 If we've started temporary tools, we need to stop them explicitly when we don't need them anymore.
 

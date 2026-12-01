@@ -6,18 +6,18 @@
 > - independent copy
 > - verified recovery
 
-If we needed to recover data due to an application error, simply restarting the single app or the entire stack might
-not be enough. The volume could still be present and the new service could start up regularly, but the data we need
-might no longer be available. Without a separate copy of the data, an application that was working just fine a
-moment ago could become unusable.
+If we needed to recover data due to an application error, simply restarting the single app or the entire stack might not
+be enough. The volume could still be present and the new service could start up regularly, but the data we need might no
+longer be available. Without a separate copy of the data, an application that was working just fine a moment ago could
+become unusable.
 
-To prepare for a situation like this, we'd need to back up the data in a consistent state and choose where to store
-the backup based on what we want to protect against. A volume keeps the data when we recreate a container. A backup
-gives us a copy we can use if the original data is lost or damaged.
+To prepare for a situation like this, we'd need to back up the data in a consistent state and choose where to store the
+backup based on what we want to protect against. A volume keeps the data when we recreate a container. A backup gives us
+a copy we can use if the original data is lost or damaged.
 
-Creating a backup, however, doesn't guarantee that we can restore the entire service. We also need to try restoring
-it and verify that the application actually works with the recovered data, so we know the process and any potential
-issues before we really need to use it.
+Creating a backup, however, doesn't guarantee that we can restore the entire service. We also need to try restoring it
+and verify that the application actually works with the recovered data, so we know the process and any potential issues
+before we really need to use it.
 
 ***
 
@@ -57,13 +57,13 @@ services:
 
 The stack includes two services based on the `busybox` image. The first one runs the HTTP server on port `8080` and
 serves the files from the `/data` directory. The `/data` directory is linked to the volume `app-data`, where we will
-store the application's data. This way, the data will remain available even when we remove the container to recreate
-it. To perform a backup, we need to copy these data to a separate location outside the volume.
+store the application's data. This way, the data will remain available even when we remove the container to recreate it.
+To perform a backup, we need to copy these data to a separate location outside the volume.
 
-The `tools` service will allow us to perform backup and restore operations by mounting the same volume at `/data`.
-It's associated with the `tools` profile, so it won't start automatically with the default stack, but we can call it
-when we need to. Additionally, a bind mount links the local directory `./backups` to `/backup` inside the container,
-so the archives created will stay on the computer even after the container and volume are removed.
+The `tools` service will allow us to perform backup and restore operations by mounting the same volume at `/data`. It's
+associated with the `tools` profile, so it won't start automatically with the default stack, but we can call it when we
+need to. Additionally, a bind mount links the local directory `./backups` to `/backup` inside the container, so the
+archives created will stay on the computer even after the container and volume are removed.
 
 We'll use two different projects, `demo-production` and `demo-restore`, to keep them separate:
 
@@ -98,9 +98,9 @@ data to preserve
 
 ***
 
-For this test, let's go with the simplest method: we'll just stop the application while we copy the volume data (in
-a real system, we'd need to stop or coordinate all processes that write or read those data, including workers and
-any external jobs).
+For this test, let's go with the simplest method: we'll just stop the application while we copy the volume data (in a
+real system, we'd need to stop or coordinate all processes that write or read those data, including workers and any
+external jobs).
 
 ```shell
 $ docker compose -p demo-production stop app
@@ -142,9 +142,9 @@ $ docker compose -p demo-production start app
  ✔ Container demo-production-app-1 Started                                                                          0.1s
 ```
 
-Let's be mindful of what we're backing up and where we store these backups. In this small example, the archive
-contains just one HTML file, but actual backups can include secrets and personal data. So, we should choose
-restrictive permissions. If needed, we can encrypt them and pick the most appropriate storage to keep them in.
+Let's be mindful of what we're backing up and where we store these backups. In this small example, the archive contains
+just one HTML file, but actual backups can include secrets and personal data. So, we should choose restrictive
+permissions. If needed, we can encrypt them and pick the most appropriate storage to keep them in.
 
 ***
 
@@ -272,21 +272,20 @@ $ docker compose -p demo-production down
 > - test version compatibility
 > - coordinate related data
 
-The procedure we just went through is good for our example files, but if the data belongs to a database, we need to
-be a bit more careful. If we were to copy with `tar` the directory of a running database, the files could change
-during the read process, and we'd end up with data from different points in time. The archive might be created
-without errors, but it would be unusable when restoring.
+The procedure we just went through is good for our example files, but if the data belongs to a database, we need to be a
+bit more careful. If we were to copy with `tar` the directory of a running database, the files could change during the
+read process, and we'd end up with data from different points in time. The archive might be created without errors, but
+it would be unusable when restoring.
 
 For PostgreSQL, MySQL, or other databases, it's best to use one of the backup tools provided by the product.
 
 We can rely on a logical backup, like a data dump, or a physical file copy. In both cases, we follow the documented
-procedure. Even if we shut down the database properly, we must still meet the required conditions for the copy and
-check the version compatibility, and when necessary, the architecture.
+procedure. Even if we shut down the database properly, we must still meet the required conditions for the copy and check
+the version compatibility, and when necessary, the architecture.
 
 We also need to consider any linked files related to the database data. If a record in a table refers to a document
-uploaded by the user, simply restoring the record won't give us the document too. The backup must include both,
-keeping them consistent with each other, otherwise the application might start normally but end up with some missing
-content.
+uploaded by the user, simply restoring the record won't give us the document too. The backup must include both, keeping
+them consistent with each other, otherwise the application might start normally but end up with some missing content.
 
 ***
 
@@ -302,14 +301,13 @@ delete the last valid copy before verifying another one.
 
 A useful reference is the
 [3-2-1 Backup Rule](https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf). It recommends
-keeping at least three copies of your data, including the original plus two backups, on two different types of
-media, with at least one copy stored in a location separate from where the original system is located. This last
-part is crucial for protecting against events that involve an entire operational site, like a fire or theft.
+keeping at least three copies of your data, including the original plus two backups, on two different types of media,
+with at least one copy stored in a location separate from where the original system is located. This last part is
+crucial for protecting against events that involve an entire operational site, like a fire or theft.
 
-We also back up Compose files, configuration, image references, instructions, secrets, and any necessary keys.
-Secrets and encryption keys should be protected and recoverable separately, not just left on the machine we're
-trying to rebuild. Otherwise, we might end up with all the backups available but without the keys needed to restore
-them.
+We also back up Compose files, configuration, image references, instructions, secrets, and any necessary keys. Secrets
+and encryption keys should be protected and recoverable separately, not just left on the machine we're trying to
+rebuild. Otherwise, we might end up with all the backups available but without the keys needed to restore them.
 
 And let's remember that only by testing a backup restore can we be sure which steps are needed and how much time it
 might take to get back up and running. We shouldn't underestimate this aspect.
@@ -318,7 +316,9 @@ might take to get back up and running. We shouldn't underestimate this aspect.
 
 > Resources
 >
-> - [Back up and restore Docker volumes](https://docs.docker.com/engine/storage/volumes/#back-up-restore-or-migrate-data-volumes)
+> - [Back up and restore Docker volumes][volume-backup]
 > - [busybox](https://hub.docker.com/_/busybox)
+
+[volume-backup]: https://docs.docker.com/engine/storage/volumes/#back-up-restore-or-migrate-data-volumes
 
 [Continue](../54-private-registry/README.md) to the next chapter.

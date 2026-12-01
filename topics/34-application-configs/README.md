@@ -7,15 +7,15 @@
 > - files instead of variables
 
 If we were to deploy the same application in multiple environments, we might need a different configuration for each
-one. If the application reads settings from a file and we include that file in the image, we'd end up with a
-different image for each configuration.
+one. If the application reads settings from a file and we include that file in the image, we'd end up with a different
+image for each configuration.
 
-This would force us to rebuild the image every time we change a setting, even if the application hasn't changed.
-Since the config and the app can change at different times, it's better to be able to update them separately.
+This would force us to rebuild the image every time we change a setting, even if the application hasn't changed. Since
+the config and the app can change at different times, it's better to be able to update them separately.
 
-With Compose, we can keep the configuration file separate from the image and specify which service to provide it to.
-When we start the service, the application finds the file in the path where it expects to read it. This way, we can
-use the same image in multiple environments and choose the most suitable configuration for each one.
+With Compose, we can keep the configuration file separate from the image and specify which service to provide it to. 
+When we start the service, the application finds the file in the path where it expects to read it. This way, we can use
+the same image in multiple environments and choose the most suitable configuration for each one.
 
 ***
 
@@ -45,8 +45,8 @@ server {
 
 In this case, we're not dealing with `YAML`, but with Nginx's syntax.
 
-We're asking it to listen on port `80` and respond with a specific phrase, instead of showing the classic welcome
-page. For this simple test, we don't need to know any other specific Nginx directives.
+We're asking it to listen on port `80` and respond with a specific phrase, instead of showing the classic welcome page.
+For this simple test, we don't need to know any other specific Nginx directives.
 
 In the same directory, you'll also find the `compose.yaml` file:
 
@@ -67,19 +67,19 @@ services:
 
 We can see the `configs` entry appear in two places, each with a different job.
 
-At the top section, on the same level as `services`, we're declaring a configuration called `web_config` and
-specifying the file to use (the path is always relative to our Compose file).
+At the top section, on the same level as `services`, we're declaring a configuration called `web_config` and specifying
+the file to use (the path is always relative to our Compose file).
 
 Inside the `web` section, instead in the `configs` map, we assign that configuration to the service.
 
-With `source`, we choose which configuration to apply (not the file path), and in `target`, we set the path where
-the file will be "mounted" inside the container. In this case, we've chosen one of the files that Nginx reads at
-startup to load its own configuration.
+With `source`, we choose which configuration to apply (not the file path), and in `target`, we set the path where the
+file will be "mounted" inside the container. In this case, we've chosen one of the files that Nginx reads at startup to
+load its own configuration.
 
 This mount doesn't overwrite the existing file in the image; it simply hides it without modifying it.
 
-If we added a second Nginx service based on the same image, it wouldn't automatically get the file from `web_config`
-but would read the standard version of the file that's present in the image.
+If we added a second Nginx service based on the same image, it wouldn't automatically get the file from `web_config` but
+would read the standard version of the file that's present in the image.
 
 Now let's test the configuration using the `-t` parameter of Nginx:
 
@@ -168,9 +168,9 @@ $ docker compose down
 
 How do we choose between the options we've seen in these chapters?
 
-I usually go with `environments` if the application accepts a simple variable, like a log level or a single
-parameter. If the app reads a structured file, `configs` makes it clear that we're providing configuration and
-allows us to write a more comfortable configuration file.
+I usually go with `environments` if the application accepts a simple variable, like a log level or a single parameter.
+If the app reads a structured file, `configs` makes it clear that we're providing configuration and allows us to write a
+more comfortable configuration file.
 
 Instead, if I want to share an entire source directory or other host files, I use a bind mount. This lets me share
 everything and keep the files synchronized in both directions with a single command.
@@ -190,8 +190,8 @@ volumes:
 > - implementation limits
 > - configuration is not a secret
 
-The full syntax of the mapping also includes `uid`, `gid`, and `mode`, which correspond to the owner, group, and
-file permissions.
+The full syntax of the mapping also includes `uid`, `gid`, and `mode`, which correspond to the owner, group, and file
+permissions.
 
 We always check the permissions of the source compared to the user reading the file in the container to resolve any
 access issues.

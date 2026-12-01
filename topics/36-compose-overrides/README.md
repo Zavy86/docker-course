@@ -8,20 +8,20 @@
 
 If we were to use the same stack in different environments, we'd likely need to adapt part of the configuration
 depending on where we're deploying it. We could start by making a copy of our existing configuration for each
-environment and then tweak what's necessary. At first, this would be a simple way to get what we need, especially if
-the differences are minimal.
+environment and then tweak what's necessary. At first, this would be a simple way to get what we need, especially if the
+differences are minimal.
 
-The problem would arise if we needed to change something that applies to all environments. In that case, we'd have
-to make the same modification in every copy, taking into account the specific settings we've added meanwhile. If we
-forget to update one, the stack in that environment would continue to use the old configuration, and over time, it
-would become harder to understand which changes we introduced intentionally.
+The problem would arise if we needed to change something that applies to all environments. In that case, we'd have to
+make the same modification in every copy, taking into account the specific settings we've added meanwhile. If we forget
+to update one, the stack in that environment would continue to use the old configuration, and over time, it would become
+harder to understand which changes we introduced intentionally.
 
 With Compose, we can gather everything that all environments have in common in a base file and use override files to
-describe only the differences. When something changes that affects all environments, we just need to update the
-shared file. This way, every environment starts from the same, up-to-date base.
+describe only the differences. When something changes that affects all environments, we just need to update the shared
+file. This way, every environment starts from the same, up-to-date base.
 
-When we choose the environment in which to start the stack, Compose reads the base and any override files we
-indicate, and combines them into a single configuration that Compose will use to start the stack.
+When we choose the environment in which to start the stack, Compose reads the base and any override files we indicate,
+and combines them into a single configuration that Compose will use to start the stack.
 
 ***
 
@@ -48,8 +48,8 @@ services:
       COLOR: "blue"
 ```
 
-The two environment variables will help us observe the result of the merge. They are just for demonstration and
-don't change Nginx's behavior. Also, as you can see in the base configuration, we haven't published any ports.
+The two environment variables will help us observe the result of the merge. They are just for demonstration and don't
+change Nginx's behavior. Also, as you can see in the base configuration, we haven't published any ports.
 
 Now let's look at the file `compose.override.yaml`:
 
@@ -88,12 +88,12 @@ networks:
     name: compose-overrides_default
 ```
 
-As we see, the service uses the `nginx` image, receives port `8080`, and has `MESSAGE` set to
-`Development environment`, while `COLOR` remains set to `blue` because it wasn't overridden; it just wasn't removed
-because it wasn't specified in the override file.
+As we see, the service uses the `nginx` image, receives port `8080`, and has `MESSAGE` set to `Development environment`,
+while `COLOR` remains set to `blue` because it wasn't overridden; it just wasn't removed because it wasn't specified in
+the override file.
 
-Let's pay attention to the fact that the service name must always be the same, in this case `web`. If we had named
-it `web-dev`, we would have added a new service without modifying the original one.
+Let's pay attention to the fact that the service name must always be the same, in this case `web`. If we had named it
+`web-dev`, we would have added a new service without modifying the original one.
 
 ***
 
@@ -142,11 +142,11 @@ We'll find port `8081`, not the development port, and the custom message for the
 
 We can pass more than two files too, and we always pay attention to the order in which we pass them.
 
-For the values that get overridden, the later file always takes precedence, but for other fields, as we'll see in
-more detail soon, the entries can combine without issues.
+For the values that get overridden, the later file always takes precedence, but for other fields, as we'll see in more
+detail soon, the entries can combine without issues.
 
-Compose overrides can be incomplete on their own, for example, in our two cases, we haven't even specified an image.
-So it needs to be validated alongside the base stack, not as if it were an independent stack.
+Compose overrides can be incomplete on their own, for example, in our two cases, we haven't even specified an image. So
+it needs to be validated alongside the base stack, not as if it were an independent stack.
 
 The command:
 
@@ -275,8 +275,8 @@ $ docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml d
  ✔ Network compose-overrides_default Removed                                                                        0.1s
 ```
 
-For `volumes`, `configs` and `secrets` mounts, Compose uses the destination path inside the container. An entry with
-the same target merges with the earlier entry, while a different target adds a mount.
+For `volumes`, `configs` and `secrets` mounts, Compose uses the destination path inside the container. An entry with the
+same target merges with the earlier entry, while a different target adds a mount.
 
 There's an important exception to the list rule: `command` and `entrypoint` are always replaced, never concatenated.
 

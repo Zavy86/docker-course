@@ -6,18 +6,18 @@
 > - keep differences visible
 > - choose one tool at a time
 
-If we had to configure several services with settings in common, it would feel natural to write those settings in
-the first service definition and then copy them into the others. At first, that might seem like a simple approach,
+If we had to configure several services with settings in common, it would feel natural to write those settings in the
+first service definition and then copy them into the others. At first, that might seem like a simple approach,
 especially if there were only a few shared settings.
 
 The issue arises when we need to change one of those settings. At that point, we'd have to find all the copies and
 update them one by one. If we missed even one, over time it would become hard to distinguish which changes were
 intentional and which were left in by accident.
 
-Instead, we can define once and for all what the services have in common and reuse it wherever needed, highlighting
-the specific settings of each service. How we do this depends on how much we want to reuse. Sometimes it will be
-enough to share a few settings, while other times it will be more useful to start from the definition of a service
-or keep an entire part of the stack in a separate file.
+Instead, we can define once and for all what the services have in common and reuse it wherever needed, highlighting the
+specific settings of each service. How we do this depends on how much we want to reuse. Sometimes it will be enough to
+share a few settings, while other times it will be more useful to start from the definition of a service or keep an
+entire part of the stack in a separate file.
 
 ***
 
@@ -51,20 +51,20 @@ services:
     command: [ "printenv", "DEMO_COLOR", "DEMO_SIZE" ]
 ```
 
-Here the `&` symbol gives a YAML value a name. This is called an **anchor**, and we can refer back to it with `*`,
-as we do here with `*shared`.
+Here the `&` symbol gives a YAML value a name. This is called an **anchor**, and we can refer back to it with `*`, as we
+do here with `*shared`.
 
 I chose the name `shared`, but you can pick any name you like, as long as there are no spaces.
 
 The `x-environment` parameter, on the other hand, is an extension field of Compose.
 
-The prefix `x-` allows us to include a fragment without declaring a service, so no container named `x-environment`
-will be created. The field itself doesn't do anything; it's the references inside `services` that use its content.
+The prefix `x-` allows us to include a fragment without declaring a service, so no container named `x-environment` will
+be created. The field itself doesn't do anything; it's the references inside `services` that use its content.
 
 Anchor and alias belong to YAML, while the prefix `x-` belongs to Compose.
 
-We can also define an anchor directly on a value within a service, but keeping it separate makes it clearer that
-these are shared settings.
+We can also define an anchor directly on a value within a service, but keeping it separate makes it clearer that these
+are shared settings.
 
 Let's check the result:
 
@@ -102,21 +102,21 @@ We can see that both commands print `blue` and `small` on two separate lines.
 > - override individual values in each service
 > - replace nested values as a whole
 
-After showing how to reuse the same block in multiple services, let's take it a step further. If one of those
-services needed a different value, we could use the shared block as a starting point and only write the setting we
-want to customize in the service's definition.
+After showing how to reuse the same block in multiple services, let's take it a step further. If one of those services
+needed a different value, we could use the shared block as a starting point and only write the setting we want to
+customize in the service's definition.
 
-This is where the YAML merge comes into play. Common settings are picked up from the shared map. If we write a key
-again in the service map, the value we wrote there applies to that key. All other settings continue to come from the
-common base, so we can update them in just one place.
+This is where the YAML merge comes into play. Common settings are picked up from the shared map. If we write a key again
+in the service map, the value we wrote there applies to that key. All other settings continue to come from the common
+base, so we can update them in just one place.
 
-The merge works on the keys at that level. If the value of a key is itself a map and we redefine it in the service,
-that entire map gets replaced.
+The merge works on the keys at that level. If the value of a key is itself a map and we redefine it in the service, that
+entire map gets replaced.
 
 ***
 
-If we wanted to change only the color of the second service, we could replace the `environment` block with this
-snippet, keeping the rest of the file unchanged:
+If we wanted to change only the color of the second service, we could replace the `environment` block with this snippet,
+keeping the rest of the file unchanged:
 
 ```yaml
   second:
@@ -127,9 +127,8 @@ snippet, keeping the rest of the file unchanged:
     command: [ "printenv", "DEMO_COLOR", "DEMO_SIZE" ]
 ```
 
-Using the double chevrons `<<`, you insert the keys for the shared map, and the value explicitly written in the
-service takes precedence and overrides it. In this case, `DEMO_COLOR` will become `red`, while `DEMO_SIZE` will
-remain `small`.
+Using the double chevrons `<<`, you insert the keys for the shared map, and the value explicitly written in the service
+takes precedence and overrides it. In this case, `DEMO_COLOR` will become `red`, while `DEMO_SIZE` will remain `small`.
 
 ```shell
 $ docker compose run --rm second
@@ -155,8 +154,8 @@ We can therefore change a value in the second service without altering those in 
 which applies only to **maps** and treats lists as integer values.
 
 Anchors are defined in the YAML document where they are declared. An anchor in one file doesn't become available in
-another file passed with `-f`. Anchors are resolved before variable interpolation, so you can use variables in
-shared values, but you can't use the variable interpolation syntax `${...}` to construct the anchor name.
+another file passed with `-f`. Anchors are resolved before variable interpolation, so you can use variables in shared
+values, but you can't use the variable interpolation syntax `${...}` to construct the anchor name.
 
 ***
 
@@ -166,13 +165,12 @@ shared values, but you can't use the variable interpolation syntax `${...}` to c
 > - customize the inherited values
 > - declare required resources
 
-If we were to reuse almost all the configuration of a service, we could gather the common settings into multiple
-shared blocks. However, with many blocks to combine, it would become difficult to reconstruct the service's
-configuration.
+If we were to reuse almost all the configuration of a service, we could gather the common settings into multiple shared
+blocks. However, with many blocks to combine, it would become difficult to reconstruct the service's configuration.
 
-In this case, we can base our new service definition on an existing service, even if it's defined in a different
-file. In the new service's definition, we indicate which service to start and write the modifications we need. This
-way, we can gather all the common settings in the starting definition and immediately see what we've customized.
+In this case, we can base our new service definition on an existing service, even if it's defined in a different file.
+In the new service's definition, we indicate which service to start and write the modifications we need. This way, we
+can gather all the common settings in the starting definition and immediately see what we've customized.
 
 We still need to account for the resources that the service depends on. If the original definition references shared
 resources, we must ensure those are declared in the stack where we're reusing the configuration.
@@ -211,8 +209,7 @@ services:
       DEMO_COLOR: "green"
 ```
 
-In this case, Compose takes the configuration from `base` and combines it with the configuration for the `demo`
-service.
+In this case, Compose takes the configuration from `base` and combines it with the configuration for the `demo` service.
 
 Compose is bringing everything together, in the `environment` map it keeps `DEMO_SIZE` and updates the color.
 
@@ -232,13 +229,13 @@ We can see that the model only contains `demo`, which prints `green` and `small`
 
 While the `base` service in the external file is not added automatically to the stack.
 
-If instead we extend a service declared in the same file, that service remains part of the model and doesn't become
-an abstract model.
+If instead we extend a service declared in the same file, that service remains part of the model and doesn't become an
+abstract model.
 
 The `extends` instruction doesn't automatically import all the necessary resources.
 
-If the inherited service uses a network, a named volume, or a secret, we need to declare it in the model that uses
-it. The same goes for any other services that are required through `depends_on`.
+If the inherited service uses a network, a named volume, or a secret, we need to declare it in the model that uses it.
+The same goes for any other services that are required through `depends_on`.
 
 Let's still be very careful and try to avoid creating circular chains of extensions.
 
@@ -262,13 +259,13 @@ $ docker compose down
 > - compose complete modules
 > - avoid resource name conflicts
 
-If we were to organize a stack made up of multiple parts, we could describe all of them in the same file. However,
-over time, it would become difficult to understand which services and resources belong to each part, especially if
-we wanted to find them to make a change or reuse them in another project.
+If we were to organize a stack made up of multiple parts, we could describe all of them in the same file. However, over
+time, it would become difficult to understand which services and resources belong to each part, especially if we wanted
+to find them to make a change or reuse them in another project.
 
-So we can gather the services and resources from each part into a dedicated Compose file and specify in the main
-file which configurations we want to include. Each included file keeps its directory as a reference for relative
-paths. This way, we can keep the configuration for a part of the stack and the files it depends on all together.
+So we can gather the services and resources from each part into a dedicated Compose file and specify in the main file
+which configurations we want to include. Each included file keeps its directory as a reference for relative paths. This
+way, we can keep the configuration for a part of the stack and the files it depends on all together.
 
 When Compose brings everything together, the services and resources converge into the same project. So we need to be
 careful about the names we use in different files, to avoid conflicts when we include them in the same stack.
@@ -306,8 +303,8 @@ services:
     image: nginx
 ```
 
-In the main file, we have two parts. In the first part, another Compose file is included, while in the second part,
-a service called `web` is declared, based on the `nginx` image.
+In the main file, we have two parts. In the first part, another Compose file is included, while in the second part, a
+service called `web` is declared, based on the `nginx` image.
 
 ```shell
 $ cat tools/compose.yaml
@@ -322,8 +319,8 @@ services:
 
 In the `tools` directory file, we find a second service called `inspect`, which uses the `alpine` image.
 
-This service loads the variables from the `demo.env` file in the same directory and then runs a command that prints
-the value of the `MESSAGE` variable.
+This service loads the variables from the `demo.env` file in the same directory and then runs a command that prints the
+value of the `MESSAGE` variable.
 
 ```shell
 $ cat tools/demo.env
@@ -389,8 +386,8 @@ At the start, we'll see the logs from the `web` container followed by the messag
 
 As we can see, the path `./demo.env` is resolved from the `tools` directory, not from the main file directory.
 
-Each file included keeps its own directory reference, then its definitions enter **the same project**, so we don't
-get stacks with independent lifecycles.
+Each file included keeps its own directory reference, then its definitions enter **the same project**, so we don't get
+stacks with independent lifecycles.
 
 We hit `CTRL + C` to close and stop the stack with:
 
@@ -425,12 +422,12 @@ becomes the most suitable format.
 For variations between environments or different runs, the additional Compose files passed with the `-f` option at
 startup are still very useful.
 
-The practical rule is to choose the simplest mechanism that solves the problem without making the configuration
-harder to understand. Reusing isn't about hiding everything; it's about reducing duplication where it truly brings a
-benefit, while keeping it clear where the values come from and what the final model will look like.
+The practical rule is to choose the simplest mechanism that solves the problem without making the configuration harder
+to understand. Reusing isn't about hiding everything; it's about reducing duplication where it truly brings a benefit,
+while keeping it clear where the values come from and what the final model will look like.
 
-For that reason, every time we combine more files or more techniques, it's always a good idea to check the result
-with the command `docker compose config`, to make sure that the outcome matches your actual needs.
+For that reason, every time we combine more files or more techniques, it's always a good idea to check the result with
+the command `docker compose config`, to make sure that the outcome matches your actual needs.
 
 ***
 

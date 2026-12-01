@@ -8,11 +8,11 @@
 
 In this chapter, we'll focus on the images.
 
-We'll see how to download a ready-made image, how to build a custom image, and finally how to publish it on a
-registry so that it becomes accessible from other machines.
+We'll see how to download a ready-made image, how to build a custom image, and finally how to publish it on a registry
+so that it becomes accessible from other machines.
 
-We've already had a look at registries in the first part of this course. Compose doesn't replace them; it simply
-allows us to describe, next to each service, which image to use or how to build it.
+We've already had a look at registries in the first part of this course. Compose doesn't replace them; it simply allows
+us to describe, next to each service, which image to use or how to build it.
 
 Let's keep in mind three verbs: **build** builds, **pull** downloads, **push** publishes.
 
@@ -42,8 +42,8 @@ services:
       - "8080:80"
 ```
 
-In this example for the web service, we've chosen a variant compared to the usual Nginx image, which is based on
-Alpine Linux. This version is smaller and has fewer libraries, but most importantly, it's not present on our host.
+In this example for the web service, we've chosen a variant compared to the usual Nginx image, which is based on Alpine
+Linux. This version is smaller and has fewer libraries, but most importantly, it's not present on our host.
 
 To download the image, we use the command:
 
@@ -228,8 +228,8 @@ $ docker compose down
 
 If we needed more control and wanted to use additional parameters, we can convert `build` into a map.
 
-Let's look at a small variation of the same example. Copy this directory into the `compose-image-build-args`
-directory and modify the `Dockerfile` like this:
+Let's look at a small variation of the same example. Copy this directory into the `compose-image-build-args` directory
+and modify the `Dockerfile` like this:
 
 ```dockerfile
 FROM nginx:stable-alpine AS runtime
@@ -254,8 +254,8 @@ specifies which recipe to use, with a path relative to the context, and `target`
 present in the Dockerfile. In this case, we have only one, `runtime`, so we could omit it, but I showed it for
 completeness because it might be useful for multi-stage Dockerfiles.
 
-Finally, `args` provides values to the Dockerfile's `ARG` instructions, in this case, we'll then save that value as
-a label in the image.
+Finally, `args` provides values to the Dockerfile's `ARG` instructions, in this case, we'll then save that value as a
+label in the image.
 
 We start the stack with the command:
 
@@ -297,8 +297,8 @@ $ docker image inspect compose-image-build-args-web --format '{{ index .Config.L
 
 ***
 
-When we repeat a build multiple times, Docker can reuse the unchanged steps using its cache, as we can observe in
-the log of the last build we ran.
+When we repeat a build multiple times, Docker can reuse the unchanged steps using its cache, as we can observe in the
+log of the last build we ran.
 
 If we want to check if there's a newer version of the image specified by `FROM`, we can force it by using:
 
@@ -306,8 +306,7 @@ If we want to check if there's a newer version of the image specified by `FROM`,
 $ docker compose build --pull
 ```
 
-In this case, it will take a few extra seconds because it will pull the most recent base image before starting the
-build.
+In this case it will take a few extra seconds because it will pull the most recent base image before starting the build.
 
 If instead we want to run all the steps again without reusing the build cache, we can use:
 
@@ -317,10 +316,10 @@ $ docker compose build --no-cache
 
 In this case, as we see, the base image stays cached, but all the subsequent steps are re-executed.
 
-There are different choices: `--no-cache` on its own doesn't require a new base image. We can combine it with
-`--pull` when we need both.
+There are different choices: `--no-cache` on its own doesn't require a new base image. We can combine it with `--pull`
+when we need both.
 
-And let's not confuse `docker compose pull`, which downloads the service image, with `docker compose build --pull`,
+And let's not confuse `docker compose pull`, which downloads the service image, with `docker compose build --pull`, 
 which updates the base images during the build process.
 
 We also remove this stack with the command:
@@ -336,14 +335,14 @@ $ docker compose down
 
 ***
 
-So far, it works on our machine, but if we want to make our image available to other people, we would need to
-publish it to a registry.
+So far, it works on our machine, but if we want to make our image available to other people, we would need to publish it
+to a registry.
 
-This passage is obviously optional and requires an account and a repository where we have the permission to write.
-In this example, I'll use the classic **Docker Hub** that we've already seen in the first part of this course.
+This passage is obviously optional and requires an account and a repository where we have the permission to write. In
+this example, I'll use the classic **Docker Hub** that we've already seen in the first part of this course.
 
-Copy this directory into the `compose-image-build-push` directory and modify the `compose.yaml`, adding before the
-build section:
+Copy this directory into the `compose-image-build-push` directory and modify the `compose.yaml`, adding before the build
+section:
 
 ```yaml
 image: zavy86/compose-web:latest
@@ -406,8 +405,8 @@ $ docker compose push web
  ✔ zavy86/compose-web:latest Pushed                                                                                 7.6s
 ```
 
-At this point, if we wanted to reuse the image on another host or in a new stack, we would only need to specify the
-name of the image and no longer the `build` section or `pull_policy`:
+At this point, if we wanted to reuse the image on another host or in a new stack, we would only need to specify the name
+of the image and no longer the `build` section or `pull_policy`:
 
 ```yaml
 services:
@@ -441,7 +440,7 @@ $ docker compose down
 
 ***
 
-One last thing we need to be careful about is that the computer we build the image on and the one we run it on could
+One last thing we need to be careful about is that the computer we build the image on and the one we run it on could 
 have different architectures.
 
 A local build on AMD64 doesn't guarantee a runnable image natively on an ARM server.
@@ -530,8 +529,8 @@ $ docker compose build --builder multiarch --push web
  ✔ Image zavy86/compose-web:latest Built                                                                           19.1s
 ```
 
-Obviously, as you can see in this case, it will take much more time because the builder has to build two images and
-then push both of them to Docker Hub.
+Obviously, as you can see in this case, it will take much more time because the builder has to build two images and then
+push both of them to Docker Hub.
 
 If this passage gives you an error, you probably haven't yet configured the builder with multi-architecture support.
 Install it with the command:

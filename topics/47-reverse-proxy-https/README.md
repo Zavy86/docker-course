@@ -6,19 +6,19 @@
 > - publish proxy ports only
 > - keep internal services internal
 
-When we need to expose multiple web services on our Docker host, publishing a different port for each one means we
-have to remember addresses and ports, manage multiple access points, and deal with security for each service.
+When we need to expose multiple web services on our Docker host, publishing a different port for each one means we have
+to remember addresses and ports, manage multiple access points, and deal with security for each service.
 
-As applications grow, this configuration becomes much harder to maintain and can also expose services that shouldn't
-be directly reachable.
+As applications grow, this configuration becomes much harder to maintain and can also expose services that shouldn't be
+directly reachable.
 
 A reverse proxy is a tool that lets us use a single entry point to receive client requests and forward them to the
-correct service based on the request. It can also centrally manage the HTTPS protocol for all exposed addresses,
-while the services remain reachable on the Compose internal network without the need to publish a different host
-port for each one.
+correct service based on the request. It can also centrally manage the HTTPS protocol for all exposed addresses, while
+the services remain reachable on the Compose internal network without the need to publish a different host port for each
+one.
 
-In this chapter, we'll see how to use Caddy to reduce the number of entry points, starting with a local HTTP setup
-and then adding SSL certificates for HTTPS only after verifying the request paths.
+In this chapter, we'll see how to use Caddy to reduce the number of entry points, starting with a local HTTP setup and
+then adding SSL certificates for HTTPS only after verifying the request paths.
 
 ***
 
@@ -57,9 +57,9 @@ http://127.0.0.1 {
 
 Through the domain name we connect to, it allows us to choose a different service to point to.
 
-For this first test, we'll use two local addresses that are already available on your computer. If you're running
-these tests on a remote machine, replace `127.0.0.1` with the machine's IP address and `localhost` with the domain
-name it's associated with.
+For this first test, we'll use two local addresses that are already available on your computer. If you're running these
+tests on a remote machine, replace `127.0.0.1` with the machine's IP address and `localhost` with the domain name it's
+associated with.
 
 And an `compose.yaml` file:
 
@@ -91,12 +91,11 @@ services:
 ```
 
 As you can see, this stack defines three services. A `proxy`, which is the only one publishing a port to the host, a
-classic `nginx` that by default publishes port `80` locally, and a `busybox` with a simple HTTP server that
-publishes port `8080` locally.
+classic `nginx` that by default publishes port `80` locally, and a `busybox` with a simple HTTP server that publishes
+port `8080` locally.
 
-Regarding volumes, Caddy uses them to save any certificates, CA keys generated during startup, and the internal
-states of the proxy. These volumes are useful for avoiding recreating these data every time we update the proxy
-container.
+Regarding volumes, Caddy uses them to save any certificates, CA keys generated during startup, and the internal states
+of the proxy. These volumes are useful for avoiding recreating these data every time we update the proxy container.
 
 Without any further delay, let's launch the stack and see what happens:
 
@@ -137,8 +136,8 @@ proxy-1  | {"level":"info","ts":1794476942.8544176,"logger":"tls","msg":"cleanin
 proxy-1  | {"level":"info","ts":1794476942.8560448,"logger":"tls","msg":"finished cleaning storage units"}
 ```
 
-Now opening our browser to `http://localhost`, we'll find the Nginx welcome page. Opening `http://127.0.0.1`
-instead, we'll see the `Information service` message.
+Now opening our browser to `http://localhost`, we'll find the Nginx welcome page. Opening `http://127.0.0.1` instead,
+we'll see the `Information service` message.
 
 We can also check it from the terminal using the `curl` command:
 
@@ -154,9 +153,9 @@ Always remember to use the service name and its _internal port_, not the publish
 If we were to get a `502` error, it could be a connectivity issue. Let's check that the service name and port are
 correct, and make sure the containers have started correctly by looking at their logs.
 
-We haven't set an order of startup. For a few moments, the proxy might start before the servers, so the check will
-need to be done when everything is ready. A proxy must also handle subsequent unavailability, not just a correct
-initial sequence.
+We haven't set an order of startup. For a few moments, the proxy might start before the servers, so the check will need
+to be done when everything is ready. A proxy must also handle subsequent unavailability, not just a correct initial
+sequence.
 
 ***
 
@@ -208,12 +207,12 @@ proxy-1  | {"level":"info","ts":1794477560.1686199,"msg":"certificate installed 
 
 And as we can see, unlike before, Caddy has generated a certificate through its own local authority.
 
-The browser won't automatically trust this authority because the container doesn't install the CA certificate among
-the trusted ones on your computer. So it will report an error, the connection is encrypted, but the browser can't
-verify the server's identity through an authority it recognizes.
+The browser won't automatically trust this authority because the container doesn't install the CA certificate among the
+trusted ones on your computer. So it will report an error, the connection is encrypted, but the browser can't verify the
+server's identity through an authority it recognizes.
 
-Opening `https://localhost`, we'll see this warning. If we choose to proceed for just local testing, we'll see the
-Nginx page bypassing the certificate check.
+Opening `https://localhost`, we'll see this warning. If we choose to proceed for just local testing, we'll see the Nginx
+page bypassing the certificate check.
 
 For a test via `curl`, we add the options `-k` and `-v` to see more details:
 
@@ -325,24 +324,24 @@ $ docker compose down -v
 If we have a custom domain, we can use it instead of `localhost`. However, to reach the proxy, we first need to
 configure the DNS for the domain to point to the IP address of the machine where Docker is running.
 
-Caddy can automatically request and renew a public certificate for the domain. In the standard HTTP/TLS flow,
-besides correctly configured DNS, the proxy must be able to access the internet and receive connections on the
-public ports 80 and 443. So, we need to ensure these ports are reachable through the firewall, and if there's a
-router or NAT involved, we need to adjust the published ports in Compose to match the server configuration.
+Caddy can automatically request and renew a public certificate for the domain. In the standard HTTP/TLS flow, besides
+correctly configured DNS, the proxy must be able to access the internet and receive connections on the public ports 80
+and 443. So, we need to ensure these ports are reachable through the firewall, and if there's a router or NAT involved,
+we need to adjust the published ports in Compose to match the server configuration.
 
 If we want to use a public certificate for a service that remains private, we can consider a DNS challenge. Caddy
 verifies the domain through the DNS provider using an integration and its credentials. This path doesn't expose the
 service publicly, but it still requires a valid domain. A made-up name in the local network won't suffice to get a
 public certificate.
 
-When we check reachability, remember to also consider any potential IPv4, IPv6 records, and CGNAT, and try accessing
-it from the device that will actually use the service. Docker's DNS, however, allows containers to find names like
-`web`, but it doesn't configure name resolution in the browser or on other network devices.
+When we check reachability, remember to also consider any potential IPv4, IPv6 records, and CGNAT, and try accessing it
+from the device that will actually use the service. Docker's DNS, however, allows containers to find names like `web`,
+but it doesn't configure name resolution in the browser or on other network devices.
 
-Finally, HTTPS secures the connection and allows the client to verify the server's identity, but it doesn't
-determine who can use the application. To control access, we need to separately evaluate login, authorization, any
-potential VPN, and proxy protections. Even administrative dashboards, proxy APIs, and Docker sockets require special
-attention and shouldn't be published unless strictly necessary.
+Finally, HTTPS secures the connection and allows the client to verify the server's identity, but it doesn't determine
+who can use the application. To control access, we need to separately evaluate login, authorization, any potential VPN,
+and proxy protections. Even administrative dashboards, proxy APIs, and Docker sockets require special attention and
+shouldn't be published unless strictly necessary.
 
 ***
 
@@ -352,9 +351,8 @@ attention and shouldn't be published unless strictly necessary.
 > - proxy-facing application network
 > - original scheme and client information
 
-In the small example we just saw, all services share the project network. In an application with a database, we
-connect the proxy and the application to an ingress network, while the application and the database are on a second
-network.
+In the small example we just saw, all services share the project network. In an application with a database, we connect
+the proxy and the application to an ingress network, while the application and the database are on a second network.
 
 The database doesn't publish any ports, and the proxy shouldn't be part of the data network.
 
@@ -368,17 +366,17 @@ HTTP addresses, incorrect redirects, or inappropriate cookies. Caddy typically h
 `X-Forwarded-For` and `X-Forwarded-Proto`, but the application must be configured to take these into account.
 
 If we want to make everything more secure, we configure the application to trust only the intended proxy. If there's
-another proxy in front of Caddy, like a CDN, we also configure it to trust only the sources we know and accept,
-without blindly accepting headers from any client.
+another proxy in front of Caddy, like a CDN, we also configure it to trust only the sources we know and accept, without
+blindly accepting headers from any client.
 
-Caddy also supports _WebSockets_, which let a client and an application keep a connection open and exchange messages
-in both directions. They're useful, for example, for updating a chat without continually reloading the page. If our
-application uses WebSockets, let's check that the connection works through the proxy and stays open as long as we
-need it. Let's also check for timeouts and see what happens during an update. If the connection drops, the client
-should be able to reconnect.
+Caddy also supports _WebSockets_, which let a client and an application keep a connection open and exchange messages in
+both directions. They're useful, for example, for updating a chat without continually reloading the page. If our
+application uses WebSockets, let's check that the connection works through the proxy and stays open as long as we need
+it. Let's also check for timeouts and see what happens during an update. If the connection drops, the client should be
+able to reconnect.
 
-With a reverse proxy, we can provide a common access point for our services, handling the HTTPS connections and
-leaving those services on the internal network that don't need to be exposed directly.
+With a reverse proxy, we can provide a common access point for our services, handling the HTTPS connections and leaving
+those services on the internal network that don't need to be exposed directly.
 
 ***
 

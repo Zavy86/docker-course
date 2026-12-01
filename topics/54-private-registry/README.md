@@ -6,21 +6,20 @@
 > - build and push with Compose
 > - run the application without its sources
 
-If we were to distribute our application by sending the Dockerfile and all its sources each time, it could make
-things more complicated for whoever needs to run it. Every machine would have to rebuild the image, access the
-necessary dependencies, and redo a setup that we've already completed on our computer.
+If we were to distribute our application by sending the Dockerfile and all its sources each time, it could make things
+more complicated for whoever needs to run it. Every machine would have to rebuild the image, access the necessary
+dependencies, and redo a setup that we've already completed on our computer.
 
-To simplify this step, we could build the image once and publish it to a private registry, so that other
-installations can download the version we've prepared.
+To simplify this step, we could build the image once and publish it to a private registry, so that other installations
+can download the version we've prepared.
 
-In [chapter 32](../32-images-compose/README.md), we used Compose to publish images to Docker Hub. This time we'll
-also manage the private registry where we'll store them.
+In [chapter 32](../32-images-compose/README.md), we used Compose to publish images to Docker Hub. This time we'll also
+manage the private registry where we'll store them.
 
 In this last chapter of the second part of this course, we'll set up a small, complete environment by starting our
-registry, building a custom application, and publishing its image. Finally, we'll move into a directory that
-contains only a Compose file and use the distributed image, without having access to the Dockerfile or the sources
-to rebuild it. We'll be able to run the entire test on the same computer, using only our Docker Engine to host the
-registry as well.
+registry, building a custom application, and publishing its image. Finally, we'll move into a directory that contains
+only a Compose file and use the distributed image, without having access to the Dockerfile or the sources to rebuild it.
+We'll be able to run the entire test on the same computer, using only our Docker Engine to host the registry as well.
 
 ***
 
@@ -55,24 +54,23 @@ services:
     image: localhost:5000/compose-custom-app:1.0
 ```
 
-The stack includes two services. The first one, `registry`, uses the official image and stores the received images
-in the `/var/lib/registry` directory, which is linked to the volume `registry-data`. So, the content will remain
-available even when we stop and recreate the container, just like with the other persistent data we've encountered
-in the course.
+The stack includes two services. The first one, `registry`, uses the official image and stores the received images in
+the `/var/lib/registry` directory, which is linked to the volume `registry-data`. So, the content will remain available
+even when we stop and recreate the container, just like with the other persistent data we've encountered in the course.
 
 The mapping publishes port `5000` on the host interfaces, so the registry can be reached from other machines if the
-network and firewall allow it. For our test, we'll use `localhost` and won't configure authentication or HTTPS. For
-a shared installation, we would instead set up TLS and access control.
+network and firewall allow it. For our test, we'll use `localhost` and won't configure authentication or HTTPS. For a
+shared installation, we would instead set up TLS and access control.
 
-The second service, `app`, describes the application we'll build. `build: .` means we'll use the current directory
-as the build context, while `image` assigns the full name we'll use to publish the image. The `localhost:5000` part
+The second service, `app`, describes the application we'll build. `build: .` means we'll use the current directory as
+the build context, while `image` assigns the full name we'll use to publish the image. The `localhost:5000` part
 identifies the registry, `compose-custom-app` is the repository within it, and `1.0` is the tag.
 
 This address will be used by the tools that transfer the image, not by the Nginx process in the container.
 
-For this, we don't write `registry:5000`, because the service name would be resolvable within the Compose network,
-but it wouldn't automatically identify a registry that the daemon or builder can access. In our example, both are
-working in the local Docker environment, with a builder making the image available to the daemon.
+For this, we don't write `registry:5000`, because the service name would be resolvable within the Compose network, but
+it wouldn't automatically identify a registry that the daemon or builder can access. In our example, both are working in
+the local Docker environment, with a builder making the image available to the daemon.
 
 If we wanted to publish or download images from another computer, it would be better to use a DNS name, like
 `registry.example.com`, which is configured to point to the IP address of the host where the registry is running. We
@@ -104,9 +102,9 @@ Let's start again with Nginx and replace the default homepage with our `index.ht
 </html>
 ```
 
-It's a small static app, but it will allow us to recognize our image right away when we pull it from the registry.
-The page is copied during the build and isn't linked to the container with a bind mount, so it will be part of what
-we distribute.
+It's a small static app, but it will allow us to recognize our image right away when we pull it from the registry. The
+page is copied during the build and isn't linked to the container with a bind mount, so it will be part of what we
+distribute.
 
 The `.dockerignore` file also limits the context to the files necessary for this build:
 
@@ -116,8 +114,8 @@ The `.dockerignore` file also limits the context to the files necessary for this
 !index.html
 ```
 
-We exclude all files and only allow the Dockerfile and the page to pass through. This way, we don't send the
-directory we'll use to consume the image or any other files we might add later in the lab to the builder.
+We exclude all files and only allow the Dockerfile and the page to pass through. This way, we don't send the directory
+we'll use to consume the image or any other files we might add later in the lab to the builder.
 
 ***
 
@@ -180,11 +178,11 @@ $ docker compose build app
  ✔ Image localhost:5000/compose-custom-app:1.0 Built                                                                1.1s
 ```
 
-Compose reads the Dockerfile, builds the image, tags it as `localhost:5000/compose-custom-app:1.0`, and assigns it
-that name.
+Compose reads the Dockerfile, builds the image, tags it as `localhost:5000/compose-custom-app:1.0`, and assigns it that
+name.
 
-The fact that the registry address is in the image name doesn't mean the image has already been sent. At the end of
-the build, the result is still on our local daemon.
+The fact that the registry address is in the image name doesn't mean the image has already been sent. At the end of the
+build, the result is still on our local daemon.
 
 So let's move on to publishing:
 
@@ -196,8 +194,8 @@ $ docker compose push app
  ✔ localhost:5000/compose-custom-app:1.0 Pushed                                                                     0.7s
 ```
 
-This time, Compose uploads the image to the registry specified in the `image` field. We'll just select `app`,
-because we want to publish our application, not the image of the service that hosts the registry.
+This time, Compose uploads the image to the registry specified in the `image` field. We'll just select `app`, because we
+want to publish our application, not the image of the service that hosts the registry.
 
 The registry doesn't have a web page to browse through the images, but we can query its API to see the tags of the
 repository we just created:
@@ -244,8 +242,8 @@ services:
       - "8080:80"
 ```
 
-The service only contains the image reference and the port to publish, we don't find any `build`, or a Dockerfile,
-nor a copy of the page to mount.
+The service only contains the image reference and the port to publish, we don't find any `build`, or a Dockerfile, nor a
+copy of the page to mount.
 
 Download the image with:
 
@@ -257,8 +255,8 @@ $ docker compose pull app
  ✔ Image localhost:5000/compose-custom-app:1.0 Pulled                                                               1.3s
 ```
 
-This time, the daemon pulls it from our registry. It doesn't rebuild it, so you don't need to read the sources in
-the previous directory. Even so, the available layers can be reused without downloading them again.
+This time, the daemon pulls it from our registry. It doesn't rebuild it, so you don't need to read the sources in the
+previous directory. Even so, the available layers can be reused without downloading them again.
 
 We start the application with:
 
@@ -284,18 +282,18 @@ running it only needs to know the image reference and the configuration needed t
 > - running containers use local images
 > - publishing an image does not include volumes or secrets
 
-After downloading the image, the container uses the copy present on the daemon. Requests to our page don't go
-through the registry, which will only be used again when we need to download an image or a different version. That's
-why it makes sense to manage it as an infrastructure service with persistent storage and its own lifecycle.
+After downloading the image, the container uses the copy present on the daemon. Requests to our page don't go through
+the registry, which will only be used again when we need to download an image or a different version. That's why it
+makes sense to manage it as an infrastructure service with persistent storage and its own lifecycle.
 
 If we were to repeat this installation on another computer, `localhost:5000` would refer to that computer, not ours.
 We'd need to replace it with the address of the registry actually reachable from that machine, along with setting up
 certificates and access. In the lab, we stayed on the same host just to focus on the simplest path from building the
 image to using it, without the complications of a remote registry.
 
-Finally, let's pay attention to the command names, `docker compose push` publishes the service images, just as we
-did. However, we should still be careful that publishing doesn't transform the data from volumes or our secrets into
-content to share alongside the application. What we publish is only the image.
+Finally, let's pay attention to the command names, `docker compose push` publishes the service images, just as we did.
+However, we should still be careful that publishing doesn't transform the data from volumes or our secrets into content
+to share alongside the application. What we publish is only the image.
 
 ***
 
@@ -337,10 +335,10 @@ $ docker compose down -v
 > - see you next time
 
 With this section, we wrap up our Docker course. We started with running a container and have now covered building,
-configuring, deploying, and maintaining applications composed of multiple services. Now we can deliver a ready image
-and a configuration to run it, knowing how to observe the stack's behavior, update it, and recover its data. The
-next step will be applying these skills to our projects, choosing what we need each time and verifying that the
-result matches what we want to achieve.
+configuring, deploying, and maintaining applications composed of multiple services. Now we can deliver a ready image and
+a configuration to run it, knowing how to observe the stack's behavior, update it, and recover its data. The next step
+will be applying these skills to our projects, choosing what we need each time and verifying that the result matches
+what we want to achieve.
 
 Thanks for following this course with me. Good luck with your projects, and I'll see you in the next video!
 

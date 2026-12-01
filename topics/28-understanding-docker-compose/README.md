@@ -6,17 +6,17 @@
 > - declarative configuration
 > - repeatability
 
-In earlier chapters we learned to build images, start containers, connect them to a network and store data in
-volumes. When an application has several parts, we also need to remember how to put them together.
+In earlier chapters we learned to build images, start containers, connect them to a network and store data in volumes.
+When an application has several parts, we also need to remember how to put them together.
 
-Now imagine moving a web application along with its database. Which images would we use? Where would we keep the
-data? How could we reproduce the same setup on the new machine?
+Now imagine moving a web application along with its database. Which images would we use? Where would we keep the data?
+How could we reproduce the same setup on the new machine?
 
-**Docker Compose** lets us record those decisions in a file and manage the components of our application together.
-We call that collection of components a **stack**.
+**Docker Compose** lets us record those decisions in a file and manage the components of our application together. We
+call that collection of components a **stack**.
 
-We first used Docker Compose in [chapter 20](../20-compose-development-stack/README.md) to start a local development
-environment. At the time we only touched on how it worked.
+We first used Docker Compose in [chapter 20](../20-compose-development-stack/README.md) to start a local development environment. At the time we only touched
+on how it worked.
 
 Now we'll take a closer look at how Compose works. We'll get into the syntax over the next few chapters.
 
@@ -30,22 +30,21 @@ Now we'll take a closer look at how Compose works. We'll get into the syntax ove
 
 When we use `docker run`, we pass all the instructions for starting a container _inline_ on the command line.
 
-With Compose, we write down the result we want in a file. For instance, we might want a web server that we can reach
-on a particular port.
+With Compose, we write down the result we want in a file. For instance, we might want a web server that we can reach on
+a particular port.
 
 That's what **declarative configuration** means. We describe what we need and Compose asks the Engine to create the
 necessary resources.
 
 Those resources are the containers, networks and volumes we've already worked with.
 
-Saving the file alone doesn't start or change anything. Something has to compare the configuration we've written
-with the resources already on the machine and apply it.
+Saving the file alone doesn't start or change anything. Something has to compare the configuration we've written with
+the resources already on the machine and apply it.
 
-That's Compose's job. It creates what's missing, updates what has changed and keeps the resources that already
-match.
+That's Compose's job. It creates what's missing, updates what has changed and keeps the resources that already match.
 
-By default Compose doesn't watch the file and apply each edit as we make it. We ask it to apply the configuration
-when we're ready.
+By default Compose doesn't watch the file and apply each edit as we make it. We ask it to apply the configuration when
+we're ready.
 
 ***
 
@@ -59,9 +58,9 @@ when we're ready.
 We'll call our file `compose.yaml`. It's a plain text file written in YAML, a format that lets us organize settings
 so they're easy to read.
 
-Compose also recognizes other default names, including `docker-compose.yaml` and the variants with the shorter
-`.yml` extension. We can choose a different name altogether, in which case we'll need to pass it to `docker compose`
-with the `-f` option each time.
+Compose also recognizes other default names, including `docker-compose.yaml` and the variants with the shorter `.yml`
+extension. We can choose a different name altogether, in which case we'll need to pass it to `docker compose` with the
+`-f` option each time.
 
 Let's look at a small example.
 
@@ -73,11 +72,10 @@ services:
       - "8080:80"
 ```
 
-We don't need all the rules yet. We're asking for a service called `web`, based on the `nginx` image, with port `80`
-in the container reachable on port `8080` on the host.
+We don't need all the rules yet. We're asking for a service called `web`, based on the `nginx` image, with port `80` in
+the container reachable on port `8080` on the host.
 
-As we've seen, **Nginx** is a ready-to-use web server. The image includes everything it needs to display a welcome
-page.
+As we've seen, **Nginx** is a ready-to-use web server. The image includes everything it needs to display a welcome page.
 
 ***
 
@@ -91,20 +89,20 @@ page.
 
 Alongside the services, we can describe the other resources they need. Let's look at the main sections.
 
-**Networks** (`networks`) let containers communicate. We can get started without defining one ourselves. Compose
-creates a default network for each project and connects its services to it automatically.
+**Networks** (`networks`) let containers communicate. We can get started without defining one ourselves. Compose creates
+a default network for each project and connects its services to it automatically.
 
-**Volumes** (`volumes`) keep data independently of the container. For example, we can replace a database container
-and keep the data in its volume, as we saw in the [chapter on volumes](../18-understanding-volumes/README.md).
+**Volumes** (`volumes`) keep data independently of the container. For example, we can replace a database container and
+keep the data in its volume, as we saw in the [chapter on volumes](../18-understanding-volumes/README.md).
 
-**Configs** (`configs`) provide settings that can change without having to build a new image. For example, we can
-give our web server a file with the settings for the site we want to serve.
+**Configs** (`configs`) provide settings that can change without having to build a new image. For example, we can give
+our web server a file with the settings for the site we want to serve.
 
 **Secrets** (`secrets`) hold sensitive information. In our database example, we could supply the administrator's
 password as a secret without writing the password itself in the Compose file.
 
-We don't need every section in every file. We'll add resources as we need them and assign them to the services that
-use them.
+We don't need every section in every file. We'll add resources as we need them and assign them to the services that use
+them.
 
 ***
 
@@ -121,12 +119,11 @@ The **frontend** provides the interface users see in their browser. The **backen
 requests and do the work, such as saving an uploaded photo to a _volume_ and writing its metadata to a **database**.
 That's where we might keep users, titles and descriptions.
 
-If people often ask for the same information, we could add a **cache** to keep previously computed results for a
-while.
+If people often ask for the same information, we could add a **cache** to keep previously computed results for a while.
 
-To generate thumbnails without making users wait, we could give the job to a **worker** that runs in the background.
-A **broker** could sit between the two. The backend sends it a message describing the job and the worker picks up
-the message and processes it.
+To generate thumbnails without making users wait, we could give the job to a **worker** that runs in the background. A
+**broker** could sit between the two. The backend sends it a message describing the job and the worker picks up the 
+message and processes it.
 
 We could also keep the photos in **object storage** instead of a local volume. The application would then upload and
 retrieve files through the storage service's API.
@@ -142,14 +139,15 @@ Docker Compose helps us start those services and organize their networks, addres
 > - compose specification
 > - feature compatibility
 
-The [**Compose Specification**](https://docs.docker.com/reference/compose-file/) defines what goes in the file.
+The [**Compose Specification**](https://docs.docker.com/reference/compose-file/) defines what goes in the file. 
+
 Docker Compose reads the file and applies those rules. We'll run it with the `docker compose` command.
 
-Older examples may use `docker-compose`, with a hyphen. It used to be a separate program. Today we invoke it
-directly through the `docker` command.
+Older examples may use `docker-compose`, with a hyphen. It used to be a separate program. Today we invoke it directly
+through the `docker` command.
 
-Some older files also start with a version field, such as `version: "3"`. That field is obsolete. We can leave it
-out of new files, and including it doesn't enable any additional features.
+Some older files also start with a version field, such as `version: "3"`. That field is obsolete. We can leave it out of
+new files, and including it doesn't enable any additional features.
 
 ***
 
@@ -233,8 +231,8 @@ CONTAINER ID   IMAGE   COMMAND                  CREATED          STATUS         
 
 The same container shows up here because Compose manages containers, networks and volumes through Docker Engine.
 
-If we run `up` again from the same directory without changing anything, Compose keeps the existing container
-running. We don't get another web server each time we run the command.
+If we run `up` again from the same directory without changing anything, Compose keeps the existing container running. We
+don't get another web server each time we run the command.
 
 ```shell
 $ docker compose up -d
@@ -250,8 +248,8 @@ When we're done, we can stop and remove the example.
 $ docker compose down
 ```
 
-In this case Compose removes the container and the project network. Our `compose.yaml` stays where it is and the
-image remains available on the host for later use.
+In this case Compose removes the container and the project network. Our `compose.yaml` stays where it is and the image
+remains available on the host for later use.
 
 By default, `down` **preserves volumes**, so we can use their data again when we need it.
 

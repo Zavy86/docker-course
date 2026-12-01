@@ -7,11 +7,11 @@
 > - recover after startup too
 
 If we were to start a stack where one service depends on another, the first requests could still fail even with the
-containers starting in the expected order. A container can indeed appear to be running while the application inside
-is still initializing and needs a bit of time before it can respond.
+containers starting in the expected order. A container can indeed appear to be running while the application inside is
+still initializing and needs a bit of time before it can respond.
 
-With a **healthcheck**, we can verify when the service is ready to respond, and make sure Compose waits for the
-positive result of the check before starting the services that depend on it.
+With a **healthcheck**, we can verify when the service is ready to respond, and make sure Compose waits for the positive
+result of the check before starting the services that depend on it.
 
 A dependency could also stop responding on a stack that's already up. In that case, we can handle the service
 interruption by making it retry the requests until the dependency becomes available again.
@@ -65,8 +65,8 @@ services:
 
 We'll use the `busybox` image, which contains a small HTTP server and the client we need for this example.
 
-In the first service, called `server`, we've defined a command that waits for nine seconds, creates a `ready` file,
-and then starts an HTTP server in the foreground using `exec`.
+In the first service, called `server`, we've defined a command that waits for nine seconds, creates a `ready` file, and
+then starts an HTTP server in the foreground using `exec`.
 
 The delay in this example is only there to make the initialization process visible...
 
@@ -110,8 +110,8 @@ Container compose-readiness-server-1 Stopped
 server-1 exited with code 137
 ```
 
-Apart from possible differences in IP addresses, you should see something similar. In the first few seconds of
-startup, you might observe some requests failing and then succeeding correctly after the nine seconds defined.
+Apart from possible differences in IP addresses, you should see something similar. In the first few seconds of startup,
+you might observe some requests failing and then succeeding correctly after the nine seconds defined.
 
 Thanks to the `depends_on` option, Compose did respect the order, but it didn't wait for the server to be ready to
 receive HTTP connections. The result was exactly client-side errors.
@@ -151,9 +151,9 @@ The `CMD` instruction runs the program and its arguments without a shell. If we 
 `&&`, pipes, or shell-interpreted variables, we should use `CMD-SHELL`.
 
 Beyond just the test, we also need to specify an `interval`, which is the frequency at which the checks will be
-performed, a `timeout` to limit the duration of each attempt, the number of `retries` to indicate how many
-consecutive failures are needed to consider the container `unhealthy`, and a `start_period` that defines an initial
-period during which failures are not counted.
+performed, a `timeout` to limit the duration of each attempt, the number of `retries` to indicate how many consecutive
+failures are needed to consider the container `unhealthy`, and a `start_period` that defines an initial period during
+which failures are not counted.
 
 The start period doesn't require waiting for thirty seconds; a successful health check can mark the container as
 `healthy` earlier.
@@ -198,8 +198,8 @@ server-1 exited with code 137
 And we'll see now that Compose will wait for the `server`'s healthcheck to respond positively before starting the
 `client`.
 
-The initial wait is visible in the startup command, when it completes correctly, `server` turns to `healthy`, and
-the client starts sending requests, immediately getting successful responses.
+The initial wait is visible in the startup command, when it completes correctly, `server` turns to `healthy`, and the
+client starts sending requests, immediately getting successful responses.
 
 ***
 
@@ -209,10 +209,10 @@ the client starts sending requests, immediately getting successful responses.
 > - wait for a healthy status
 > - wait for successful completion
 
-The available conditions represent three different needs: `service_started` corresponds to waiting for the simple
-start, like in the initial list. `service_healthy` requires a successful healthcheck, while
-`service_completed_successfully` waits for a service to terminate with a zero exit code, which is suitable for
-initialization tasks, which we'll delve into in the next chapter.
+The available conditions represent three different needs: `service_started` corresponds to waiting for the simple start,
+like in the initial list. `service_healthy` requires a successful healthcheck, while `service_completed_successfully`
+waits for a service to terminate with a zero exit code, which is suitable for initialization tasks, which we'll delve
+into in the next chapter.
 
 We don't set `service_completed_successfully` on a server that needs to stay up because Compose would wait for its
 completion, never managing to get a result.
@@ -306,8 +306,8 @@ We'll note that after the initial delay, the requests start succeeding again.
 
 ***
 
-Now let's do one last test without stopping the server. Exit from the logs and temporarily move the demo file inside
-the container:
+Now let's do one last test without stopping the server. Exit from the logs and temporarily move the demo file inside the
+container:
 
 ```shell
 $ docker compose exec server mv /www/ready /www/ready.off
@@ -382,8 +382,8 @@ $ docker compose down
  ✔ Network compose-readiness_default    Removed                                                                     0.1s
 ```
 
-A good start and a good recovery are therefore two complementary responsibilities. Compose can coordinate the
-initial conditions, while the application must know how to handle what happens during operation.
+A good start and a good recovery are therefore two complementary responsibilities. Compose can coordinate the initial
+conditions, while the application must know how to handle what happens during operation.
 
 The healthcheck makes a condition observable, but it doesn't fix services on its own.
 

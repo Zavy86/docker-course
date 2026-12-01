@@ -240,12 +240,12 @@ Tuttavia in altri casi potremmo preferire fermarci se l'utente non specifica un 
 
 Compose ci mette a disposizione varie forme di sintassi per gestire le variabili d'ambiente:
 
-- `${VAR:-valore}` usa il valore predefinito sia quando la variabile manca sia quando è vuota.
-- `${VAR-valore}` lo usa solo quando manca, una stringa vuota viene conservata tale.
-- `${VAR:?messaggio}` scatena un errore sia per l'assenza sia per il valore vuoto.
-- `${VAR?messaggio}` rifiuta soltanto l'assenza della variabile.
-- `${VAR:+valore}` usa il valore solo quando la variabile è impostata e non vuota.
-- `${VAR+valore}` lo usa quando la variabile è impostata, anche se vuota.
+- `${VAR:-value}` usa il valore predefinito sia quando la variabile manca sia quando è vuota.
+- `${VAR-value}` lo usa solo quando manca, una stringa vuota viene conservata tale.
+- `${VAR:?value}` scatena un errore sia per l'assenza sia per il valore vuoto.
+- `${VAR?value}` rifiuta soltanto l'assenza della variabile.
+- `${VAR:+value}` usa il valore solo quando la variabile è impostata e non vuota.
+- `${VAR+value}` lo usa quando la variabile è impostata, anche se vuota.
 
 ***
 

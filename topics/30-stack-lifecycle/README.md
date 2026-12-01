@@ -8,8 +8,8 @@
 
 In this chapter, we'll see how to manage the lifecycle of a Docker Compose stack.
 
-Creating a container, stopping it, restarting it, and recreating it might seem like similar operations, but they
-have different consequences.
+Creating a container, stopping it, restarting it, and recreating it might seem like similar operations, but they have
+different consequences.
 
 Let's go through them one by one, starting from our small web server.
 
@@ -66,8 +66,7 @@ web-1  | 2026/09/24 09:29:18 [notice] 1#1: start worker processes
 Compose will spin up the necessary resources and start Nginx. This time, since we didn't add the `-d` option, the
 terminal will stay connected to the logs.
 
-Opening [http://localhost:8080](http://localhost:8080), we could, as usual, visit the site exposed by the web
-server.
+Opening [http://localhost:8080](http://localhost:8080), we could, as usual, visit the site exposed by the web server.
 
 If we press `Ctrl+C` in the terminal, Compose will stop the service, but it won't remove the container.
 
@@ -110,8 +109,8 @@ $ docker compose logs -f web
 
 If we press `Ctrl+C` from here, we'll only stop the log reading, **we won't shut down Nginx** like before.
 
-As mentioned in a previous chapter, running `up` again doesn't add more servers if the configuration and images
-haven't changed. Compose keeps the existing containers running.
+As mentioned in a previous chapter, running `up` again doesn't add more servers if the configuration and images haven't
+changed. Compose keeps the existing containers running.
 
 ```shell
 $ docker compose up -d
@@ -153,8 +152,8 @@ $ docker compose start
  ✔ Container compose-web-1 Started                                                                                  0.1s
 ```
 
-This instruction starts existing containers without creating any missing containers or applying any new changes to
-the `compose.yaml` file.
+This instruction starts existing containers without creating any missing containers or applying any new changes to the
+`compose.yaml` file.
 
 ***
 
@@ -205,8 +204,7 @@ We can also specify it for `stop`, `start`, and `up` to choose the service you w
 
 Without a name, these commands operate on all services in the project, with `up web` for example, we can start any
 dependencies of `web`. In our current example, there's only one service, but when we have multiple services, we can
-restart the web server without having to restart the database as well. We'll also see how to manage these
-dependencies.
+restart the web server without having to restart the database as well. We'll also see how to manage these dependencies.
 
 ***
 
@@ -220,8 +218,8 @@ $ docker compose restart web
  ✔ Container compose-web-1 Restarting                                                                               0.1s
 ```
 
-We'll note that the port remains the same, it's not an error. We've simply asked to restart the same container,
-which retains the settings it was created with. To apply the change, we'll need to recreate it:
+We'll note that the port remains the same, it's not an error. We've simply asked to restart the same container, which
+retains the settings it was created with. To apply the change, we'll need to recreate it:
 
 ```shell
 $ docker compose up -d web
@@ -232,12 +230,12 @@ $ docker compose up -d web
 ```
 
 With this command (which, as we saw before, is equivalent to `create` + `start`), Compose detects that the service
-configuration has changed and _recreates_ the container. It stops and removes the previous one, then creates a new
-one applying the new configuration.
+configuration has changed and _recreates_ the container. It stops and removes the previous one, then creates a new one
+applying the new configuration.
 
 If we wanted to revisit the Nginx page now, we would navigate to [http://localhost:8081](http://localhost:8081).
 
-Another way to replace a single container, maybe because we want to reset its filesystem or for any other reason, we
+Another way to replace a single container, maybe because we want to reset its filesystem or for any other reason, we 
 just need to use the `--force-recreate` option to force recreation even without changes to the file.
 
 With `ps -q`, we can also get the ID of the running container:
@@ -278,19 +276,19 @@ e0e7f70400d3f1ea957eef151586c1bec66c8773f431ef99a920756509e116a2
 
 When we stop a container, Docker shouldn't just "flip the switch" and kill the process.
 
-As seen in the first part of this course, you send a signal to ask it to terminate, giving it time to close
-connections and save what it needs. That's what we call a _graceful shutdown_.
+As seen in the first part of this course, you send a signal to ask it to terminate, giving it time to close connections
+and save what it needs. That's what we call a _graceful shutdown_.
 
-The signal is usually `SIGTERM`, but the image can define a different one: for example, the official Nginx image
-uses `SIGQUIT`. In these cases, we can modify the `stop_signal` if the application requires it.
+The signal is usually `SIGTERM`, but the image can define a different one: for example, the official Nginx image uses
+`SIGQUIT`. In these cases, we can modify the `stop_signal` if the application requires it.
 
 The wait isn't infinite, of course. For Linux containers, the default timeout is 10 seconds. If the process doesn't
-finish within that limit, Docker automatically sends a `SIGKILL` signal, which forcibly stops it. If we wanted to
-give more time, we can customize `stop_grace_period`. For example, we could set it to `30s` or `1m30s`, depending on
-how long the application needs to shut down properly.
+finish within that limit, Docker automatically sends a `SIGKILL` signal, which forcibly stops it. If we wanted to give
+more time, we can customize `stop_grace_period`. For example, we could set it to `30s` or `1m30s`, depending on how long
+the application needs to shut down properly.
 
-However, giving more time doesn't solve the problem for an application that ignores a certain signal. The main
-process of the container must handle it correctly, and any startup script must forward it to its children.
+However, giving more time doesn't solve the problem for an application that ignores a certain signal. The main process
+of the container must handle it correctly, and any startup script must forward it to its children.
 
 ***
 
@@ -304,8 +302,8 @@ process of the container must handle it correctly, and any startup script must f
 So far, we've been manually deciding when to restart the service, but when an application is in production, it might
 stop due to a crash, a bug, or other issues.
 
-In these cases, if we want the container to restart automatically without human intervention, we can configure
-Compose with a _restart policy_.
+In these cases, if we want the container to restart automatically without human intervention, we can configure Compose
+with a _restart policy_.
 
 The main choices are four:
 
@@ -315,8 +313,8 @@ The main choices are four:
 - `unless-stopped`: behaves similarly to `always`, but retains our decision to keep it running even after a Docker
   restart or a full host reboot.
 
-A necessary clarification, these rules react to the _termination of the process_, not in situations where the
-process is active but blocked for some other reason.
+A necessary clarification, these rules react to the _termination of the process_, not in situations where the process is
+active but blocked for some other reason.
 
 ***
 
@@ -378,8 +376,8 @@ services:
     restart: no
 ```
 
-The command you see simply makes the base image `Alpine` print the message _Started_, wait for 15 seconds, and then
-exit with an error, represented by `exit 1`.
+The command you see simply makes the base image `Alpine` print the message _Started_, wait for 15 seconds, and then exit
+with an error, represented by `exit 1`.
 
 Let's run it again:
 
@@ -433,8 +431,7 @@ echo-1 exited with code 1
 
 The message `Started` will repeat, and after each error, the container will be restarted infinitely.
 
-If we change the exit code to `exit 0`, the container will terminate without any errors and won't be restarted
-anymore.
+If we change the exit code to `exit 0`, the container will terminate without any errors and won't be restarted anymore.
 
 ```shell
 $ docker compose up -d
@@ -515,18 +512,18 @@ $ docker compose down
 ```
 
 This command stops and removes all the containers and networks managed by the project. It doesn't delete the Compose
-file, nor, by default, does it remove images or volumes. The networks and volumes declared _external_ are left out
-of the cleanup.
+file, nor, by default, does it remove images or volumes. The networks and volumes declared _external_ are left out of 
+the cleanup.
 
-This doesn't mean that all data is safe, though. Files that are only in the filesystem of a container are lost when
-that container is removed.
+This doesn't mean that all data is safe, though. Files that are only in the filesystem of a container are lost when that
+container is removed.
 
 Named volumes, on the other hand, remain available and can be reused by the project. Even anonymous volumes stay on
-the disk, but a subsequent `up` doesn't automatically reconnect them to the new containers. The files from bind
-mounts remain in the host path. We'll explore these cases in more detail in the chapter on data persistence.
+the disk, but a subsequent `up` doesn't automatically reconnect them to the new containers. The files from bind mounts
+remain in the host path. We'll explore these cases in more detail in the chapter on data persistence.
 
-If instead we wanted to remove all the volumes attached to the containers, along with the data they contain, we
-would need to add the `-v` option to the `down` command.
+If instead we wanted to remove all the volumes attached to the containers, along with the data they contain, we would
+need to add the `-v` option to the `down` command.
 
 ***
 

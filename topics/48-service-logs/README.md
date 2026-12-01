@@ -8,12 +8,12 @@
 
 When a service behaves unexpectedly, without logs it's hard to understand what happened.
 
-Logs, usually visible through standard output and standard error, help us reconstruct the behavior of applications.
-It's therefore important to collect them and limit their growth over time to keep them readable.
+Logs, usually visible through standard output and standard error, help us reconstruct the behavior of applications. It's
+therefore important to collect them and limit their growth over time to keep them readable.
 
 A log message tells an event that happened at a specific moment, like the start of a service or an error during a
-request. When multiple containers work together, reading these messages with the service name and the time helps
-connect what happened in different components.
+request. When multiple containers work together, reading these messages with the service name and the time helps connect
+what happened in different components.
 
 At the same time, the logs continue to take up more and more space as the services run. Setting up rotation means
 limiting how many are kept locally, deciding when to delete the older messages in favor of the newer ones.
@@ -50,9 +50,8 @@ services:
         done
 ```
 
-This simple command emits a message to standard output and one to standard error every five seconds. In this
-example, we're not writing the logs to a file; instead, we'll make sure Docker collects them directly from both
-streams.
+This simple command emits a message to standard output and one to standard error every five seconds. In this example,
+we're not writing the logs to a file; instead, we'll make sure Docker collects them directly from both streams.
 
 Let's launch the stack:
 
@@ -87,8 +86,7 @@ Beyond seeing the logs in real-time, we can also export a portion for a more det
 $ docker compose logs --no-color --timestamps --since 9m app > logs.txt
 ```
 
-This way, Docker will extract the logs from the last 9 minutes of the `app` service and save them in a file on our
-host.
+This way, Docker will extract the logs from the last 9 minutes of the `app` service and save them in a file on our host.
 
 ***
 
@@ -105,12 +103,12 @@ Not all messages on standard error indicate a failure, and not all those on stan
 meaning depends on the application, not the chosen stream.
 
 For real-world apps, structured messages like JSON with level, event, and request ID are handy. We avoid adding full
-request bodies or personal data when just a few essential fields are needed. Also, watch out for tokens, passwords,
-and connection strings that should never end up in logs.
+request bodies or personal data when just a few essential fields are needed. Also, watch out for tokens, passwords, and
+connection strings that should never end up in logs.
 
 During a diagnosis, we can temporarily increase the log detail level to observe the service's behavior more closely.
-This choice produces more messages and may expose sensitive information, so we should activate it only for the
-necessary time and revert to the usual level at the end.
+This choice produces more messages and may expose sensitive information, so we should activate it only for the necessary
+time and revert to the usual level at the end.
 
 ***
 
@@ -129,8 +127,8 @@ logging:
 
 With this setup, Docker uses the `local` driver to store logs on the host's disk with rotation and compression.
 
-We can choose the maximum log file size and the number of files, in this example, three files each 9 MB. When
-rotating, the driver will remove the oldest files, ensuring we always have the most recent records available.
+We can choose the maximum log file size and the number of files, in this example, three files each 9 MB. When rotating,
+the driver will remove the oldest files, ensuring we always have the most recent records available.
 
 Restart the stack:
 
@@ -181,18 +179,18 @@ $ docker compose down
 > - buffering can lose messages
 
 Service logs are handy for quickly checking on a service, but they don't make for a historical archive. Log rotation
-progressively removes older messages, and when we remove a container, we can lose access to its local logs. If we
-need them for a diagnosis, let's collect them before the container is removed.
+progressively removes older messages, and when we remove a container, we can lose access to its local logs. If we need
+them for a diagnosis, let's collect them before the container is removed.
 
 When we need to keep messages for longer or look for events from multiple stacks, we can use a centralized log
 collection system. This destination will also require space and rules—deciding how long to retain the data, who can
-access it, and how to protect it. The ability to read the messages again with the `logs` command depends on the
-chosen driver and any local cache, so make sure to check it when we change the configuration.
+access it, and how to protect it. The ability to read the messages again with the `logs` command depends on the chosen
+driver and any local cache, so make sure to check it when we change the configuration.
 
 We also need to consider what happens if the log destination slows down or becomes unreachable. If log writing isn't
 asynchronous, the writer can be slowed down; with asynchronous writing, passing through a buffer of limited size, if
-logs accumulate and fill it up, they could be lost. The choice depends on how important it is to preserve every
-message and how much the service can tolerate any slowdowns.
+logs accumulate and fill it up, they could be lost. The choice depends on how important it is to preserve every message
+and how much the service can tolerate any slowdowns.
 
 ***
 

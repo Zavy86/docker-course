@@ -6,11 +6,11 @@
 > - grant only necessary privileges
 > - verify after each change
 
-When we develop an application, the first goal is to get it working. But once the service is up and running, it's
-easy to leave the configuration as is without asking which permissions are actually necessary for it to work.
+When we develop an application, the first goal is to get it working. But once the service is up and running, it's easy
+to leave the configuration as is without asking which permissions are actually necessary for it to work.
 
-A container, though, could have access to files or resources that the application doesn't use. If an error or an
-attack exploits these accesses, the consequences could be more severe than we can imagine.
+A container, though, could have access to files or resources that the application doesn't use. If an error or an attack
+exploits these accesses, the consequences could be more severe than we can imagine.
 
 The hardening process involves making a service more secure by reducing what it can do. An example of this could be
 avoiding running the application as the root user when it's not necessary.
@@ -98,17 +98,17 @@ uid=1000 gid=1000 groups=1000
 
 The process is now running with the user ID (UID) `1000` and the group ID (GID) `1000`.
 
-These numbers are used by the system to recognize the user and group. For this example, it's not necessary for the
-image to have a user with a name associated with that ID. However, some applications might require a user to be
-present in the image and a usable home directory.
+These numbers are used by the system to recognize the user and group. For this example, it's not necessary for the image
+to have a user with a name associated with that ID. However, some applications might require a user to be present in the
+image and a usable home directory.
 
 On Linux, without user remapping, the same UIDs are used to check the host directory permissions mounted into the
 container. For example, if a directory belongs to the host user with UID `1000`, regardless of its name, the process
 inside the container can end up owning it.
 
-We don't choose a random number for any service; instead, we prefer the default non-root user from the image and
-also take into account the owner and permissions of the host files that the application might need to modify
-eventually. We make sure that the chosen user has access to all the necessary paths.
+We don't choose a random number for any service; instead, we prefer the default non-root user from the image and also
+take into account the owner and permissions of the host files that the application might need to modify eventually. We
+make sure that the chosen user has access to all the necessary paths.
 
 Remember that changing the `user` doesn't also change the owner or permissions of the files already in the volumes.
 
@@ -126,8 +126,8 @@ tmpfs:
   - /tmp:size=16m,mode=1777
 ```
 
-In this way, the `/tmp` directory will be set up as a 16 MiB writable temporary area thanks to the `1777` mode,
-which allows writing for all users.
+In this way, the `/tmp` directory will be set up as a 16 MiB writable temporary area thanks to the `1777` mode, which
+allows writing for all users.
 
 Restart the stack:
 
@@ -164,14 +164,14 @@ temporary
 
 We'll see that we can do this without any problem.
 
-Remember that `read_only` doesn't automatically make all mounts read-only. A writable volume or bind mount can still
-be a point where the process can modify data. For sources that should only be read, we also set the mount with the
+Remember that `read_only` doesn't automatically make all mounts read-only. A writable volume or bind mount can still be
+a point where the process can modify data. For sources that should only be read, we also set the mount with the
 read-only flag.
 
 ***
 
-We can then further reduce the process's privileges by removing any it doesn't need and preventing it from acquiring
-new ones.
+We can then further reduce the process's privileges by removing any it doesn't need and preventing it from acquiring new
+ones.
 
 Let's finish off the service with this last snippet:
 
@@ -182,12 +182,11 @@ security_opt:
   - no-new-privileges:true
 ```
 
-The capabilities allow us to assign specific privileges to a process. Our `sleep` doesn't require any, so we can
-remove them all. For other applications, we should check and add only the ones that are necessary.
+The capabilities allow us to assign specific privileges to a process. Our `sleep` doesn't require any, so we can remove
+them all. For other applications, we should check and add only the ones that are necessary.
 
-The `no-new-privileges` option, on the other hand, prevents the process from acquiring new privileges, for example
-by running programs like `setuid`. However, it's still necessary to use a non-root user to completely avoid this
-issue.
+The `no-new-privileges` option, on the other hand, prevents the process from acquiring new privileges, for example by
+running programs like `setuid`. However, it's still necessary to use a non-root user to completely avoid this issue.
 
 We restart the stack with:
 
@@ -233,21 +232,20 @@ $ docker compose down
 
 A downloaded Compose file also describes what we're authorizing on our machine.
 
-Before starting, we read the images, build, commands, mounts, ports, devices, and privileges. We also check the
-files included by `include` and `extends`, and verify their sources.
+Before starting, we read the images, build, commands, mounts, ports, devices, and privileges. We also check the files
+included by `include` and `extends`, and verify their sources.
 
 Remember the `docker compose config` command, which can help us read the automatically resolved model.
 
 DNS resolution for remote references can also download content, so let's start by reading the sources and pinning
 reliable versions when we update or modify the configuration.
 
-Let's avoid using options like `privileged`, host namespaces, devices, and host directories unless the service
-actually needs them. Mounting the home directory can expose keys and credentials even in a container that's not
-running as root.
+Let's avoid using options like `privileged`, host namespaces, devices, and host directories unless the service actually
+needs them. Mounting the home directory can expose keys and credentials even in a container that's not running as root.
 
-The Docker socket deserves special attention. Applications like Portainer or similar ones that can command a
-privileged daemon can gain very broad access to the host. And mounting the socket in read-only mode doesn't make API
-Docker operations read-only, so it's not considered sufficient protection.
+The Docker socket deserves special attention. Applications like Portainer or similar ones that can command a privileged
+daemon can gain very broad access to the host. And mounting the socket in read-only mode doesn't make API Docker
+operations read-only, so it's not considered sufficient protection.
 
 We also reduce the exposed network, publishing only the necessary ports, and use `loopback` for local tools.
 
@@ -258,13 +256,13 @@ And remember that a non-root container can still read and send all the data it h
 
 Let's pay attention to the `user` option discussed in this chapter, which pertains only to the container's process.
 
-The Docker rootless mode changes how both daemons and containers are run, without needing root on the host. But this
-is a choice for the entire environment, not an option you enable in individual Compose files.
+The Docker rootless mode changes how both daemons and containers are run, without needing root on the host. But this is
+a choice for the entire environment, not an option you enable in individual Compose files.
 
 Rootless can also introduce differences in user mapping, networking, ports, and resource limits.
 
-Hardening is a set of small, verifiable choices. In the next chapter, we'll apply the same criteria to the `HTTP`
-entry point, exposing only a single access point to our entire system.
+Hardening is a set of small, verifiable choices. In the next chapter, we'll apply the same criteria to the `HTTP` entry
+point, exposing only a single access point to our entire system.
 
 ***
 

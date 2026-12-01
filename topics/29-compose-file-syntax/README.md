@@ -6,8 +6,8 @@
 > - indentation
 > - keys and values
 
-In the [previous chapter](../28-understanding-docker-compose/README.md), we saw what Docker Compose can do. We
-started a small web server with just five lines of configuration.
+In the [previous chapter](../28-understanding-docker-compose/README.md), we saw what Docker Compose can do. We started a
+small web server with just five lines of configuration.
 
 Now let's see how to read those lines and change them without having to guess.
 
@@ -42,8 +42,8 @@ The first thing we'll notice is that some lines start farther to the right than 
 spaces, not tabs) are called **indentation**. They make the file easier to read and tell us which elements belong
 together and where they sit in the hierarchy.
 
-Under `services` we find `web`, and under `web` we find `image` and `ports`. That tells us that the image and ports
-are settings for the `web` service alone.
+Under `services` we find `web`, and under `web` we find `image` and `ports`. That tells us that the image and ports are
+settings for the `web` service alone.
 
 ***
 
@@ -54,14 +54,14 @@ are settings for the `web` service alone.
 > - nested values
 > - unique keys
 
-In our examples we'll use **two spaces per level**. Most editors let us configure the Tab key to insert the number
-of spaces we prefer. Two, three or four spaces will work as long as we're consistent.
+In our examples we'll use **two spaces per level**. Most editors let us configure the Tab key to insert the number of
+spaces we prefer. Two, three or four spaces will work as long as we're consistent.
 
-A **map** is a collection of key-value pairs. Take the third line, `image: nginx`. The key is `image` and its value
-is `nginx`. We separate them with a colon followed by a space.
+A **map** is a collection of key-value pairs. Take the third line, `image: nginx`. The key is `image` and its value is
+`nginx`. We separate them with a colon followed by a space.
 
-The value can itself be a group of settings. Look at `web:` on the second line. We left the rest of the line empty
-and added the properties on the following lines, indented one level further.
+The value can itself be a group of settings. Look at `web:` on the second line. We left the rest of the line empty and
+added the properties on the following lines, indented one level further.
 
 ***
 
@@ -75,12 +75,12 @@ services:
     image: redis
 ```
 
-Here we picked the names `web` and `cache`. Compose defines the keys `services` and `image`, so we have to spell
-them exactly as shown, including the case.
+Here we picked the names `web` and `cache`. Compose defines the keys `services` and `image`, so we have to spell them
+exactly as shown, including the case.
 
-Both services can have an `image` key because each has its own map. We can't repeat a key within the same map. To
-add a service, we put it one level below `services`, alongside the others. We don't add a second `services` section
-at the bottom of the file.
+Both services can have an `image` key because each has its own map. We can't repeat a key within the same map. To add a
+service, we put it one level below `services`, alongside the others. We don't add a second `services` section at the
+bottom of the file.
 
 ```yaml
 services:
@@ -92,8 +92,7 @@ services:
     image: postgres
 ```
 
-We only made that change to see the structure. Let's undo it, as we only need the `web` service for today's
-examples.
+We only made that change to see the structure. Let's undo it, as we only need the `web` service for today's examples.
 
 ***
 
@@ -103,8 +102,8 @@ examples.
 > - one item per line
 > - mappings inside lists
 
-Under `ports`, the next line starts with a dash. Where `image` had a key-value pair, the dash here introduces an
-item in a **list**.
+Under `ports`, the next line starts with a dash. Where `image` had a key-value pair, the dash here introduces an item in
+a **list**.
 
 ```yaml
 services:
@@ -125,12 +124,10 @@ ports:
 ...
 ```
 
-This snippet is an alternative to the original `ports` section and still belongs inside the `web` service. As our
-files get longer, we'll use snippets like this to focus on the relevant lines without having to show the entire file
-each time.
+This snippet is an alternative to the original `ports` section and still belongs inside the `web` service. As our files
+get longer we'll use snippets like this to focus on the relevant lines without having to show the entire file each time.
 
-When a setting expects a list, we have to write it as a list even if it only contains one item, as in our original
-file.
+When a setting expects a list, we have to write it as a list even if it only contains one item, as in our original file.
 
 ***
 
@@ -150,11 +147,11 @@ services:
 Here the dash introduces a list item with two properties. The container port is `target` and the host port is
 `published`. The two keys line up because they belong to the same item.
 
-We don't need to learn all the port options yet. For now we just need to recognize that a list can contain simple
-values or items with several properties.
+We don't need to learn all the port options yet. For now we just need to recognize that a list can contain simple values
+or items with several properties.
 
-Compose determines whether a setting accepts a map, a list or both. YAML gives us the syntax for writing them. To
-find out which forms a particular setting accepts, we can look it up in the official Docker Compose documentation.
+Compose determines whether a setting accepts a map, a list or both. YAML gives us the syntax for writing them. To find
+out which forms a particular setting accepts, we can look it up in the official Docker Compose documentation.
 
 ***
 
@@ -174,12 +171,12 @@ services:
       - "8080:80"
 ```
 
-Here `nginx` is a string. We can write simple strings without spaces or special characters like this. For something
-more complex, such as the port mapping `8080:80`, we enclose the string in quotes.
+Here `nginx` is a string. We can write simple strings without spaces or special characters like this. For something more
+complex, such as the port mapping `8080:80`, we enclose the string in quotes.
 
-Other value types include booleans (written as `true` or `false`) and the special value `null`, which means there is
-no value and is distinct from an empty string. An application might also accept other types, such as decimal or
-floating-point numbers.
+Other value types include booleans (written as `true` or `false`) and the special value `null`, which means there is no
+value and is distinct from an empty string. An application might also accept other types, such as decimal or floating 
+point numbers.
 
 ```yaml
 ...
@@ -201,8 +198,8 @@ called `environment`.
 > - special characters
 > - single and double quotes
 
-As in other languages, we can add comments to a _YAML_ file. We introduce them with `#`. Compose ignores them, but
-they help us and anyone reading the configuration later understand why we chose a particular setting.
+As in other languages, we can add comments to a _YAML_ file. We introduce them with `#`. Compose ignores them, but they
+help us and anyone reading the configuration later understand why we chose a particular setting.
 
 ```yaml
 image: nginx # latest will be used
@@ -218,8 +215,8 @@ environment:
 
 Without quotes, YAML might interpret those characters as part of its structure or as the start of a comment.
 
-We can use single or double quotes. One distinction worth remembering is that double quotes interpret escape
-sequences. For example, `\n` becomes a newline.
+We can use single or double quotes. One distinction worth remembering is that double quotes interpret escape sequences.
+For example, `\n` becomes a newline.
 
 ```yaml
 environment:
@@ -265,8 +262,8 @@ environment:
 
 The line break between those two lines becomes a space. Blank lines let us start a new paragraph.
 
-Both forms normally keep a newline at the end of the text. To remove it, we can add a dash after the symbol, giving
-us `|-` or `>-`.
+Both forms normally keep a newline at the end of the text. To remove it, we can add a dash after the symbol, giving us
+`|-` or `>-`.
 
 ```yaml
 ...
@@ -285,8 +282,8 @@ Let's return to our example file and validate it again.
 $ docker compose config
 ```
 
-If the command prints the configuration it read and exits without errors, validation passed. We can add `-q` if we
-only want to check the file without printing it.
+If the command prints the configuration it read and exits without errors, validation passed. We can add `-q` if we only
+want to check the file without printing it.
 
 Now let's deliberately introduce an error. Remove the dash before `target` to get this **intentionally invalid**
 structure.
@@ -333,13 +330,13 @@ networks:
     name: compose_default
 ```
 
-The output can be longer than our file because Compose expands shorthand and makes some settings explicit. The file
-on disk stays as we wrote it. What we see is how Compose interpreted it.
+The output can be longer than our file because Compose expands shorthand and makes some settings explicit. The file on
+disk stays as we wrote it. What we see is how Compose interpreted it.
 
 That's useful even when validation passes, since we can check that Compose picked up the values we intended.
 
-A valid configuration still doesn't guarantee that the application will run. An image might not exist, or a port
-might already be in use. We'll discover those problems when we try to start the stack.
+A valid configuration still doesn't guarantee that the application will run. An image might not exist, or a port might
+already be in use. We'll discover those problems when we try to start the stack.
 
 ***
 
@@ -352,8 +349,8 @@ If all this seems complicated at first glance, don't worry. It's simpler than it
 
 We don't have to learn all of _YAML_ at once to use Docker Compose.
 
-With maps, lists, values and a little attention to indentation, we already have the tools to understand the files
-we'll write in the next chapters.
+With maps, lists, values and a little attention to indentation, we already have the tools to understand the files we'll
+write in the next chapters.
 
 ***
 

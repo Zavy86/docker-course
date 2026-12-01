@@ -8,20 +8,20 @@
 
 During development, the workflow is often the same: we modify a file on our computer, save it, and then verify the
 result in the application. But if the service is running in a container, the files copied into the image during the
-build won't automatically change when we modify them on the computer. Rebuilding the image and recreating the
-service after every small change can significantly slow down our workflow.
+build won't automatically change when we modify them on the computer. Rebuilding the image and recreating the service
+after every small change can significantly slow down our workflow.
 
-In the [previous chapter](../42-persistent-data/README.md), we saw how a bind mount gives a container access to
-files in a directory on the host.
+In the [previous chapter](../42-persistent-data/README.md), we saw how a bind mount gives a container access to files in
+a directory on the host.
 
-Compose **Watch** gives us another interesting option. It watches the paths we specify in the file and, when it
-detects a change, carries out the action we chose for the service.
+Compose **Watch** gives us another interesting option. It watches the paths we specify in the file and, when it detects
+a change, carries out the action we chose for the service.
 
-We can simply sync the sources into the container, sync the files, and restart the container, or rebuild the image
-and recreate the service when something related to the build changes.
+We can simply sync the sources into the container, sync the files, and restart the container, or rebuild the image and
+recreate the service when something related to the build changes.
 
-This way, we can choose the most appropriate action based on the type of change, without having to rebuild
-everything every time.
+This way, we can choose the most appropriate action based on the type of change, without having to rebuild everything
+every time.
 
 One thing to keep in mind is that file synchronization updates the files within the container, but this doesn't
 guarantee that the application will re-read them. This behavior depends on the process running. Additionally, the
@@ -104,13 +104,12 @@ services:
             - drafts/
 ```
 
-The `web` service is built from our Dockerfile. The rule under `develop.watch` watches the `site` directory on the
-host and synchronizes any changes within that directory to `/site` inside the container without rebuilding the
-image.
+The `web` service is built from our Dockerfile. The rule under `develop.watch` watches the `site` directory on the host
+and synchronizes any changes within that directory to `/site` inside the container without rebuilding the image.
 
-In this map, `path` represents the relative path to the project directory, while `target` is the absolute path
-inside the container. The optional `ignore` option is always relative to the observed path, so `drafts/` in this
-example means `site/drafts/`.
+In this map, `path` represents the relative path to the project directory, while `target` is the absolute path inside
+the container. The optional `ignore` option is always relative to the observed path, so `drafts/` in this example means
+`site/drafts/`.
 
 ***
 
@@ -179,8 +178,8 @@ And we'll immediately notice that Compose has synced the changes:
         ⦿ Syncing service "web" after 1 changes were detected
 ```
 
-If we refresh the page in the browser, the text changes without needing to rebuild the image or restart the web
-server container.
+If we refresh the page in the browser, the text changes without needing to rebuild the image or restart the web server
+container.
 
 ***
 
@@ -192,14 +191,13 @@ server container.
 
 In a real application, updating the file doesn't mean that the process will automatically re-read it.
 
-Some frameworks might offer the option for hot reload, but in other cases, you might need a restart or a
-recompilation.
+Some frameworks might offer the option for hot reload, but in other cases, you might need a restart or a recompilation.
 
 Watch copies the files into the container, and the subsequent behavior depends on the application.
 
 A simple bind mount makes a host directory accessible, but Watch instead synchronizes changes to the container's
-filesystem in real time. But let's not consider it a bidirectional sync tool or a way to recover data produced by
-the service.
+filesystem in real time. But let's not consider it a bidirectional sync tool or a way to recover data produced by the
+service.
 
 We don't mount a bind mount to the same path we want to synchronize at the same time.
 
@@ -385,8 +383,7 @@ web-1 exited with code 137
 Container watch-web-1 Recreated
 ```
 
-Obviously, this time the container ID will change too, and when it becomes available again, we can check the
-variable:
+Obviously, this time the container ID will change too, and when it becomes available again, we can check the variable:
 
 ```shell
 $ docker compose exec web printenv DEMO_BUILD
@@ -399,8 +396,8 @@ We notice that `rebuild` uses the service's build configuration and leverages th
 
 ***
 
-An extra detail, if we prefer to separate the application logs from the Watch messages, we can stop the session with
-the usual `CTRL+C` and restart it with these two separate commands: first, the build:
+An extra detail, if we prefer to separate the application logs from the Watch messages, we can stop the session with the
+usual `CTRL+C` and restart it with these two separate commands: first, the build:
 
 ```shell
 $ docker compose up -d --build
@@ -461,8 +458,8 @@ service(s) ["web"] restarted
 
 And we won't see the log of the container itself anymore.
 
-The `--no-up` option observes services that are already running. Pressing `Ctrl+C` to stop this command will only
-halt the Watch, not the background services that were started previously.
+The `--no-up` option observes services that are already running. Pressing `Ctrl+C` to stop this command will only halt
+the Watch, not the background services that were started previously.
 
 ```shell
 $ docker ps

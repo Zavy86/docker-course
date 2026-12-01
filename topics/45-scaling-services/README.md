@@ -6,9 +6,9 @@
 > - each replica consumes resources
 > - one host is still one host
 
-When the workload increases, a single instance of a service might not be able to handle it. Compose allows us to
-start multiple replicas from the same definition, but we need to evaluate how to distribute the requests, manage
-state, and share available resources.
+When the workload increases, a single instance of a service might not be able to handle it. Compose allows us to start
+multiple replicas from the same definition, but we need to evaluate how to distribute the requests, manage state, and
+share available resources.
 
 In the [previous chapter](../44-resource-limits/README.md), we set resource limits for a service. With multiple
 replicas, those limits apply to each container, so we also need to consider their total resource use.
@@ -49,9 +49,9 @@ services:
 
 ```
 
-In this simple example, we'll start a client, which we could then connect to for our tests, and a web server that
-will simply display its own hostname on the internal port 8080. This way, we can easily recognize which container
-responded without developing a full-fledged application.
+In this simple example, we'll start a client, which we could then connect to for our tests, and a web server that will
+simply display its own hostname on the internal port 8080. This way, we can easily recognize which container responded
+without developing a full-fledged application.
 
 So let's launch the stack with the usual:
 
@@ -91,8 +91,8 @@ scaling-server-2   busybox   "sh -ec 'mkdir -p /w…"   server    45 seconds ago
 scaling-server-3   busybox   "sh -ec 'mkdir -p /w…"   server    45 seconds ago   Up 41 seconds
 ```
 
-We get three containers for `server` and one for `client`. The three server instances share the same image and
-service configuration, but they have their own writable processes, network, and file system.
+We get three containers for `server` and one for `client`. The three server instances share the same image and service
+configuration, but they have their own writable processes, network, and file system.
 
 If we wanted to run a command on a specific replica at this point, we would have to specify its index:
 
@@ -141,8 +141,8 @@ $ docker compose up -d --scale server=1
  ✔ Container scaling-server-3 Removed                                                                               3.1s
 ```
 
-And automatically, Compose will take care of reducing the number of replicas by starting from the ones with the
-highest index.
+And automatically, Compose will take care of reducing the number of replicas by starting from the ones with the highest
+index.
 
 ***
 
@@ -202,8 +202,7 @@ $ docker compose exec client wget -q -O - http://server:8080
 835b0a608735
 ```
 
-Each request will return the hostname of one of the three servers; repeating the request might yield different
-replicas.
+Each request will return the hostname of one of the three servers; repeating the request might yield different replicas.
 
 ```shell
 $ docker compose exec client wget -q -O - http://server:8080
@@ -225,8 +224,8 @@ The behavior also depends on the client, the DNS cache, and reused connections.
 
 The DNS doesn't decide how to distribute each HTTP request and doesn't provide its own health check control.
 
-For a single entry point, you need a proxy or a load balancer configured to recognize the instances, update when
-they change, and handle the ones that are not available.
+For a single entry point, you need a proxy or a load balancer configured to recognize the instances, update when they
+change, and handle the ones that are not available.
 
 ***
 
@@ -262,8 +261,8 @@ endpoint scaling-server-3 (c450b901078b7e36e254390cbc9e3353849b9ef5b36d00caad5ed
 failed: port is already allocated
 ```
 
-To observe access from the host without generating this conflict, we expose the service port without specifying a
-fixed port on the host:
+To observe access from the host without generating this conflict, we expose the service port without specifying a fixed
+port on the host:
 
 ```yaml
 server:
@@ -299,12 +298,12 @@ scaling-server-2   busybox   "sh -ec 'mkdir -p /w…"   server    45 seconds ago
 scaling-server-3   busybox   "sh -ec 'mkdir -p /w…"   server    45 seconds ago   Up 43 seconds   0.0.0.0:52985->8080/tcp
 ```
 
-We'll see which ports have been assigned to the replicas, and by opening our browser on these ports, we'll get the
-name of the container they're associated with.
+We'll see which ports have been assigned to the replicas, and by opening our browser on these ports, we'll get the name
+of the container they're associated with.
 
 This technique allows us to reach individual replicas, but it doesn't create a single load-balanced endpoint.
-Additionally, the ports can change after recreating the service. In a stack with a proxy, we typically publish only
-the proxy's ports and make the application replicas reachable only on the Docker network.
+Additionally, the ports can change after recreating the service. In a stack with a proxy, we typically publish only the
+proxy's ports and make the application replicas reachable only on the Docker network.
 
 But as already mentioned, we'll tackle this specific topic in the next chapter.
 
@@ -330,26 +329,26 @@ $ docker compose down
 > - shared files need some coordination
 > - sessions must survive instance changes
 
-Scaling works well when the application is set up to handle multiple instances. For example, a server that stores
-the session in local memory could lose the user's login when a subsequent request hits a different replica.
+Scaling works well when the application is set up to handle multiple instances. For example, a server that stores the
+session in local memory could lose the user's login when a subsequent request hits a different replica.
 
 We can use a shared session storage or an application model that doesn't depend on that local state. But regarding
 storage, even the uploads and files you want to keep need a place that won't disappear when you remove a replica.
 
 We also need to be careful that if we attach a named volume to the service, all replicas will mount the same exact
-volume. The same goes for a bind mount with the same source. In this case, we should pay close attention to locking
-and concurrency to avoid replicas stepping on each other's toes.
+volume. The same goes for a bind mount with the same source. In this case, we should pay close attention to locking and
+concurrency to avoid replicas stepping on each other's toes.
 
-More processes writing to the same files do indeed require application-level coordination. So, we're not going to
-try to get three reliable databases by increasing `--scale` and sharing the same data directory. Replicating and
-handling failover for a database requires a specific configuration and is not as simple as it might seem.
+More processes writing to the same files do indeed require application-level coordination. So, we're not going to try to
+get three reliable databases by increasing `--scale` and sharing the same data directory. Replicating and handling
+failover for a database requires a specific configuration and is not as simple as it might seem.
 
-In event patterns, it's not enough for the queue to distribute jobs among the various workers; it also needs to
-handle confirmations, retries, and possible duplicates. A worker that gets interrupted shouldn't lose an activity or
-cause uncontrolled repetition of an operation with external effects.
+In event patterns, it's not enough for the queue to distribute jobs among the various workers; it also needs to handle
+confirmations, retries, and possible duplicates. A worker that gets interrupted shouldn't lose an activity or cause
+uncontrolled repetition of an operation with external effects.
 
-Migrations, global imports and periodic tasks shouldn't start automatically in every replica. For those operations
-we should use separate jobs, as we saw in [chapter 40](../40-running-one-off-jobs/README.md).
+Migrations, global imports and periodic tasks shouldn't start automatically in every replica. For those operations we
+should use separate jobs, as we saw in [chapter 40](../40-running-one-off-jobs/README.md).
 
 ***
 
@@ -365,24 +364,23 @@ failure, you need a recovery strategy and a distributed infrastructure across mu
 
 Increasing the number of replicas with Compose alone doesn't guarantee what's known as high availability.
 
-Compose doesn't automatically move containers to another host, doesn't add replicas in response to traffic, and
-doesn't continuously recreate containers to maintain the configured number. A restart policy can restart an existing
-container, while the number of replicas is applied when we run the appropriate Compose commands.
+Compose doesn't automatically move containers to another host, doesn't add replicas in response to traffic, and doesn't
+continuously recreate containers to maintain the configured number. A restart policy can restart an existing container,
+while the number of replicas is applied when we run the appropriate Compose commands.
 
 For failover and automatic scaling across hosts, you need a specific orchestration solution.
 
-Increasing replicas can also exhaust available resources and degrade performance. Three replicas, each limited to
-256 MiB, can require a total of up to 768 MiB, in addition to the resources of other services.
+Increasing replicas can also exhaust available resources and degrade performance. Three replicas, each limited to 256
+MiB, can require a total of up to 768 MiB, in addition to the resources of other services.
 
-Before increasing the number, let's evaluate the host's capacity and any potential bottlenecks, like disk or
-database.
+Before increasing the number, let's evaluate the host's capacity and any potential bottlenecks, like disk or database.
 
-Finally, having more replicas doesn't automatically make an update stack interruption-free. To mitigate this, you
-need a controlled ingress, readiness checks, version compatibility, and an application strategy to shut down and
-replace instances one at a time.
+Finally, having more replicas doesn't automatically make an update stack interruption-free. To mitigate this, you need a
+controlled ingress, readiness checks, version compatibility, and an application strategy to shut down and replace
+instances one at a time.
 
-Compose is still useful for describing and managing a stack on a single host, but for a production system, we need
-to plan ahead for capacity, backup, and service recovery. And based on the project's needs, we adopt the right
+Compose is still useful for describing and managing a stack on a single host, but for a production system, we need to
+plan ahead for capacity, backup, and service recovery. And based on the project's needs, we adopt the right
 orchestration solution.
 
 ***
