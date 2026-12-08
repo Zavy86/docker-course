@@ -326,9 +326,8 @@ $ docker compose down -v
  ✔ Network registry_default      Removed                                                                            0.1s
 ```
 
-Dal registry possiamo scaricare la stessa immagine su un altro host e avviare l’applicazione anche senza i sorgenti. Ma
-che cosa succederebbe ai dati se perdessimo il volume che li contiene? Nel prossimo capitolo vedremo come salvarli e
-ripristinarli.
+Una volta pubblicata l'immagine nel nostro registry, ci basta specificarla nei nostri file Compose per scaricarla e 
+avviare l'applicazione senza doverla ricostruire dai sorgenti.
 
 ***
 

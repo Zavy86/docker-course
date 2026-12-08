@@ -326,9 +326,8 @@ $ docker compose down -v
  ✔ Network registry_default      Removed                                                                            0.1s
 ```
 
-We can now pull the same image from the registry on another host and run the application there without its source code.
-But what would happen to our data if we lost the volume that holds it? In the next chapter, we’ll back up that data and
-restore it.
+Once we publish the image to our registry, all we need is specify it in the Compose file to pull it and run the
+application without rebuilding it from source.
 
 ***
 
