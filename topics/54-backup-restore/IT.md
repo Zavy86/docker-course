@@ -317,9 +317,27 @@ potrebbe essere necessario per tornare operativi, non sottovalutiamo questo aspe
 
 ***
 
+> __thank you for watching__
+>
+> - build your own projects
+> - keep experimenting
+> - see you next time
+
+Con questo passaggio concludiamo il corso Docker. Siamo partiti dall'avvio di un container e siamo arrivati a costruire,
+configurare, distribuire e mantenere applicazioni composte da più servizi. Ora possiamo consegnare un'immagine pronta
+e una configurazione con cui eseguirla, sapendo anche come osservare il funzionamento dello stack, aggiornarlo e
+recuperarne i dati. Il passo successivo sarà applicare queste conoscenze ai nostri progetti, scegliendo ogni volta
+ciò che serve e verificando che il risultato corrisponda a quello che vogliamo ottenere.
+
+Grazie per aver seguito questo percorso insieme a me, buon lavoro con i vostri progetti e ci vediamo al prossimo video!
+
+Ciaooo
+
+***
+
 > Resources
 >
 > - [Back up and restore Docker volumes](https://docs.docker.com/engine/storage/volumes/#back-up-restore-or-migrate-data-volumes)
 > - [busybox](https://hub.docker.com/_/busybox)
 
-[Prosegui](../54-private-registry/IT.md) al prossimo capitolo.
+[Prosegui](../../contribute/IT.md) alla pagina conclusiva.

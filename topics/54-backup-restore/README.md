@@ -314,6 +314,24 @@ might take to get back up and running. We shouldn't underestimate this aspect.
 
 ***
 
+> __thank you for watching__
+>
+> - build your own projects
+> - keep experimenting
+> - see you next time
+
+With this section, we wrap up our Docker course. We started with running a container and have now covered building,
+configuring, deploying, and maintaining applications composed of multiple services. Now we can deliver a ready image and
+a configuration to run it, knowing how to observe the stack's behavior, update it, and recover its data. The next step
+will be applying these skills to our projects, choosing what we need each time and verifying that the result matches
+what we want to achieve.
+
+Thanks for following this course with me. Good luck with your projects, and I'll see you in the next video!
+
+Bye!
+
+***
+
 > Resources
 >
 > - [Back up and restore Docker volumes][volume-backup]
@@ -321,4 +339,4 @@ might take to get back up and running. We shouldn't underestimate this aspect.
 
 [volume-backup]: https://docs.docker.com/engine/storage/volumes/#back-up-restore-or-migrate-data-volumes
 
-[Continue](../54-private-registry/README.md) to the next chapter.
+[Continue](../../contribute/README.md) to the final page.

@@ -91,8 +91,8 @@ Below is a list of topics covered in this course:
 50. [Troubleshooting stacks](topics/50-troubleshooting-stacks/README.md)
 51. [Remote deployment](topics/51-remote-deployment/README.md)
 52. [Updates and rollbacks](topics/52-updates-rollbacks/README.md)
-53. [Backup and restore](topics/53-backup-restore/README.md)
-54. [Private registry](topics/54-private-registry/README.md)
+53. [Private registry](topics/53-private-registry/README.md)
+54. [Backup and restore](topics/54-backup-restore/README.md)
 
 
 ## Translations

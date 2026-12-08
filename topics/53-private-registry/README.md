@@ -16,10 +16,10 @@ can download the version we've prepared.
 In [chapter 32](../32-images-compose/README.md), we used Compose to publish images to Docker Hub. This time we'll also
 manage the private registry where we'll store them.
 
-In this last chapter of the second part of this course, we'll set up a small, complete environment by starting our
-registry, building a custom application, and publishing its image. Finally, we'll move into a directory that contains
-only a Compose file and use the distributed image, without having access to the Dockerfile or the sources to rebuild it.
-We'll be able to run the entire test on the same computer, using only our Docker Engine to host the registry as well.
+In this chapter, we'll set up a small, complete environment by starting our registry, building a custom application, and
+publishing its image. Finally, we'll move into a directory that contains only a Compose file and use the distributed
+image, without having access to the Dockerfile or the sources to rebuild it. We'll be able to run the entire test on the
+same computer, using only our Docker Engine to host the registry as well.
 
 ***
 
@@ -326,23 +326,9 @@ $ docker compose down -v
  ✔ Network registry_default      Removed                                                                            0.1s
 ```
 
-***
-
-> __thank you for watching__
->
-> - build your own projects
-> - keep experimenting
-> - see you next time
-
-With this section, we wrap up our Docker course. We started with running a container and have now covered building,
-configuring, deploying, and maintaining applications composed of multiple services. Now we can deliver a ready image and
-a configuration to run it, knowing how to observe the stack's behavior, update it, and recover its data. The next step
-will be applying these skills to our projects, choosing what we need each time and verifying that the result matches
-what we want to achieve.
-
-Thanks for following this course with me. Good luck with your projects, and I'll see you in the next video!
-
-Bye!
+We can now pull the same image from the registry on another host and run the application there without its source code.
+But what would happen to our data if we lost the volume that holds it? In the next chapter, we’ll back up that data and
+restore it.
 
 ***
 
@@ -352,4 +338,4 @@ Bye!
 > - [registry](https://hub.docker.com/_/registry)
 > - [nginx](https://hub.docker.com/_/nginx)
 
-[Continue](../../contribute/README.md) to the final page.
+[Continue](../54-backup-restore/README.md) to the next chapter.

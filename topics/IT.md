@@ -64,5 +64,5 @@ Di seguito è riportato un elenco degli argomenti trattati in questo corso:
 50. [Diagnosi degli stack Compose](50-troubleshooting-stacks/IT.md)
 51. [Distribuzione remota](51-remote-deployment/IT.md)
 52. [Aggiornamenti e rollback](52-updates-rollbacks/IT.md)
-53. [Backup e ripristino](53-backup-restore/IT.md)
-54. [Registry privato](54-private-registry/IT.md)
+53. [Registry privato](53-private-registry/IT.md)
+54. [Backup e ripristino](54-backup-restore/IT.md)

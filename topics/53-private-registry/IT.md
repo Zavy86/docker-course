@@ -16,11 +16,11 @@ permettere alle altre installazioni di scaricare la versione che abbiamo prepara
 Nel [capitolo 32](../32-images-compose/IT.md) abbiamo già usato Compose per pubblicare immagini su
 Docker Hub, questa volta gestiremo anche il registry privato nel quale conservarle.
 
-In questo ultimo capitolo della seconda parte di questo corso prepareremo quindi un piccolo ambiente completo, avviando 
-il nostro registry, costruendo un'applicazione personalizzata e pubblicandone l'immagine. Infine ci sposteremo in una 
-directory che contiene soltanto un file Compose e useremo l'immagine distribuita, senza avere a disposizione né il 
-Dockerfile né i sorgenti per ricostruirla. Potremo svolgere tutta la prova sullo stesso computer, usando solo il nostro
-Docker Engine anche per ospitare il registry.
+In questo capitolo prepareremo quindi un piccolo ambiente completo, avviando il nostro registry, costruendo
+un'applicazione personalizzata e pubblicandone l'immagine. Infine ci sposteremo in una directory che contiene soltanto
+un file Compose e useremo l'immagine distribuita, senza avere a disposizione né il Dockerfile né i sorgenti per
+ricostruirla. Potremo svolgere tutta la prova sullo stesso computer, usando solo il nostro Docker Engine anche per
+ospitare il registry.
 
 ***
 
@@ -326,23 +326,9 @@ $ docker compose down -v
  ✔ Network registry_default      Removed                                                                            0.1s
 ```
 
-***
-
-> __thank you for watching__
->
-> - build your own projects
-> - keep experimenting
-> - see you next time
-
-Con questo passaggio concludiamo il corso Docker. Siamo partiti dall'avvio di un container e siamo arrivati a costruire,
-configurare, distribuire e mantenere applicazioni composte da più servizi. Ora possiamo consegnare un'immagine pronta
-e una configurazione con cui eseguirla, sapendo anche come osservare il funzionamento dello stack, aggiornarlo e
-recuperarne i dati. Il passo successivo sarà applicare queste conoscenze ai nostri progetti, scegliendo ogni volta
-ciò che serve e verificando che il risultato corrisponda a quello che vogliamo ottenere.
-
-Grazie per aver seguito questo percorso insieme a me, buon lavoro con i vostri progetti e ci vediamo al prossimo video!
-
-Ciaooo
+Dal registry possiamo scaricare la stessa immagine su un altro host e avviare l’applicazione anche senza i sorgenti. Ma
+che cosa succederebbe ai dati se perdessimo il volume che li contiene? Nel prossimo capitolo vedremo come salvarli e
+ripristinarli.
 
 ***
 
@@ -352,4 +338,4 @@ Ciaooo
 > - [registry](https://hub.docker.com/_/registry)
 > - [nginx](https://hub.docker.com/_/nginx)
 
-[Prosegui](../../contribute/IT.md) alla pagina conclusiva.
+[Prosegui](../54-backup-restore/IT.md) al prossimo capitolo.
