@@ -460,12 +460,6 @@ echo-1 exited with code 0
 
 ***
 
-> __removing a stack and its data__
->
-> - remove containers
-> - keep persistent data
-> - clean up intentionally
-
 To remove just the container of a service, we need to stop it first:
 
 ```shell

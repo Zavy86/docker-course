@@ -42,12 +42,6 @@ When using Docker in rootless mode, we need to check the socket and access requi
 
 ***
 
-> __use an explicit context__
->
-> - SSH protects daemon access
-> - inspect before applying changes
-> - avoid changing the global default
-
 We can now set up the connection. In the commands below, `docker-user@lab.example.com` is a placeholder to be replaced
 with the username and address of our test server.
 

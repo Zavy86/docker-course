@@ -109,7 +109,7 @@ dichiarazione in cima, e ripetiamo il `run`. Il controllo fallirà: dichiarare u
 
 ***
 
-> __applications and the _FILE convention__
+> **applications and the _FILE convention**
 >
 > - _FILE convention
 > - the application must read the file
@@ -184,12 +184,6 @@ password di un database già inizializzato. In quel caso servirebbe anche l'oper
 l'aggiornamento di tutti i client che ci si collegano.
 
 ***
-
-> __secrets at build and runtime__
->
-> - runtime and build are separate
-> - avoid accidental disclosure
-> - keep only safe examples
 
 Un'ultima distinzione da fare è che i secrets assegnati al servizio servono a **runtime** quando eseguiamo il container.
 

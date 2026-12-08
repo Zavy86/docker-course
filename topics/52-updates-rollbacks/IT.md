@@ -319,4 +319,4 @@ potrebbe non bastare a rimettere in funzione il servizio.
 > - [Using Compose in production](https://docs.docker.com/compose/how-tos/production/)
 > - [busybox](https://hub.docker.com/_/busybox)
 
-[Prosegui](../53-backup-restore/IT.md) al prossimo capitolo.
+[Prosegui](../53-private-registry/IT.md) al prossimo capitolo.

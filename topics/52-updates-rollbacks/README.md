@@ -313,4 +313,4 @@ service running again.
 > - [Using Compose in production](https://docs.docker.com/compose/how-tos/production/)
 > - [busybox](https://hub.docker.com/_/busybox)
 
-[Continue](../53-backup-restore/README.md) to the next chapter.
+[Continue](../53-private-registry/README.md) to the next chapter.

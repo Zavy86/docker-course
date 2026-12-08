@@ -109,7 +109,7 @@ available to every service.
 
 ***
 
-> __applications and the _FILE convention__
+> **applications and the _FILE convention**
 >
 > - _FILE convention
 > - the application must read the file
@@ -184,12 +184,6 @@ an already initialized database. In that case, you'd also need to perform the op
 addition to updating all the clients that connect to it.
 
 ***
-
-> __secrets at build and runtime__
->
-> - runtime and build are separate
-> - avoid accidental disclosure
-> - keep only safe examples
 
 The last distinction to make is that the secrets assigned to the service are used at **runtime** when you run the
 container.

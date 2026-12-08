@@ -43,12 +43,6 @@ dobbiamo invece verificare il socket e i requisiti di accesso di quella configur
 
 ***
 
-> __use an explicit context__
->
-> - SSH protects daemon access
-> - inspect before applying changes
-> - avoid changing the global default
-
 Possiamo ora preparare il collegamento. Nei comandi seguenti `docker-user@lab.example.com` è un segnaposto da sostituire
 con l'utente e l'indirizzo del nostro server di prova. 
 
