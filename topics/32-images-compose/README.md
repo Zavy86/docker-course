@@ -23,13 +23,13 @@ None of the three, by themselves, update a running container.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/image
+cd docker-course/sources/compose/image
 ```
 
 Let's look at `compose.yaml` again.
@@ -48,7 +48,7 @@ Linux. This version is smaller and has fewer libraries, but most importantly, it
 To download the image, we use the command:
 
 ```shell
-$ docker compose pull
+docker compose pull
 ```
 ```terminaloutput
 [+] pull 9/9
@@ -58,7 +58,7 @@ $ docker compose pull
 We can start the service with:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -75,7 +75,7 @@ As usual, we can see that the service is active by opening our browser to the ad
 As always, to remove the stack, we use the command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -90,7 +90,7 @@ Now, to see how the `build` command works, we'll replace the welcome page with o
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/image-build
+cd docker-course/sources/compose/image-build
 ```
 
 In which we find the file `index.html`:
@@ -129,7 +129,7 @@ We're not mounting a file in this case; instead, we're copying the `index.html` 
 Now we'll build our custom image with the command:
 
 ```shell
-$ docker compose build
+docker compose build
 ```
 ```terminaloutput
 [+] Building 0.3s (9/9) FINISHED
@@ -156,7 +156,7 @@ $ docker compose build
 Without an `image` field, Compose assigns the built image a name based on the project and service.
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 ```terminaloutput
 ...
@@ -168,7 +168,7 @@ compose-image-build-web:latest              ef085dfbf11f       61.8MB           
 We then start the stack again with the command:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -186,7 +186,7 @@ difference because the file was copied during the build directly into the image 
 So, after you've made changes to the file, to rebuild the image and restart the stack in one step, you use:
 
 ```shell
-$ docker compose up -d --build
+docker compose up -d --build
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED
@@ -216,7 +216,7 @@ And the page will update with the new content.
 Finally, we remove the stack with the command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -260,7 +260,7 @@ label in the image.
 We start the stack with the command:
 
 ```shell
-$ docker compose up -d --build
+docker compose up -d --build
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED
@@ -289,7 +289,7 @@ $ docker compose up -d --build
 Beyond the usual web page, we can check that the label has been applied with the command:
 
 ```shell
-$ docker image inspect compose-image-build-args-web --format '{{ index .Config.Labels "org.opencontainers.image.version" }}'
+docker image inspect compose-image-build-args-web --format '{{ index .Config.Labels "org.opencontainers.image.version" }}'
 ```
 ```terminaloutput
 1.0
@@ -303,7 +303,7 @@ log of the last build we ran.
 If we want to check if there's a newer version of the image specified by `FROM`, we can force it by using:
 
 ```shell
-$ docker compose build --pull
+docker compose build --pull
 ```
 
 In this case it will take a few extra seconds because it will pull the most recent base image before starting the build.
@@ -311,7 +311,7 @@ In this case it will take a few extra seconds because it will pull the most rece
 If instead we want to run all the steps again without reusing the build cache, we can use:
 
 ```shell
-$ docker compose build --no-cache
+docker compose build --no-cache
 ```
 
 In this case, as we see, the base image stays cached, but all the subsequent steps are re-executed.
@@ -325,7 +325,7 @@ which updates the base images during the build process.
 We also remove this stack with the command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -354,7 +354,7 @@ Obviously, you'll replace `zavy86` with your Docker Hub username.
 Then with the command:
 
 ```shell
-$ docker login
+docker login
 ```
 ```terminaloutput
 USING WEB-BASED LOGIN
@@ -368,7 +368,7 @@ Login Succeeded
 We log in, then proceed to rebuild the image with:
 
 ```shell
-$ docker compose build web
+docker compose build web
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED
@@ -398,7 +398,7 @@ auto-generated composite name with the project name and service name.
 So let's move on to publishing the image with the command:
 
 ```shell
-$ docker compose push web
+docker compose push web
 ```
 ```terminaloutput
 [+] push 2/10
@@ -419,7 +419,7 @@ services:
 If we restart the stack, we'll see that everything continues to work correctly:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ``` terminaloutput
 [+] up 2/2
@@ -430,7 +430,7 @@ $ docker compose up -d
 And we remove the stack with the command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -459,7 +459,7 @@ platforms:
 We'll restart the build with:
 
 ```shell
-$ docker compose build --builder multiarch --push web
+docker compose build --builder multiarch --push web
 ```
 ```terminaloutput
 [+] Building 19.0s (14/14) FINISHED                                                                                                                                     
@@ -536,7 +536,7 @@ If this passage gives you an error, you probably haven't yet configured the buil
 Install it with the command:
 
 ```shell
-$ docker buildx create --name multiarch --driver docker-container --use
+docker buildx create --name multiarch --driver docker-container --use
 ```
 
 And you rebuild the images again using the command.

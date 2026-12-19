@@ -23,13 +23,13 @@ limiting how many are kept locally, deciding when to delete the older messages i
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/logs
+cd docker-course/sources/compose/logs
 ```
 
 Let's look at the `compose.yaml` file.
@@ -56,7 +56,7 @@ we're not writing the logs to a file; instead, we'll make sure Docker collects t
 Let's launch the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -67,7 +67,7 @@ $ docker compose up -d
 And let's analyze the logs:
 
 ```shell
-$ docker compose logs -f --timestamps app
+docker compose logs -f --timestamps app
 ```
 ```terminaloutput
 app-1  | 2026-11-14T10:53:23.429826875Z level=warn event=demo_warning
@@ -83,7 +83,7 @@ We then stop reading with `Ctrl+C`, without stopping the container.
 Beyond seeing the logs in real-time, we can also export a portion for a more detailed diagnosis:
 
 ```shell
-$ docker compose logs --no-color --timestamps --since 9m app > logs.txt
+docker compose logs --no-color --timestamps --since 9m app > logs.txt
 ```
 
 This way, Docker will extract the logs from the last 9 minutes of the `app` service and save them in a file on our host.
@@ -133,8 +133,7 @@ the driver will remove the oldest files, ensuring we always have the most recent
 Restart the stack:
 
 ```shell
-$ docker compose up -d
-$ 
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -144,7 +143,7 @@ $
 And let's verify the options applied:
 
 ```shell
-$ docker inspect $(docker compose ps -q app) --format '{{json .HostConfig.LogConfig}}' | jq
+docker inspect $(docker compose ps -q app) --format '{{json .HostConfig.LogConfig}}' | jq
 ```
 ```json
 {
@@ -162,7 +161,7 @@ files.
 Once the tests are done, stop the stack with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

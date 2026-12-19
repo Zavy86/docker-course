@@ -29,19 +29,19 @@ raccolta dei dati e arriveremo a simulare un guasto, così da seguire il percors
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/monitoring
+cd docker-course/sources/compose/monitoring
 ```
 
 E vediamo quali file contiene:
 
 ```shell
-$ ls
+ls
 ```
 ```terminaloutput
 alerts.yaml
@@ -104,7 +104,7 @@ volume `prometheus-data` per mantenere i dati anche quando ricreiamo il containe
 A questo punto possiamo avviare lo stack.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 
 Una volta avviato il servizio, apriamo `http://localhost:9090` e apriamo la pagina dei target nel menu status. Se quello
@@ -223,7 +223,7 @@ Prima di applicare le modifiche, controlliamo la configurazione di entrambi i se
 dalle rispettive immagini, sia per Prometheus:
 
 ```shell
-$ docker compose run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yaml
+docker compose run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yaml
 ```
 ```terminaloutput
 [+] run 1/1
@@ -238,7 +238,7 @@ Checking /etc/prometheus/alerts.yaml
 Che per Alertmanager:
 
 ```shell
-$ docker compose run --rm --no-deps --entrypoint amtool alertmanager check-config /etc/alertmanager/alertmanager.yaml
+docker compose run --rm --no-deps --entrypoint amtool alertmanager check-config /etc/alertmanager/alertmanager.yaml
 ```
 ```terminaloutput
 [+] run 10/10
@@ -257,7 +257,7 @@ Found:
 Se tutto è andato a buon fine, ricreiamo i container per caricare i nuovi file:
 
 ```shell
-$ docker compose up -d --force-recreate
+docker compose up -d --force-recreate
 ```
 ```terminaloutput
 [+] up 2/2
@@ -277,7 +277,7 @@ raccolta fallirà, mentre Prometheus continuerà a funzionare e potrà quindi ri
 Applichiamo la modifica con forzando la ricreazione del container:
 
 ```shell
-$ docker compose up -d --force-recreate prometheus
+docker compose up -d --force-recreate prometheus
 ```
 ```terminaloutput
 [+] up 1/1
@@ -297,7 +297,7 @@ Dopo alcuni cicli di raccolta e valutazione vedremo `up` scendere a zero e l'all
 Terminata la prova, ripristiniamo `localhost:9090` e ricreiamo Prometheus con lo stesso comando:
 
 ```shell
-$ docker compose up -d --force-recreate prometheus
+docker compose up -d --force-recreate prometheus
 ```
 ```terminaloutput
 [+] up 1/1
@@ -316,7 +316,7 @@ porte identificano due serie diverse, quindi il nuovo valore di `9090` non sosti
 Stoppiamo infine lo stack con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

@@ -24,13 +24,13 @@ them from CPU and memory limits.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/resources
+cd docker-course/sources/compose/resources
 ```
 
 Let's look at the `compose.yaml` file.
@@ -91,7 +91,7 @@ mean the machine automatically has 10 GB available for them.
 So let's proceed with starting the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -102,7 +102,7 @@ $ docker compose up -d
 And let's check the actual settings with the command:
 
 ```shell
-$ docker inspect --format '{{ json .HostConfig }}' $(docker compose ps -q app) | jq '{ NanoCpus, Memory, PidsLimit }'
+docker inspect --format '{{ json .HostConfig }}' $(docker compose ps -q app) | jq '{ NanoCpus, Memory, PidsLimit }'
 ```
 ```json
 {
@@ -118,7 +118,7 @@ first value uses millionths of CPU, not a clock frequency.
 To check the runtime statistics instead, we use the command:
 
 ```shell
-$ docker stats --no-stream $(docker compose ps -q app)
+docker stats --no-stream $(docker compose ps -q app)
 ```
 ```terminaloutput
 CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O    PIDS
@@ -152,7 +152,7 @@ they're not just about the files open on the disk.
 To enable the new limits, we restart the service with the command:
 
 ```shell
-$ docker compose up -d app
+docker compose up -d app
 ```
 ```terminaloutput
 [+] up 1/1
@@ -162,7 +162,7 @@ $ docker compose up -d app
 And let's verify the limits with the command:
 
 ```shell
-$ docker compose exec app sh -c 'ulimit -Sn; ulimit -Hn'
+docker compose exec app sh -c 'ulimit -Sn; ulimit -Hn'
 ```
 ```terminaloutput
 1024
@@ -229,7 +229,7 @@ time, not a separate time assigned to each child process.
 To enable the new limits, we restart the service with the command:
 
 ```shell
-$ docker compose up -d app
+docker compose up -d app
 ```
 ```terminaloutput
 [+] up 1/1
@@ -239,7 +239,7 @@ $ docker compose up -d app
 Then we check the space with the command:
 
 ```shell
-$ docker compose exec app df -h /dev/shm
+docker compose exec app df -h /dev/shm
 ```
 ```terminaloutput
 Filesystem                Size      Used Available Use% Mounted on
@@ -249,7 +249,7 @@ shm                      16.0M         0     16.0M   0% /dev/shm
 We wrap it all up with the usual command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

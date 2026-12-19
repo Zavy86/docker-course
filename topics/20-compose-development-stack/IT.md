@@ -28,13 +28,13 @@ Vediamolo quindi in azione su uno stack di sviluppo locale per un'applicazione *
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 E spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/source/subscriptions
+cd docker-course/source/subscriptions
 ```
 
 In cui è presente il nostro progetto di web application Node/Postgres chiamato **subscriptions** comprensivo del file di
@@ -43,7 +43,7 @@ configurazione di Docker Compose.
 Diamo un occhiata in giro:
 
 ```shell
-$ tree
+tree
 ```
 
 Possiamo vedere all'interno della directory il file `package.json` che contiene tutte le informazioni sulla nostra web
@@ -54,7 +54,7 @@ Il `Dockerfile` è molto simile a quello visto nel capitolo precedente, soffermi
 [`docker-compose.yml`](../../sources/subscriptions/docker-compose.yml):
 
 ```shell
-$ cat docker-compose.yml
+cat docker-compose.yml
 ```
 
 Senza soffermarci troppo sulla sintassi YAML del Compose, come possiamo vedere il file è strutturato in più sezioni. La 
@@ -77,7 +77,7 @@ il servizio `app` dipende dal servizio `db`, in modo che Docker Compose avvii pr
 Procediamo quindi con l'avvio dello stack, per farlo dovremo semplicemente lanciare il comando:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] Running 11/11
@@ -225,26 +225,26 @@ entrambi i container e li fermerebbe.
 In alternativa potremmo aprire una nuova console, spostarci nella directory del progetto e lanciare il comando:
 
 ```shell
-$ docker compose stop
+docker compose stop
 ```
 
 Per riavviare lo stack in un secondo momento invece, potremmo utilizzare il comando:
 
 ```shell
-$ docker compose start
+docker compose start
 ```
 
 Se volessimo rimuovere completamente lo stack, compresi i container, la rete e i volumi, potremmo utilizzare il comando:  
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 
 In questo modo però, a differenza di usare stop e start, perderemo anche tutti i dati salvati all'interno del volume del
 container del database Postgres. Per poter riavviare lo stack in futuro, dovremmo nuovamente lanciare il comando:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 
 Che si occuperò per l'appunto di ricreare tutto lo stack da zero ed eseguirlo poi in background.

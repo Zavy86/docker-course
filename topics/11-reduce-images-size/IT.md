@@ -192,19 +192,19 @@ sorgenti riducendo di fatto anche la superficie di attacco sfruttando eventuali 
 Per vedere nella pratica come funziona il multi-stage build, creiamo una nuova cartella di lavoro:
 
 ```shell
-$ mkdir hello-multi-stage && cd $_
+mkdir hello-multi-stage && cd $_
 ```
 
 Copiamoci il file sorgente creato precedentemente:
 
 ```shell
-$ cp ../hello/hello.c ./
+cp ../hello/hello.c ./
 ```
 
 E andiamo a creare il nostro Dockerfile multi-stage:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 Come avevamo visto nei capitoli precedenti, la prima istruzione di un Dockerfile deve necessariamente essere `FROM`,
@@ -245,7 +245,7 @@ terminato il tutto la prima immagine verrà scartata (restando comunque a dispos
 risultato sarà solamente la seconda immagine super leggera.
 
 ```shell
-$ docker build -t hello-multi-stage .
+docker build -t hello-multi-stage .
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                                                                                docker:linux
@@ -273,7 +273,7 @@ $ docker build -t hello-multi-stage .
 Se proviamo infatti a lanciare il comando:
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 
 Vedremo che le due immagini hanno dimensioni notevolmente diverse:
@@ -287,7 +287,7 @@ hello                latest    0d0307813688   1 days ago      174MB
 E se proviamo a lanciare il nostro container vedremo che tutto continua a funzionare come di consueto:
 
 ```shell
-$ docker run hello-multi-stage
+docker run hello-multi-stage
 ```
 ```terminaloutput
 Hello World!
@@ -297,7 +297,7 @@ Per completezza vi dico anche che è possibile sfruttare gli alias degli stage p
 un'immagine di quel livello, per esempio potremo voler creare:
 
 ```shell
-$ docker build --target compiler -t hello-compiler .
+docker build --target compiler -t hello-compiler .
 ```
 ```terminaloutput
 [+] Building 0.0s (9/9) FINISHED                                                                                                                                  docker:linux
@@ -322,7 +322,7 @@ In questo caso l'immagine generata sarà quella di compilazione del programma, a
 effettuare eventuali debug o tests:
 
 ```shell
-$ docker run -ti hello-compiler sh
+docker run -ti hello-compiler sh
 ```
 ```shell
 # ls -l

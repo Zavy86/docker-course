@@ -23,13 +23,13 @@ bisogno, limitando così le comunicazioni possibili che è sempre una buona prat
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/lookup
+cd docker-course/sources/compose/lookup
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -49,7 +49,7 @@ Come possiamo vedere è un semplice stack con al suo interno due servizi, un web
 del container e `8080` sull'host, e un client (busybox), procediamo quindi avviandolo in background:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -61,7 +61,7 @@ $ docker compose up -d
 Proviamo ora a eseguire un lookup: 
 
 ```shell
-$ docker compose exec client nslookup server
+docker compose exec client nslookup server
 ```
 ```terminaloutput
 Server:  127.0.0.11
@@ -78,7 +78,7 @@ Come possiamo vedere cercando tramite il nome del servizio abbiamo ottenuto l'in
 Proviamo ora a richiedere la pagina tramite `wget`:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:80
+docker compose exec client wget -q -O - http://server:80
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -115,7 +115,7 @@ la porta `80`, ma dovremmo invece puntare all'indirizzo [http://localhost:8080](
 Una volta terminate le prove stoppiamo tutto con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3
@@ -197,7 +197,7 @@ una propria assegnazione di reti continuerebbe a usare la rete predefinita.
 Avviamo lo stack con:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 6/6
@@ -214,7 +214,7 @@ E come possiamo infatti vedere, a differenza di prima, ora ci troviamo solamente
 Proviamo ora a testare un po' di connessioni partendo dal container `app`:
 
 ```shell
-$ docker compose exec app nslookup backend
+docker compose exec app nslookup backend
 ```
 ```terminaloutput
 Server:         127.0.0.11
@@ -228,7 +228,7 @@ Come possiamo vedere non siamo in grado di risolvere l'indirizzo del servizio `b
 pagina web:
 
 ```shell
-$ docker compose exec app wget -q -T 3 -O - http://backend
+docker compose exec app wget -q -T 3 -O - http://backend
 ```
 ```terminaloutput
 wget: bad address 'backend'
@@ -237,7 +237,7 @@ wget: bad address 'backend'
 Mentre se facciamo la stessa prova dal container `frontend`:
 
 ```shell
-$ docker compose exec frontend wget -q -T 3 -O - http://backend
+docker compose exec frontend wget -q -T 3 -O - http://backend
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -270,8 +270,7 @@ security features and capabilities please refer to
 Riusciremo a ottenere la pagina web, anche sfruttando l'alias `data-service`:
 
 ```shell
-$ docker compose up -d
-$ docker compose exec frontend wget -q -T 3 -O - http://data-service
+docker compose exec frontend wget -q -T 3 -O - http://data-service
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -330,7 +329,7 @@ i servizi che dovranno comunicare con l'esterno.
 Stoppiamo tutto con il solito:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 5/5

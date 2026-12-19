@@ -31,8 +31,8 @@ As mentioned, if you are using Docker Desktop, the new builder is already availa
 you are on a Linux host, as in this case, you first need to enable it with these two commands:
 
 ```shell
-$ docker buildx create --use
-$ docker buildx inspect --bootstrap
+docker buildx create --use
+docker buildx inspect --bootstrap
 ```
 
 Now we can proceed with building multi-platform images.
@@ -47,19 +47,19 @@ Let's see how to perform a multi-platform build in a single command, tagging and
 If you haven't done so already, clone the repository for this course:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move to the directory:
 
 ```shell
-$ cd docker-course/source/clock
+cd docker-course/source/clock
 ```
 
 And now let's perform the multi-platform build with the following command:
 
 ```shell
-$ docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --push .
+docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --push .
 ```
 
 Make sure to replace `zavy86` with your username.
@@ -94,7 +94,7 @@ Make sure to replace `zavy86` with your username.
 Now let's verify that everything was executed correctly by running the following command:
 
 ```shell
-$ docker manifest inspect zavy86/clock
+docker manifest inspect zavy86/clock
 ```
 
 Where you can see in the `manifests` section that several images have been created, one for each platform:
@@ -142,7 +142,7 @@ your computer; it will remain available only in the cache. If you want to force 
 purposes, you should replace the `--push` option with the `--output` option as follows:
 
 ```shell
-$ docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --output type=oci,dest=clock.oci .
+docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --output type=oci,dest=clock.oci .
 ```
 
 At this point, you will find in the current directory a new file `clock.oci`, which represents the multi-platform image. 

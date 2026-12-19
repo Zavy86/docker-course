@@ -28,7 +28,7 @@ physical datacenter.
 If we start a container in interactive mode, as we did before, with the command:
 
 ```shell
-$ docker run -ti alpine
+docker run -ti alpine
 ```
 
 You can detach from the container at any time using the shortcut sequence `^P` and `^Q`. Be careful not to use the `^C` 
@@ -42,13 +42,13 @@ If you want to manually change this shortcut sequence, you can do so with the `-
 desired key sequence string. For example:
 
 ```shell
-$ docker run -ti --detach-keys ctrl-x alpine
+docker run -ti --detach-keys ctrl-x alpine
 ```
 
 Then, press `^X` to detach from the container and verify that the container is still running with:
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE     COMMAND     [...]
@@ -61,7 +61,7 @@ configuration file.
 If we are running a container in non-interactive mode, for example, by relaunching the container:
 
 ```shell
-$ docker run zavy86/clock
+docker run zavy86/clock
 ```
 
 If we try to detach from the container using the `^P` and `^Q` shortcut, nothing will happen, because since we are not
@@ -83,7 +83,7 @@ terminal.
 To reattach to a background container, you can use the `attach` command followed by the container ID:
 
 ```shell
-$ docker attach 9dd
+docker attach 9dd
 ```
 
 To use this command, the container must still be running and keep in mind that multiple clients can attach to the same 
@@ -99,7 +99,7 @@ that case, you can simply use the `logs` command with the `--follow` option to m
 If instead you want to reattach to a container that has been stopped, first find its ID with the command:
 
 ```shell
-$ docker ps -a
+docker ps -a
 ```
 
 And indeed, if the container is in the Exited state, as in the case of our previous alpine container:
@@ -112,14 +112,14 @@ CONTAINER ID   IMAGE     COMMAND     [...]   STATUS                       [...]
 Before we can reattach, we need to restart the container using the `start` command followed by the container ID:
 
 ```shell
-$ docker start 76b
+docker start 76b
 ```
 
 In this way, the container will be restarted with the exact same settings with which it was originally created, and you
 can then reconnect to it using the `attach` command:
 
 ```shell
-$ docker attach 76b
+docker attach 76b
 ```
 
 As you can see, we are once again in the container's shell.

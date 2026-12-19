@@ -20,13 +20,13 @@ strutturata, cosìcché Compose leggerà questi dati per capire come dovrà comp
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory dell'esempio precedente:
 
 ```shell
-$ cd docker-course/sources/compose/syntax
+cd docker-course/sources/compose/syntax
 ```
 
 E analizziamo nuovamente il file `compose.yaml`:
@@ -291,7 +291,7 @@ environment:
 Ritorniamo ora nel nostro file di esempio e proviamo nuovamente a validarlo con il comando:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 
 Se il comando stampa la configurazione interpretata e termina senza errori, significa che ha superato la validazione.
@@ -312,7 +312,7 @@ services:
 Ed eseguiamo di nuovo la validazione:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 validating compose.yaml: services.web.ports must be a array
@@ -323,7 +323,7 @@ Come possiamo vedere l'errore ci segnala che `ports` deve essere una lista, non 
 Togliendo `-q` possiamo anche vedere come la configurazione viene interpretata da Compose:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: compose

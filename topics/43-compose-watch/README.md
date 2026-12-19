@@ -35,19 +35,19 @@ In this chapter, we'll try these actions and see how to manage a Watch session.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/watch
+cd docker-course/sources/compose/watch
 ```
 
 And let's break down the structure of this stack:
 
 ```shell
-$ tree
+tree
 ```
 ```terminaloutput
 .watch/
@@ -116,7 +116,7 @@ the container. The optional `ignore` option is always relative to the observed p
 Let's launch the stack and see what happens:
 
 ```shell
-$ docker compose up --build --watch
+docker compose up --build --watch
 ```
 ```terminaloutput
 [+] Building 0.3s (10/10) FINISHED                                                                  
@@ -160,7 +160,7 @@ exposed.
 In another terminal, we're then going to modify its source code:
 
 ```shell
-$ nano site/index.html
+nano site/index.html
 ```
 ```html
 <!doctype html>
@@ -222,7 +222,7 @@ Stop the session with `Ctrl+C` and add this second rule to the `watch` list:
 And we restart the stack again:
 
 ```shell
-$ docker compose up --build --watch
+docker compose up --build --watch
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                  
@@ -258,7 +258,7 @@ Attaching to web-1
 In another terminal, modify the comment in `httpd.conf`:
 
 ```shell
-$ nano httpd.conf
+nano httpd.conf
 ```
 ```conf
 # Demo server configuration updated
@@ -287,7 +287,7 @@ We stop the session again with `Ctrl+C` and add a third rule:
 And we restart the new stack:
 
 ```shell
-$ docker compose up --build --watch
+docker compose up --build --watch
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                  
@@ -323,7 +323,7 @@ Attaching to web-1
 In another terminal, we're going to modify the `Dockerfile` by adding an environment variable, for example:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 ```dockerfile
 ENV DEMO_BUILD=test
@@ -386,7 +386,7 @@ Container watch-web-1 Recreated
 Obviously, this time the container ID will change too, and when it becomes available again, we can check the variable:
 
 ```shell
-$ docker compose exec web printenv DEMO_BUILD
+docker compose exec web printenv DEMO_BUILD
 ```
 ```terminaloutput
 test
@@ -400,7 +400,7 @@ An extra detail, if we prefer to separate the application logs from the Watch me
 usual `CTRL+C` and restart it with these two separate commands: first, the build:
 
 ```shell
-$ docker compose up -d --build
+docker compose up -d --build
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                  
@@ -434,7 +434,7 @@ $ docker compose up -d --build
 And then there's the watch:
 
 ```shell
-$ docker compose watch --no-up
+docker compose watch --no-up
 ```
 ```terminaloutput
 Watch enabled
@@ -443,7 +443,7 @@ Watch enabled
 In this way, by modifying the comment again in `httpd.conf`:
 
 ```shell
-$ nano httpd.conf
+nano httpd.conf
 ```
 ```conf
 # Demo server configuration
@@ -462,7 +462,7 @@ The `--no-up` option observes services that are already running. Pressing `Ctrl+
 the Watch, not the background services that were started previously.
 
 ```shell
-$ docker ps
+docker ps
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                    NAMES
@@ -472,7 +472,7 @@ CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS   
 So as always, we stop the whole stack with the command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

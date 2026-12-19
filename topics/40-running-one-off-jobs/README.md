@@ -27,13 +27,13 @@ stay stopped, and we can check what went wrong.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/jobs
+cd docker-course/sources/compose/jobs
 ```
 
 Let's look at the `compose.yaml` file.
@@ -52,7 +52,7 @@ example), but we can still call it directly, as we saw in the previous chapters.
 So let's proceed with the command:
 
 ```shell
-$ docker compose run --rm tools
+docker compose run --rm tools
 ```
 ```terminaloutput
 [+] run 1/1
@@ -70,7 +70,7 @@ As you've seen in the first part of this course, we can also specify an alternat
 of our stack services by listing it after the service name:
 
 ```shell
-$ docker compose run --rm tools uname -m
+docker compose run --rm tools uname -m
 ```
 ```terminaloutput
 Container jobs-tools-run-61b8ae226bbd Creating 
@@ -90,14 +90,14 @@ it with `--service-ports` or through an explicit mapping via `-p`.
 Typically, `run` starts any necessary dependencies too. If they're already ready or if they don't need to be started for
 the command we're running, we can add `--no-deps` to avoid starting them.
 
-...
+---
 
 To see the difference with `exec`, we start a container from the service and keep it waiting.
 
 We'll replace the line `command` in the file with this:
 
 ```shell
-$ nano compose.yaml
+nano compose.yaml
 ```
 ```yaml
 command: [ "sleep", "infinity" ]
@@ -106,7 +106,7 @@ command: [ "sleep", "infinity" ]
 We'll start the service container again:
 
 ```shell
-$ docker compose up -d tools
+docker compose up -d tools
 ```
 ```terminaloutput
 [+] up 1/1
@@ -116,7 +116,7 @@ $ docker compose up -d tools
 And we run the `uname` command via the `exec` option:
 
 ```shell
-$ docker compose exec tools uname -m
+docker compose exec tools uname -m
 ```
 ```terminaloutput
 aarch64
@@ -125,7 +125,7 @@ aarch64
 After getting the container architecture again, we launch the same command via `run`:
 
 ```shell
-$ docker compose run --rm tools uname -m
+docker compose run --rm tools uname -m
 ```
 ```terminaloutput
 Container jobs-tools-run-507bfaca8848 Creating 
@@ -136,7 +136,7 @@ aarch64
 Finally, we check which containers are still running using `ps`:
 
 ```shell
-$ docker compose ps -a
+docker compose ps
 ```
 ```terminaloutput
 NAME           IMAGE     COMMAND            SERVICE   CREATED              STATUS              
@@ -151,7 +151,7 @@ then deletes it, leaving only the first one running.
 This can easily give us an idea that if we wanted to enter the shell of an existing service, we could use:
 
 ```shell
-$ docker compose exec tools sh
+docker compose exec tools sh
 ```
 
 Once inside the shell, we can for example run the command:
@@ -170,7 +170,7 @@ Let's be careful that a command run with `exec` doesn't become a permanent modif
 If we run it again:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME           IMAGE     COMMAND            SERVICE   CREATED              STATUS              
@@ -182,7 +182,7 @@ We'll see that the container is still running with the command `sleep infinity`.
 Let's stop everything as usual with the command:
 
 ```shell
-$ docker compose --profile "*" down
+docker compose --profile "*" down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -258,7 +258,7 @@ The condition `service_completed_successfully` requires that the `prepare` servi
 So let's launch this stack and see what happens:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 4/4
@@ -273,7 +273,7 @@ As you can see, the `prepare` container starts first, and once it's done, the `a
 If we check the active processes:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   CREATED          STATUS                     
@@ -287,7 +287,7 @@ We'll see that the `prepare` container was started and exited successfully (exit
 If we check the logs:
 
 ```shell
-$ docker compose logs
+docker compose logs
 ```
 ```terminaloutput
 prepare-1  | Preparation completed
@@ -302,7 +302,7 @@ To observe the error case, let's first run `docker compose down` (without the `-
 with restarting the stack.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -318,7 +318,7 @@ As you can see, in this case the file in the volume was already present, so our 
 If we check the processes:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   CREATED          STATUS                      
@@ -336,7 +336,7 @@ Moreover, it's not even a guarantee of one-off execution for the entire life of 
 Let's stop the stack again, this time with:
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
 ```terminaloutput
 [+] down 3/3

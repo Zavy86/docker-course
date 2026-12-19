@@ -26,13 +26,13 @@ Let's see it in practice.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/projects
+cd docker-course/sources/compose/projects
 ```
 
 Let's look at `compose.yaml` again.
@@ -52,7 +52,7 @@ host.
 Let's start the two project instances:
 
 ```shell
-$ docker compose -p blue up -d
+docker compose -p blue up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -60,7 +60,7 @@ $ docker compose -p blue up -d
  ✔ Container blue-web-1  Started                                                                                    0.2s
 ```
 ```shell
-$ docker compose -p green up -d
+docker compose -p green up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -77,7 +77,7 @@ without customizing its name, we would similarly have `blue_data` and `green_dat
 If we ran the `ps` command now, Compose wouldn't find any active stacks in the current directory.
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME   IMAGE   COMMAND   SERVICE   CREATED   STATUS    PORTS
@@ -86,7 +86,7 @@ NAME   IMAGE   COMMAND   SERVICE   CREATED   STATUS    PORTS
 We should specify the right project with `-p` to see the active containers:
 
 ```shell
-$ docker compose -p blue ps
+docker compose -p blue ps
 ```
 ```terminaloutput
 NAME         IMAGE   COMMAND                  SERVICE   CREATED         STATUS         PORTS
@@ -98,7 +98,7 @@ In this case, we can also see which port was assigned to the `blue` project.
 To find the port assigned to the project `green`, we can use the same command or the command:
 
 ```shell
-$ docker compose -p green port web 80
+docker compose -p green port web 80
 ```
 ```terminaloutput
 0.0.0.0:49978
@@ -150,7 +150,7 @@ We can see, among other things, `com.docker.compose.project` and `com.docker.com
 useful for filtering containers of a specific project or service without knowing their full name:
 
 ```shell
-$ docker ps -a --filter label=com.docker.compose.project=blue
+docker ps -a --filter label=com.docker.compose.project=blue
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE   COMMAND                  CREATED          STATUS          PORTS                     NAMES
@@ -164,7 +164,7 @@ The prefix `com.docker.compose` is reserved for Compose, so we can't use it for 
 Now let's stop only the project `blue`:
 
 ```shell
-$ docker compose -p blue stop
+docker compose -p blue stop
 ```
 ```terminaloutput
 [+] stop 1/1
@@ -174,7 +174,7 @@ $ docker compose -p blue stop
 As you can see, the project `green` is still running smoothly:
 
 ```shell
-$ docker compose -p green ps
+docker compose -p green ps
 ```
 ```terminaloutput
 NAME          IMAGE   COMMAND                  SERVICE   CREATED          STATUS          PORTS
@@ -184,7 +184,7 @@ green-web-1   nginx   "/docker-entrypoint.…"   web       27 seconds ago   Up 2
 We can then restart it with the command:
 
 ```shell
-$ docker compose -p blue start
+docker compose -p blue start
 ```
 ```terminaloutput
 [+] start 1/1
@@ -197,7 +197,7 @@ name manually, we'll always need to continue using that name to interact with it
 If we omit the `-p` parameter, Compose might show us an empty stack:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME   IMAGE   COMMAND   SERVICE   CREATED   STATUS   PORTS
@@ -206,7 +206,7 @@ NAME   IMAGE   COMMAND   SERVICE   CREATED   STATUS   PORTS
 It doesn't mean the containers have disappeared, in fact, if we check with:
 
 ```shell
-$ docker compose ls -a
+docker compose ls -a
 ```
 ```terminaloutput
 NAME            STATUS       CONFIG FILES
@@ -244,7 +244,7 @@ Changing the project name doesn't rename or migrate the previous stack if we lau
 run something like:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -329,7 +329,7 @@ First, let's stop and remove the `demo` project so we can also delete its defaul
 configuration.
 
 ```shell
-$ docker compose -p demo down
+docker compose -p demo down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -340,7 +340,7 @@ $ docker compose -p demo down
 The other two instances remain active. So let's run the command:
 
 ```shell
-$ docker network create ingress
+docker network create ingress
 ```
 ```terminaloutput
 af43623359f4a70fdf3432defa0c426338e4181cf62b56dbe30a2e6ff04273ce
@@ -372,7 +372,7 @@ section where we declare the `ingress` network as external, using the name we cr
 Restart the project with:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -382,7 +382,7 @@ $ docker compose up -d
 And let's check that the container is connected to the network `ingress`:
 
 ```shell
-$ docker network inspect ingress
+docker network inspect ingress
 ```
 ```terminaloutput
 [
@@ -421,16 +421,16 @@ manually.
 Let's do some cleanup by stopping and removing the three projects we created in this chapter:
 
 ```shell
-$ docker compose -p demo down
-$ docker compose -p blue down
-$ docker compose -p green down
+docker compose -p demo down
+docker compose -p blue down
+docker compose -p green down
 ```
 
 The external network is not removed with `down`. In this test, we created it ourselves, and after removing all the
 containers that used it, we can delete it separately with the command:
 
 ```shell
-$ docker network rm ingress
+docker network rm ingress
 ```
 ```terminaloutput
 ingress

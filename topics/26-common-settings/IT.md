@@ -24,13 +24,13 @@ In questo capitolo vedremo come configurare le impostazioni di storage, networki
 Per prima cosa, per modificare le impostazioni di Docker dovremo agire sul file:
 
 ```shell
-$ nano /etc/docker/daemon.json
+nano /etc/docker/daemon.json
 ```
 
 Oppure qualora stessimo eseguendo Docker in modalità rootless dovremo modificare il file:
 
 ```shell
-$ nano ~/.config/docker/daemon.json
+nano ~/.config/docker/daemon.json
 ```
 
 O ancora se state utilizzando Docker Desktop, in ambiente Windows o MacOS, fate riferimento alla sezione impostazioni.
@@ -195,7 +195,7 @@ detto all'inizio fate riferimento alla documentazione ufficiale per approfondire
 Una volta terminato di apportare tutte le modifiche che riteniamo necessarie, dovremo ricordarci di riavviare Docker:
 
 ```shell
-$ sudo systemctl restart docker
+sudo systemctl restart docker
 ```
 
 ***

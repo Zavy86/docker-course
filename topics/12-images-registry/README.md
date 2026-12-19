@@ -54,7 +54,7 @@ Go to the [registration page](https://app.docker.com/signup) and fill out the fo
 Once you have confirmed your verification email and completed the registration, you need to log in via the CLI.
 
 ```shell
-$ docker login
+docker login
 ```
 
 You will be redirected to the Docker website where you can enter your credentials to access your account.
@@ -68,8 +68,8 @@ Next, to publish our first image to a registry, we must first tag it with a name
 For example, if we want to use Docker Hub, we need to use the `username/image` syntax. In my case:
 
 ```shell
-$ docker tag figlet zavy86/figlet
-$ docker image ls
+docker tag figlet zavy86/figlet
+docker image ls
 ```
 ```terminaloutput
 REPOSITORY      TAG        IMAGE ID       CREATED         SIZE
@@ -83,7 +83,7 @@ of these images, the result will be identical.
 Now that we have a compatible name, let's proceed with publishing:
 
 ```shell
-$ docker push zavy86/figlet
+docker push zavy86/figlet
 ```
 ```terminaloutput
 Using default tag: latest
@@ -122,7 +122,7 @@ However, for this tutorial, we will keep things simple and use the standard Dock
 Let's start a container with the registry image:
 
 ```shell
-$ docker run --name registry -d -p 5000:5000 registry:2
+docker run --name registry -d -p 5000:5000 registry:2
 ```
 
 Done, at this point we can tag and publish images to our private registry.
@@ -131,13 +131,13 @@ For example, if we want to distribute our `figlet` image on our registry, we jus
 private registry (making sure to also specify the port):
 
 ```shell
-$ docker tag figlet localhost:5000/figlet
+docker tag figlet localhost:5000/figlet
 ```
 
 And finally, perform the push:
 
 ```shell
-$ docker push localhost:5000/figlet
+docker push localhost:5000/figlet
 ```
 ```terminaloutput
 Using default tag: latest

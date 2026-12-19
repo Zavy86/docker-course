@@ -20,13 +20,13 @@ Let's see what a simple local development workflow for a **Node.js** application
 If you haven't already, clone the repository for this course:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 This could represent any repository where we will insert our project and then move to the directory:
 
 ```shell
-$ cd docker-course/source/namer
+cd docker-course/source/namer
 ```
 
 Here we have our Node web application project called **namer**, which includes a Dockerfile.
@@ -34,7 +34,7 @@ Here we have our Node web application project called **namer**, which includes a
 Let's take a look around:
 
 ```shell
-$ tree
+tree
 ```
 
 Inside the `public` directory, you can find the `index.html` file, which serves as the main web page of our application,
@@ -44,7 +44,7 @@ about our application, and a `server.js` file with the Node server code.
 Let's take a closer look at the [`Dockerfile`](../../sources/namer/Dockerfile):
 
 ```shell
-$ cat Dockerfile
+cat Dockerfile
 ```
 
 As we can see, it is quite simple. It starts from the official Node image and globally installs `nodemon`, a package
@@ -55,7 +55,7 @@ standard port for Node.js.
 Let's proceed with building the image:
 
 ```shell
-$ docker build -t namer .
+docker build -t namer .
 ```
 ```terminaloutput
 [+] Building 1.2s (8/8) FINISHED                                                                                                                                  docker:linux
@@ -77,7 +77,7 @@ $ docker build -t namer .
 At this point, all that remains is to start the container with some additional parameters:
 
 ```shell
-$ docker run --rm -ti -p 3000:3000 -v $(pwd):/app namer
+docker run --rm -ti -p 3000:3000 -v $(pwd):/app namer
 ```
 
 The first parameter `--rm` means that the container will be removed after execution. The `-ti` parameter, as previously
@@ -121,7 +121,7 @@ Let's assume we want to modify something in the code of our project.
 Open the `server.js` file:
 
 ```shell
-$ nano server.js
+nano server.js
 ```
 
 And let's modify line `31` to add a log for each generated name.
@@ -147,7 +147,7 @@ You will now notice a new directory, `node_modules`, which contains all the depe
 `package.json`.
 
 ```shell
-$ ls -l
+ls -l
 ```
 ```terminaloutput
 total 120
@@ -166,7 +166,7 @@ install dependencies every time the container starts, saving both time and bandw
 If, for any reason, we delete this folder:
 
 ```shell
-$ rm -R node_modules 
+rm -R node_modules 
 ```
 
 At the next container startup, it will be automatically recreated.

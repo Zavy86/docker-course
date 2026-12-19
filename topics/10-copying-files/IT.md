@@ -33,7 +33,7 @@ Ma vediamolo nella pratica.
 Partiamo con il creare una nuova directory di lavoro e spostiamoci al suo interno:
 
 ```shell
-$ mkdir hello && cd $_
+mkdir hello && cd $_
 ```
 
 Immaginiamo di voler creare un'immagine che ci permetta di compilare ed eseguire un semplice programma scritto in `C`.
@@ -41,7 +41,7 @@ Immaginiamo di voler creare un'immagine che ci permetta di compilare ed eseguire
 Creiamo quindi il nostro file sorgente:
 
 ```shell
-$ nano hello.c
+nano hello.c
 ```
 ```c
 #include <stdio.h>
@@ -59,7 +59,7 @@ linguaggio `C` necessita di essere compilato per poter essere eseguito. E per fa
 Creiamo quindi anche il Dockerfile:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 ```dockerfile
 FROM alpine
@@ -87,7 +87,7 @@ E infine con `CMD`, come visto precedentemente impostiamo di eseguirlo all'avvio
 Proviamo quindi a effettuare la build dell'immagine:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 ```terminaloutput
 [+] Building 3.3s (9/9) FINISHED                                                                                                                                  docker:linux
@@ -117,7 +117,7 @@ comandi, possiamo vedere dal log che la copia del file e la compilazione del nos
 Vediamo quindi se funziona:
 
 ```shell
-$ docker run hello
+docker run hello
 ```
 ```terminaloutput
 Hello World
@@ -130,7 +130,7 @@ Ora vediamo come funziona la cache del builder in caso di files esterni.
 Se proviamo a rilanciare la stessa build senza modificare nulla:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 ```terminaloutput
 [+] Building 0.0s (9/9) FINISHED                                                                                                                                  docker:linux
@@ -159,7 +159,7 @@ Vedremo che tutte le operazioni sono state eseguite sfruttando la cache.
 Se invece facciamo una piccola modifica al nostro file sorgente:
 
 ```shell
-$ nano hello.c
+nano hello.c
 ```
 ```c
 [...]
@@ -170,7 +170,7 @@ $ nano hello.c
 Ed effettuiamo nuovamente la build:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED                                                                                                                                  docker:linux
@@ -202,7 +202,7 @@ successivo perché si è reso conto che era collegato al file modificato e ha pe
 Se eseguiamo nuovamente il container:
 
 ```shell
-$ docker run hello
+docker run hello
 ```
 ```terminaloutput
 Hello World!
@@ -214,9 +214,9 @@ Giusto per concludere il comando `COPY` ci permette di copiare sia singoli files
 copia avviene in maniera ricorsiva. Se creiamo infatti una directory con dentro un file di prova:
 
 ```shell
-$ mkdir test
-$ echo "test" > test/file.txt
-$ echo "hello" > readme.txt
+mkdir test
+echo "test" > test/file.txt
+echo "hello" > readme.txt
 ```
 
 E modifichiamo il Dockerfile in questo modo:
@@ -230,13 +230,13 @@ COPY . /
 Copieremo tutti i files, le directory e le sottodirectory presenti all'interno del contesto di build.
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 
 Come possiamo verificare all'interno del container:
 
 ```shell
-$ docker run -ti hello sh
+docker run -ti hello sh
 # ls -l
 ```
 ```terminaloutput
@@ -247,20 +247,20 @@ bin         etc         hello.c     lib         mnt         proc        run     
 Se aggiungiamo anche il file `.dockerignore` con all'interno il nome del file `readme.txt`:
 
 ```shell
-$ echo "readme.txt" > .dockerignore
+echo "readme.txt" > .dockerignore
 ```
 
 Ed effettuiamo nuovamente la build:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 
 Copieremo tutti i files, le directory e le sottodirectory presenti all'interno del contesto di build a eccezione di
 quanto specificato nel file `.dockerignore`, come possiamo facilmente verificare all'interno del container:
 
 ```shell
-$ docker run -ti hello sh
+docker run -ti hello sh
 # ls -l
 ```
 ```terminaloutput

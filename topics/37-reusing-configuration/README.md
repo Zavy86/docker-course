@@ -24,13 +24,13 @@ entire part of the stack in a separate file.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/reuse
+cd docker-course/sources/compose/reuse
 ```
 
 Let's look at the `compose.yaml` file.
@@ -69,7 +69,7 @@ are shared settings.
 Let's check the result:
 
 ```shell
-$ docker compose run --rm first
+docker compose run --rm first
 ```
 ```terminaloutput
 [+] run 1/1
@@ -83,7 +83,7 @@ small
 ```
 
 ```shell
-$ docker compose run --rm second
+docker compose run --rm second
 ```
 ```terminaloutput
 Container compose-reuse-second-run-9228d410fcef Creating 
@@ -131,7 +131,7 @@ Using the double chevrons `<<`, you insert the keys for the shared map, and the 
 takes precedence and overrides it. In this case, `DEMO_COLOR` will become `red`, while `DEMO_SIZE` will remain `small`.
 
 ```shell
-$ docker compose run --rm second
+docker compose run --rm second
 ```
 ```terminaloutput
 Container compose-reuse-second-run-c0feb6bce6f0 Creating 
@@ -143,7 +143,7 @@ small
 After verifying, we definitively remove this stack with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1
@@ -182,7 +182,7 @@ To reuse the definition of a service from another file, we can use the `extends`
 Let's try this **alternative** by moving from the `reuse` directory to `extends`:
 
 ```shell
-$ cd ../extends
+cd ../extends
 ```
 
 And analyzing the `common.yaml` file:
@@ -214,7 +214,7 @@ In this case, Compose takes the configuration from `base` and combines it with t
 Compose is bringing everything together, in the `environment` map it keeps `DEMO_SIZE` and updates the color.
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 [+] run 1/1
@@ -244,7 +244,7 @@ For any doubts, let's remember that we can always read the result with the comma
 Finally, we can remove the stack with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1
@@ -275,11 +275,11 @@ careful about the names we use in different files, to avoid conflicts when we in
 So let's move into the `include` directory and take a look at the structure:
 
 ```shell
-$ cd ../include
+cd ../include
 ```
 
 ```shell
-$ tree
+tree
 ```
 ```terminaloutput
 .include/
@@ -292,7 +292,7 @@ $ tree
 Let's look at the content of the various files:
 
 ```shell
-$ cat compose.yaml
+cat compose.yaml
 ```
 ```yaml
 include:
@@ -307,7 +307,7 @@ In the main file, we have two parts. In the first part, another Compose file is 
 service called `web` is declared, based on the `nginx` image.
 
 ```shell
-$ cat tools/compose.yaml
+cat tools/compose.yaml
 ```
 ```yaml
 services:
@@ -323,7 +323,7 @@ This service loads the variables from the `demo.env` file in the same directory 
 value of the `MESSAGE` variable.
 
 ```shell
-$ cat tools/demo.env
+cat tools/demo.env
 ```
 ```dotenv
 MESSAGE=Tools module configuration
@@ -334,7 +334,7 @@ The `demo.env` file, in the end, contains the variable used by the `inspect` ser
 So let's launch this stack and see what happens:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] up 13/13
@@ -392,7 +392,7 @@ stacks with independent lifecycles.
 We hit `CTRL + C` to close and stop the stack with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

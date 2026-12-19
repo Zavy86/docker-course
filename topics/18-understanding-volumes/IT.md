@@ -25,7 +25,7 @@ presente nell'host e potrà sempre essere riutilizzato da un altro container.
 Per visualizzare i volumi presenti all'interno del nostro host possiamo utilizzare il comando:
 
 ```shell
-$ docker volume ls
+docker volume ls
 ```
 
 E otterremo una lista di tutti i volumi presenti con il relativo driver e l'identificativo univoco.
@@ -43,8 +43,8 @@ container o creandolo manualmente potremo specificare un nome più leggibile per
 Proviamo quindi a creare un volume nel quale andremo a gestire le pagine di un webserver:
 
 ```shell
-$ docker volume create nginx-www
-$ docker volume ls
+docker volume create nginx-www
+docker volume ls
 ```
 
 In questo caso vedremo l'etichetta scelta come nome del volume al posto dell'identificativo esadecimale:
@@ -59,7 +59,7 @@ local     nginx-www
 A questo punto lanciamo un container con nginx puntando la directory html del server web al volume appena creato:
 
 ```shell
-$ docker run -d -p 8080:80 -v nginx-www:/usr/share/nginx/html nginx
+docker run -d -p 8080:80 -v nginx-www:/usr/share/nginx/html nginx
 ``` 
 
 In questo modo il web server andrà a servire le pagine presenti nel volume, come possiamo vedere puntando il browser su:
@@ -68,7 +68,7 @@ In questo modo il web server andrà a servire le pagine presenti nel volume, com
 Lanciamo ora un secondo container puntando allo stesso volume:
 
 ```shell
-$ docker run -ti -v nginx-www:/www alpine
+docker run -ti -v nginx-www:/www alpine
 ```
 
 In questo caso abbiamo usato un path differente nel container `alpine`, proviamo a vedere cosa contiene:
@@ -127,15 +127,15 @@ del volume sovrascriverà quello presente nella directory.
 Se proviamo infatti a stoppare ed eliminare il container di nginx:
 
 ```shell
-$ docker ps
-$ docker stop 171
-$ docker rm 171
+docker ps
+docker stop 171
+docker rm 171
 ```
 
 E lo rilanciamo con gli stessi parametri di prima:
 
 ```shell
-$ docker run -d -p 8080:80 -v nginx-www:/usr/share/nginx/html nginx
+docker run -d -p 8080:80 -v nginx-www:/usr/share/nginx/html nginx
 ``` 
 
 E torniamo al browser e aggiorniamo la pagina: `http://localhost:8080` e vedremo che la pagina servirà il contenuto come
@@ -165,26 +165,26 @@ nostro sistema operativo direttamente con il nostro editor preferito e vedere le
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci quindi nella directory `docker-course`:
 
 ```shell
-$ cd docker-course
+cd docker-course
 ```
 
 E lanciamo nuovamente il container di nginx con il parametro `-v` per montare il volume in una directory specifica:
 
 ```shell
-$ docker run -d -p 8080:80 -v ./sources/volumes/nginx-www:/usr/share/nginx/html nginx
+docker run -d -p 8080:80 -v ./sources/volumes/nginx-www:/usr/share/nginx/html nginx
 ``` 
 
 E dal nostro browser apriamo nuovamente la pagina: `http://localhost:8080` e vedremo che la pagina servita questa volta
 sarà la stessa presente all'interno della directory `./sources/volumes/nginx-www`:
 
 ```shell
-$ nano ./sources/volumes/nginx-www/index.html
+nano ./sources/volumes/nginx-www/index.html
 ```
 ```html
 <!DOCTYPE html>
@@ -231,13 +231,13 @@ se non ne conosciamo il nome, ci basta sapere quale sia il container che lo ha c
 Lanciamo per esempio un container con Redis versione `7`:
 
 ```shell
-$ docker run -d --name redis7 redis:7
+docker run -d --name redis7 redis:7
 ``` 
 
 Dopodiché sfruttiamo il solito `busybox` per collegarci tramite `telnet` al database:
 
 ```shell
-$ docker run -ti --rm --link redis7 busybox telnet redis7 6379
+docker run -ti --rm --link redis7 busybox telnet redis7 6379
 ``` 
 
 > Usando l'opzione `--link` si può sfruttare un piccolo "workaround" per poter collegare i due container tra loro senza
@@ -262,19 +262,19 @@ Procediamo quindi con l'aggiornamento alla versione `8` di Redis effettuando la 
 Stoppiamo il container precedente:
 
 ```shell
-$ docker stop redis7
+docker stop redis7
 ``` 
 
 E avviamo il nuovo container:
 
 ```shell
-$ docker run -d --name redis8 --volumes-from redis7 redis:8
+docker run -d --name redis8 --volumes-from redis7 redis:8
 ``` 
 
 Ricolleghiamoci nuovamente tramite `telnet`:
 
 ```shell
-$ docker run -ti --rm --link redis8 busybox telnet redis8 6379
+docker run -ti --rm --link redis8 busybox telnet redis8 6379
 ``` 
 ```terminaloutput
 Connected to redis8
@@ -292,7 +292,7 @@ Infine per chiudere questo capitolo, vediamo come eliminare un volume.
 Per sapere quali volumi sono associati a un container possiamo usare il comando:
 
 ```shell
-$ docker inspect --format '{{ json .Mounts }}' redis8 | jq
+docker inspect --format '{{ json .Mounts }}' redis8 | jq
 ```
 ```json
 [
@@ -312,14 +312,14 @@ $ docker inspect --format '{{ json .Mounts }}' redis8 | jq
 Stoppiamo ed eliminiamo i due container Redis:
 
 ```shell
-$ docker stop redis8
-$ docker rm redis7 redis8 
+docker stop redis8
+docker rm redis7 redis8 
 ``` 
 
 Infine possiamo eliminare il volume con il comando:
 
 ```shell
-$ docker volume rm 3552875a311b31e9764e79a83c73ba87b5628de966f05a7e35a822693813b3ca
+docker volume rm 3552875a311b31e9764e79a83c73ba87b5628de966f05a7e35a822693813b3ca
 ``` 
 
 In questo caso a differenza dei container non possiamo usare un identificativo abbreviato ma dovremo specificalo intero.
@@ -327,7 +327,7 @@ In questo caso a differenza dei container non possiamo usare un identificativo a
 Un altro comando che può tornare utile è:
 
 ```shell
-$ docker volume prune
+docker volume prune
 ``` 
 
 Che permette di eliminare tutti i volumi non utilizzati da nessun container.
@@ -340,7 +340,7 @@ Ultima nota, l'opzione `-v` può essere usata anche per montare singoli file, no
 Ad esempio potrebbe capitarvi spesso di veder montare il socket di Docker in questo modo:
 
 ```shell
-$ docker run -ti -v /var/run/docker.sock:/var/run/docker.sock docker sh
+docker run -ti -v /var/run/docker.sock:/var/run/docker.sock docker sh
 ``` 
 
 In questo caso stiamo creando un cosiddetto "Docker in Docker" che ci permette di controllare il nostro host Docker da 

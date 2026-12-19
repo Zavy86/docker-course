@@ -122,7 +122,7 @@ download, or upload images as needed.
 Let's now see which images are present on our machine:
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 
 You will receive as output a list of all the images you own:
@@ -139,7 +139,7 @@ We can see the image name, tag, unique identifier, creation date, and disk size.
 If we want to search for a new image on the official Docker registry, we can use the following command:
 
 ```shell
-$ docker search wordpress
+docker search wordpress
 ```
 
 Searching for WordPress will return a lot of images; the most important column to check is OFFICIAL. If there is an
@@ -158,7 +158,7 @@ bitnami/wordpress   Bitnami container image for WordPress           274
 Once you have identified the name of the image you are interested in, you can download it using the following command:
 
 ```shell
-$ docker pull wordpress
+docker pull wordpress
 ```
 
 After a short period of execution, depending on your connection speed, you will receive an output similar to this:

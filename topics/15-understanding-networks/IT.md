@@ -25,7 +25,7 @@ ufficiale di Nginx, un semplicissimo web server che resta in ascolto sulla porta
 Lanciamolo!
 
 ```shell
-$ docker run -d -P nginx
+docker run -d -P nginx
 ```
 
 Il comando è sempre lo stesso che abbiamo visto fin'ora ma questa volta abbiamo semplicemente aggiunto una nuova opzione
@@ -36,7 +36,7 @@ Questa opzione indica a Docker di pubblicare tutte le porte che il container dic
 Andiamo quindi a scoprire cosa sta accadendo:
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 
 Come possiamo vedere dall'output di questo comando, nella sezione ports ora vediamo un indicazione particolare:
@@ -53,7 +53,7 @@ riferimento (in questo caso `80`).
 Un risultato analogo lo possiamo ottenere anche con il comando:
 
 ```shell
-$ docker port 91a
+docker port 91a
 ```
 
 Ma in questo caso l'output sarà invertito, a sinistra avremo la porta del container e a destra la porta del nostro host:
@@ -72,7 +72,7 @@ Avendo ovviamente l'accortezza di sostituire `50001` con il numero casuale gener
 Oppure se preferiamo rimanere nel terminale possiamo utilizzare il comando:
 
 ```shell
-$ curl localhost:50001
+curl localhost:50001
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -103,7 +103,7 @@ Ma come ha fatto Docker a capire che doveva esporre la porta `80` del container?
 Se andiamo a visualizzare i dettagli dell'immagine Nginx:
 
 ```shell
-$ docker inspect nginx | jq
+docker inspect nginx | jq
 ```
 
 Noteremo verso il fondo una sezione chiamata `ExposedPorts` all'interno della quale vedremo indicata la porta `80/tcp`:
@@ -121,7 +121,7 @@ Questa porta è stata definita all'interno dell'immagine tramite l'istruzione `E
 Cosa che possiamo facilmente verificare andando a vedere la storia dell'immagine:
 
 ```shell
-$ docker history nginx
+docker history nginx
 ```
 ```terminaloutput
 IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
@@ -152,8 +152,8 @@ Se proviamo infatti a lanciare un secondo container Nginx con la stessa opzione 
 dettagli dell'ultimo container eseguito:
 
 ```shell
-$ docker run -d -P nginx
-$ docker ps -l
+docker run -d -P nginx
+docker ps -l
 ```
 
 Vedremo che anche questo punta alla porta `80` del container ma questa volta associata a un'altra porta casuale:
@@ -167,10 +167,10 @@ Se volessimo invece specificare manualmente il numero di porta da utilizzare, an
 usare l'opzione `-p` (minuscola) e specificare il numero di porta da utilizzare:
 
 ```shell
-$ docker run -d -p 80:80 nginx
-$ docker run -d -p 8000:80 nginx
-$ docker run -d -p 8080:80 -p 8888:80 nginx
-$ docker ps
+docker run -d -p 80:80 nginx
+docker run -d -p 8000:80 nginx
+docker run -d -p 8080:80 -p 8888:80 nginx
+docker ps
 ```
 
 Con questi tre comandi abbiamo lanciato tre container di Nginx, ognuno con la propria porta esposta:
@@ -186,7 +186,7 @@ Ora qualunque di queste porte proveremo ad aprire nel browser o a richiamare tra
 di default di Nginx, servita dal relativo container:
 
 ```shell
-$ curl localhost:8080
+curl localhost:8080
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -217,7 +217,7 @@ Commercial support is available at
 Per risalire invece all'indirizzo IP assegnato al container possiamo utilizzare il comando:
 
 ```shell
-$ docker inspect --format '{{ json .NetworkSettings.IPAddress }}' 91a
+docker inspect --format '{{ json .NetworkSettings.IPAddress }}' 91a
 ```
 
 Ottenendo per l'appunto in output l'indirizzo assegnato al container:
@@ -229,7 +229,7 @@ Ottenendo per l'appunto in output l'indirizzo assegnato al container:
 Se siamo su un sistema Linux possiamo anche pingare direttamente l'indirizzo IP del container:
 
 ```shell
-$ ping 172.17.0.2
+ping 172.17.0.2
 ```
 
 Mentre se siamo su MacOS o Windows con Docker Desktop non potremo accedere direttamente a questo indirizzo IP per via
@@ -237,7 +237,7 @@ delle tecniche interne di routing di Docker, potremo però verificare che il con
 ping da un altro container:
 
 ```shell
-$ docker run busybox ping 172.17.0.2
+docker run busybox ping 172.17.0.2
 ```
 ```terminaloutput
 PING 172.17.0.2 (172.17.0.2): 56 data bytes

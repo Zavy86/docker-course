@@ -26,19 +26,19 @@ i certificati per l'HTTPS solo dopo aver verificato il percorso delle richieste.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/proxy
+cd docker-course/sources/compose/proxy
 ```
 
 E vediamone il contenuto:
 
 ```shell
-$ ls
+ls
 ```
 ```terminaloutput
 Caddyfile
@@ -102,7 +102,7 @@ aggiorniamo il container del proxy.
 Senza ulteriori indugi, lanciamo quindi lo stack e vediamo cosa succede:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 14/14
@@ -118,7 +118,7 @@ $ docker compose up -d
 Una volta partito lo stack, diamo un occhiata ai logs del proxy:
 
 ```shell
-$ docker compose logs proxy
+docker compose logs proxy
 ```
 ```terminaloutput
 proxy-1  | {"level":"info","ts":1794476942.8513513,"msg":"maxprocs: Leaving GOMAXPROCS=16: CPU quota undefined"}
@@ -144,8 +144,8 @@ indirizzo `http://127.0.0.1` troveremo il messaggio dell'`Information service`.
 Possiamo controllare anche da terminale, con il comando `curl`:
 
 ```shell
-$ curl --fail http://localhost
-$ curl --fail http://127.0.0.1
+curl --fail http://localhost
+curl --fail http://127.0.0.1
 ```
 
 Come possiamo vedere, il proxy ascolta sulla stessa porta ma sceglie la destinazione in base all'hostname.
@@ -187,7 +187,7 @@ proxy:
 Una volta salvato il tutto forziamo la ricreazione del proxy con:
 
 ```shell
-$ docker compose up -d --force-recreate proxy
+docker compose up -d --force-recreate proxy
 ```
 ```terminaloutput
 [+] up 1/1
@@ -197,7 +197,7 @@ $ docker compose up -d --force-recreate proxy
 E verifichiamo nuovamente i suoi logs:
 
 ```shell
-$ docker compose logs proxy
+docker compose logs proxy
 ```
 ```terminaloutput
 [...]
@@ -220,7 +220,7 @@ la pagina di Nginx aggirando la verifica del certificato.
 Per una prova tramite `curl` aggiungiamo le opzioni `-k` e `-v` per vedere maggiori dettagli:
 
 ```shell
-$ curl -k -v --fail https://localhost
+curl -k -v --fail https://localhost
 ```
 ```terminaloutput
 * Host localhost:443 was resolved.
@@ -304,7 +304,7 @@ E come possiamo vedere, stiamo ottenendo correttamente la pagina di Nginx con an
 Stoppiamo poi tutto lo stack ed eliminiamo i volumi con il comando:
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
 ```terminaloutput
 [+] down 6/6

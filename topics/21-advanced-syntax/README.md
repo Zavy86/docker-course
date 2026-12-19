@@ -310,7 +310,7 @@ In this way, we have defined the environment variable `NGINX_PORT` and assigned 
 it when starting the container we can override it using the `-e` option followed by the variable name and its new value:
 
 ```shell
-$ docker run -e NGINX_PORT=8080 webserver
+docker run -e NGINX_PORT=8080 webserver
 ```
 
 ***

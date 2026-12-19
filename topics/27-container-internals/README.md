@@ -62,7 +62,7 @@ The main interface for interacting with control groups, as with most things in U
 precisely, a file-based representation. For example, if we run the command:
 
 ```shell
-$ tree /sys/fs/cgroup/ -d
+tree /sys/fs/cgroup/ -d
 ```
 
 We will obtain a tree that includes, among other things, the containers currently running:
@@ -93,7 +93,7 @@ We will obtain a tree that includes, among other things, the containers currentl
 If, for example, we want to check CPU usage, we can use the following command:
 
 ```shell
-$ cat /proc/$$/cgroup
+cat /proc/$$/cgroup
 ```
 
 To trace back to the current session node:
@@ -105,7 +105,7 @@ To trace back to the current session node:
 And then we can use the following command:
 
 ```shell
-$ cat /sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
+cat /sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
 ```
 
 To get the current limit:
@@ -121,7 +121,7 @@ In this case, `max` means unlimited, and 100000 represents the period in microse
 Memory is also monitored and managed through files, for example, using the command:
 
 ```shell
-$ cat /sys/fs/cgroup/user.slice/user-1001.slice/memory.max
+cat /sys/fs/cgroup/user.slice/user-1001.slice/memory.max
 ```
 
 We can check if any limits have been set for our user:
@@ -133,7 +133,7 @@ max
 In this case, no limit is set, and using the file:
 
 ```shell
-$ cat /sys/fs/cgroup/memory.stat
+cat /sys/fs/cgroup/memory.stat
 ```
 
 We can verify memory usage by files, kernel processes, sockets, and much more:
@@ -178,7 +178,7 @@ the system automatically removes the namespace and all resources associated with
 `Namespaces` are also materialized in the system as files, and we can view them with the following command:
 
 ```shell
-$ ls -l /proc/self/ns
+ls -l /proc/self/ns
 ```
 ```terminaloutput
 lrwxrwxrwx 1 ubuntu ubuntu 0 Oct 25 12:57 cgroup -> 'cgroup:[4026531835]'
@@ -196,7 +196,7 @@ lrwxrwxrwx 1 ubuntu ubuntu 0 Oct 25 12:57 uts -> 'uts:[4026531838]'
 If we want to create a simple `uts` namespace to demonstrate the level of separation, we can run the following command:
 
 ```shell
-$ sudo unshare --uts
+sudo unshare --uts
 ```
 
 At this point, we notice that we are now `root` and no longer the `ubuntu` user:
@@ -234,7 +234,7 @@ zavy-namespace
 But if we now open a new terminal on our server and run the command:
 
 ```shell
-$ hostname
+hostname
 ```
 
 Here we will see that the change was not applied; in fact, we see again:
@@ -278,22 +278,22 @@ To demonstrate the efficiency of containers, here is a simple example: let's lau
 image and see how they behave:
 
 ```shell
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 
 First of all, as we may have noticed, all the containers were started in a few milliseconds, but the most surprising
 thing is that if we run the command:
 
 ```shell
-$ docker ps --size
+docker ps --size
 ```
 
 We will see that the space occupied by all these containers is `0B (virtual 4.17MB)`, meaning zero bytes. The value 
@@ -319,19 +319,19 @@ are simply links to the files present in the image itself.
 If, from another terminal, we launch an additional container in interactive mode:
 
 ```shell
-$ docker run -ti zavy86/clock sh
+docker run -ti zavy86/clock sh
 ```
 
 And let's create a new file inside it:
 
 ```shell
-$ echo "Hello World!" > test.txt
+echo "Hello World!" > test.txt
 ```
 
 And let's run the command again:
 
 ```shell
-$ docker ps --size
+docker ps --size
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE          [...]   NAMES                 SIZE
@@ -353,7 +353,7 @@ file we just created, and this size obviously has no impact on any of the other 
 If we then run the following command:
 
 ```shell
-$ docker diff ac3
+docker diff ac3
 ```
 
 We will notice exactly the differences made compared to the original image:

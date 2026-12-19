@@ -54,7 +54,7 @@ visualizzati con il comando `ps` standard Linux.
 Lanciamo un container in background:
 
 ```shell
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 ```terminaloutput
 f4a54b52f0cf3d687d4ea00c1e5d798609ee4fb17fd3ab740db12279543218f3
@@ -63,7 +63,7 @@ f4a54b52f0cf3d687d4ea00c1e5d798609ee4fb17fd3ab740db12279543218f3
 E se ora eseguiamo il comando:
 
 ```shell
-$ ps faux
+ps faux
 ```
 
 Vedremo in fondo un processo che guarda caso ha lo stesso id del nostro container:
@@ -87,7 +87,7 @@ in SSH (qualora avessimo predisposto un server ssh), ma non è soluzione miglior
 Come avevamo visto precedentemente possiamo usare il comando:
 
 ```shell
-$ docker exec -ti f4a sh
+docker exec -ti f4a sh
 ```
 
 Questo comando si occuperà di creare un nuovo processo `sh` all'interno del container e di collegarci al suo terminale.
@@ -106,7 +106,7 @@ Vediamo come poter fare questa operazione con un container Docker.
 Se proviamo ad eseguire [questa](../../sources/crash) immagine:
 
 ```shell
-$ docker run zavy86/crash
+docker run zavy86/crash
 ```
 
 Noteremo che il container crasha immediatamente senza darci nessun output.
@@ -114,7 +114,7 @@ Noteremo che il container crasha immediatamente senza darci nessun output.
 Proseguiamo a scoprire l'id del container con il solito comando:
 
 ```shell
-$ docker ps -aql
+docker ps -aql
 ```
 ```terminaloutput
 ec2e3030bac2
@@ -123,7 +123,7 @@ ec2e3030bac2
 E a questo punto proviamo a vedere se ci sono differenze rispetto all'immagine:
 
 ```shell
-$ docker diff ec2
+docker diff ec2
 ```
 ```terminaloutput
 C /var
@@ -137,13 +137,13 @@ Come possiamo vedere ci sono alcuni files interessanti che possiamo andare a vis
 Sfruttiamo quindi il comando `cp` per copiarci il file `error.log` nella directory corrente:
 
 ```shell
-$ docker cp ec2:/var/log/nginx/error.log .
+docker cp ec2:/var/log/nginx/error.log .
 ```
 
 E visualizziamone il contenuto:
 
 ```shell
-$ cat error.log
+cat error.log
 ```
 ```terminaloutput
 [emerg] 1#1: unknown directive "invalid_directive" in /etc/nginx/nginx.conf:1
@@ -158,19 +158,19 @@ lo stesso identico errore e purtroppo non possiamo sfruttare questo comando per 
 Tuttavia possiamo creare una nuova immagine a partire dal container arrestato:
 
 ```shell
-$ docker commit ec2 debug
+docker commit ec2 debug
 ```
 
 E lanciare un nuovo container a partire da questa immagine, specificando un nuovo entrypoint:
 
 ```shell
-$ docker run -ti --entrypoint sh debug
+docker run -ti --entrypoint sh debug
 ```
 
 In questo modo possiamo effettuare qualsiasi operazione all'interno del container e vedere i risultati.
 
 ```shell
-$ cat /var/log/nginx/error.log
+cat /var/log/nginx/error.log
 ```
 ```terminaloutput
 [emerg] 1#1: unknown directive "invalid_directive" in /etc/nginx/nginx.conf:1
@@ -183,7 +183,7 @@ Un altra cosa super utile potrebbe essere quella di effettuare un dump dell'inte
 Grazie al comando:
 
 ```shell
-$ docker export ec2 | tar tv
+docker export ec2 | tar tv
 ```
 
 Potremo ottenere una lista dettagliata di tutto il contenuto del container:

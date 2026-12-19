@@ -49,7 +49,7 @@ con l'utente e l'indirizzo del nostro server di prova.
 Per prima cosa verifichiamo di riuscire a usare Docker attraverso SSH:
 
 ```shell
-$ ssh docker-user@lab.example.com docker version
+ssh docker-user@lab.example.com docker version
 ```
 ```terminaloutput
 Client: Docker Engine - Community
@@ -84,7 +84,7 @@ Server: Docker Engine - Community
 Poi creiamo un context chiamato `lab-demo` con il comando:
 
 ```shell
-$ docker context create lab-demo --docker host=ssh://docker-user@lab.example.com
+docker context create lab-demo --docker host=ssh://docker-user@lab.example.com
 ```
 ```terminaloutput
 lab-demo
@@ -94,7 +94,7 @@ Successfully created context "lab-demo"
 E controlliamo la destinazione registrata:
 
 ```shell
-$ docker context inspect lab-demo
+docker context inspect lab-demo
 ```
 ```json
 [
@@ -118,7 +118,7 @@ Durante le prove di questo capitolo indicheremo sempre `--context lab-demo`, in 
 senza cambiare il context predefinito della macchina. Prima di creare risorse, leggiamo l'output di:
 
 ```shell
-$ docker --context lab-demo info
+docker --context lab-demo info
 ```
 ```terminaloutput
 Client:
@@ -150,13 +150,13 @@ sul collegamento al server e sulla verifica del servizio.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 E spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/remote
+cd docker-course/sources/compose/remote
 ```
 
 E verifichiamo il solito file `compose.yaml`:
@@ -173,7 +173,7 @@ services:
 Avviamo quindi lo stack, specificando però il nome del contesto:
 
 ```shell
-$ docker --context lab-demo compose up -d
+docker --context lab-demo compose up -d
 ```
 ```terminaloutput
 [+] up 12/12
@@ -185,7 +185,7 @@ $ docker --context lab-demo compose up -d
 Se tutto è andato a buon fine verifichiamo i logs del container:
 
 ```shell
-$ docker --context lab-demo compose logs web
+docker --context lab-demo compose logs web
 ```
 ```terminaloutput
 web-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
@@ -221,7 +221,7 @@ eventuali problemi di rete o blocchi sui firewall non interferiscano con il coll
 Per stoppare lo stack sul server remoto, utilizziamo il solito comando, specificando ovviamente il contesto:
 
 ```shell
-$ docker --context lab-demo compose down
+docker --context lab-demo compose down
 ```
 ```terminaloutput
 [+] down 2/2

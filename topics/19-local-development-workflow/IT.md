@@ -20,14 +20,14 @@ Vediamo quindi quale potrebbe essere un semplice workflow di sviluppo locale per
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Il che potrebbe rappresentare di per se un qualunque repository nel quale andremo a inserire il nostro progetto e poi
 spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/source/namer
+cd docker-course/source/namer
 ```
 
 In cui è presente il nostro progetto di web application Node chiamato **namer** comprensivo di Dockerfile.
@@ -35,7 +35,7 @@ In cui è presente il nostro progetto di web application Node chiamato **namer**
 Diamo un occhiata in giro:
 
 ```shell
-$ tree
+tree
 ```
 
 Possiamo vedere all'interno della directory `public` il file `index.html` che rappresenta la pagina web principale della
@@ -45,7 +45,7 @@ nostra applicazione e un `server.js` che contiene il codice del nostro server No
 Ma soffermiamoci un attimo sul [`Dockerfile`](../../sources/namer/Dockerfile):
 
 ```shell
-$ cat Dockerfile
+cat Dockerfile
 ```
 
 Come possiamo notare è piuttosto semplice, parte dall'immagine ufficiale di Node e installa a livello globale `nodemom`, 
@@ -56,7 +56,7 @@ infine espone la porta 3000, quella standard di Node.js.
 Procediamo quindi con la compilazione dell'immagine:
 
 ```shell
-$ docker build -t namer .
+docker build -t namer .
 ```
 ```terminaloutput
 [+] Building 1.2s (8/8) FINISHED                                                                                                                                  docker:linux
@@ -78,7 +78,7 @@ $ docker build -t namer .
 A questo punto non ci resta che avviare il container con alcuni parametri aggiuntivi:
 
 ```shell
-$ docker run --rm -ti -p 3000:3000 -v $(pwd):/app namer
+docker run --rm -ti -p 3000:3000 -v $(pwd):/app namer
 ```
 
 Il primo parametro `--rm` indica che il container dovrà essere rimosso al termine dell'esecuzione, il parametro `-ti`
@@ -123,7 +123,7 @@ Ora ipotizziamo di voler modificare qualcosa all'interno del codice del nostro p
 Apriamo il file `server.js`:
 
 ```shell
-$ nano server.js
+nano server.js
 ```
 
 E modifichiamo la riga `31` in modo da aggiungere un log per ogni nome generato.
@@ -149,7 +149,7 @@ Se notate ora è presente una nuova directory `node_modules` che contiene tutte 
 `package.json`. 
 
 ```shell
-$ ls -l
+ls -l
 ```
 ```terminaloutput
 total 120
@@ -168,7 +168,7 @@ non sia necessario installarle a ogni avvio del container, risparmiando tempo e 
 Qualora in ogni caso cancellassimo questa cartella:
 
 ```shell
-$ rm -R node_modules 
+rm -R node_modules 
 ```
 
 Al successivo avvio del container, verrebbe ricreata automaticamente.

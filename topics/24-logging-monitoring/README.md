@@ -55,7 +55,7 @@ transmitted to the container's log file. This is because the default driver used
 easily verify with the following command:
 
 ```shell
-$ docker info --format '{{ json .LoggingDriver}}'
+docker info --format '{{ json .LoggingDriver}}'
 ```
 
 However, through plugins, we can choose to use the method that best suits our environment.
@@ -73,13 +73,13 @@ to [Docker settings](../26-common-settings/IT.md), or per individual container.
 By using the `--log-opt` option, we can set variables such as:
 
 ```shell
-$ docker run -d --log-opt max-size=9m --log-opt max-file=3 zavy86/clock
+docker run -d --log-opt max-size=9m --log-opt max-file=3 zavy86/clock
 ```
 
 And to verify the settings, we can use the following command:
 
 ```shell
-$ docker inspect --format '{{json .HostConfig.LogConfig}}' $(docker ps -lq) | jq
+docker inspect --format '{{json .HostConfig.LogConfig}}' $(docker ps -lq) | jq
 ```
 ```json
 {
@@ -119,19 +119,19 @@ Let's start this ELK stack using [Docker Compose](../../sources/elk), which is i
 If we haven't cloned it yet, let's do so:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move to the directory:
 
 ```shell
-$ cd docker-course/source/elk
+cd docker-course/source/elk
 ```
 
 And let's run the command:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] Running 4/4
@@ -144,7 +144,7 @@ $ docker compose up -d
 As you can see from the containers that have been started, we are using the official images from Docker Hub.
 
 ```shell
-$ cat docker-compose.yml
+cat docker-compose.yml
 ```
 
 The configuration is very simple: for Elasticsearch, we have set the image; for Kibana, we have set an environment 
@@ -155,7 +155,7 @@ Elasticsearch.
 Next, we launch our `clock` container to generate some log traffic:
 
 ```shell
-$ docker run -d --log-driver=gelf --log-opt=gelf-address=udp://localhost:12201 zavy86/clock
+docker run -d --log-driver=gelf --log-opt=gelf-address=udp://localhost:12201 zavy86/clock
 ```
 
 Now open the Kibana web page on port `5601` of your host's IP address and create a new index pattern with the value 

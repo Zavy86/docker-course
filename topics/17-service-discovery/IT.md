@@ -21,13 +21,13 @@ Per far si che i due container si possano parlare li metteremo entrambi nella re
 Eseguiamo quindi l'applicazione partendo da [questa](../../sources/clickster) immagine:
 
 ```shell
-$ docker run --net tutorial -dP zavy86/clickster
+docker run --net tutorial -dP zavy86/clickster
 ```
 
 E vediamo su quale porta è stato esposto il servizio:
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE              [...]   PORTS                     [...]
@@ -41,7 +41,7 @@ esecuzione, e quando la nostra applicazione tenta di risolvere il nome redis per
 Procediamo quindi con l'esecuzione di un container Redis:
 
 ```shell
-$ docker run --net tutorial --net-alias redis -d redis
+docker run --net tutorial --net-alias redis -d redis
 ```
 
 Il container deve avere sia l'opzione `--net tutorial` per essere aggiunto alla rete, sia l'opzione `--net-alias redis` 
@@ -55,8 +55,8 @@ Se proviamo a cliccare il pulsante, vedremo il contatore incrementarsi!
 Se proviamo poi a giochicchiare con i comando `stop` e `start` sul container Redis:
 
 ```shell
-$ docker stop $(docker ps -lq)
-$ docker start $(docker ps -lq)
+docker stop $(docker ps -lq)
+docker start $(docker ps -lq)
 ```
 
 Vedremo che l'applicazione smetterà di funzionare e poi tornerà a funzionare non appena il container Redis sarà di nuovo
@@ -65,14 +65,14 @@ in esecuzione e il conteggio resterà salvato correttamente.
 Procediamo poi con lo stop e la rimozione totale del container Redis:
 
 ```shell
-$ docker stop $(docker ps -lq)
-$ docker rm $(docker ps -lq)
+docker stop $(docker ps -lq)
+docker rm $(docker ps -lq)
 ```
 
 E proviamo a lanciare una nuova istanza di Redis, ma questa volta senza l'alias di rete ma specificando un nome:
 
 ```shell
-$ docker run --net tutorial --name redis -d redis
+docker run --net tutorial --name redis -d redis
 ```
 
 Come potremo notare nel browser, anche in questo caso l'applicazione funziona correttamente, in quanto di default Docker
@@ -85,14 +85,14 @@ lo stesso alias sulla stessa rete, Docker li risolverebbe tramite un algoritmo d
 Lanciamo ad esempio altri due container con lo stesso alias:
 
 ```shell
-$ docker run --net tutorial --net-alias redis -d redis
-$ docker run --net tutorial --net-alias redis -d redis
+docker run --net tutorial --net-alias redis -d redis
+docker run --net tutorial --net-alias redis -d redis
 ```
 
 E proviamo poi ad eseguire un lookup tramite un busybox:
 
 ```shell
-$ docker run --net tutorial --rm busybox nslookup redis
+docker run --net tutorial --rm busybox nslookup redis
 ```
 
 Come possiamo vedere dall'output in questo caso Docker sta risolvendo il nome `redis` tramite tutti i container con nome
@@ -121,7 +121,7 @@ non solamente in fase di esecuzione.
 Se ad esempio lanciamo un altro container `busybox` in modalità interattiva:
 
 ```shell
-$ docker run --name busybox -ti busybox
+docker run --name busybox -ti busybox
 ```
 
 E proviamo a effettuare nuovamente il lookup tramite questo container:
@@ -144,7 +144,7 @@ Non-authoritative answer:
 Ma se da un'altra shell andiamo a connettere la rete `tutorial` al container `busybox`:
 
 ```shell
-$ docker network connect tutorial busybox
+docker network connect tutorial busybox
 ```
 
 E proviamo nuovamente a effettuare il lookup:
@@ -171,7 +171,7 @@ Address: 10.86.9.5
 Analogamente a `connect` possiamo sfruttare `disconnect` per scollegare un container da una rete:
 
 ```shell
-$ docker network disconnect tutorial busybox
+docker network disconnect tutorial busybox
 ```
 
 In ogni caso tutte queste questioni vedrete che saranno gestibile in maniera molto più comoda e semplice grazie a uno

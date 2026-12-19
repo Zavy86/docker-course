@@ -25,19 +25,19 @@ then adding SSL certificates for HTTPS only after verifying the request paths.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/proxy
+cd docker-course/sources/compose/proxy
 ```
 
 And let's take a look at its content:
 
 ```shell
-$ ls
+ls
 ```
 ```terminaloutput
 Caddyfile
@@ -100,7 +100,7 @@ of the proxy. These volumes are useful for avoiding recreating these data every 
 Without any further delay, let's launch the stack and see what happens:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 14/14
@@ -116,7 +116,7 @@ $ docker compose up -d
 Once the stack is up, let's take a look at the proxy logs:
 
 ```shell
-$ docker compose logs proxy
+docker compose logs proxy
 ```
 ```terminaloutput
 proxy-1  | {"level":"info","ts":1794476942.8513513,"msg":"maxprocs: Leaving GOMAXPROCS=16: CPU quota undefined"}
@@ -142,8 +142,8 @@ we'll see the `Information service` message.
 We can also check it from the terminal using the `curl` command:
 
 ```shell
-$ curl --fail http://localhost
-$ curl --fail http://127.0.0.1
+curl --fail http://localhost
+curl --fail http://127.0.0.1
 ```
 
 As you can see, the reverse proxy listens on the same port, but it chooses the destination based on the hostname.
@@ -184,7 +184,7 @@ proxy:
 Once saved, force the recreation of the proxy with:
 
 ```shell
-$ docker compose up -d --force-recreate proxy
+docker compose up -d --force-recreate proxy
 ```
 ```terminaloutput
 [+] up 1/1
@@ -194,7 +194,7 @@ $ docker compose up -d --force-recreate proxy
 And let's check its logs again:
 
 ```shell
-$ docker compose logs proxy
+docker compose logs proxy
 ```
 ```terminaloutput
 [...]
@@ -217,7 +217,7 @@ page bypassing the certificate check.
 For a test via `curl`, we add the options `-k` and `-v` to see more details:
 
 ```shell
-$ curl -k -v --fail https://localhost
+curl -k -v --fail https://localhost
 ```
 ```terminaloutput
 * Host localhost:443 was resolved.
@@ -301,7 +301,7 @@ And as you can see, we're correctly getting the Nginx page with the self-signed 
 Let's stop the entire stack and remove the volumes with the command:
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
 ```terminaloutput
 [+] down 6/6

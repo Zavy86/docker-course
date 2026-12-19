@@ -311,7 +311,7 @@ variarla in fase di avvio del container potremo sovrascriverla con l'opzione `-e
 ambiente e il suo nuovo valore:
 
 ```shell
-$ docker run -e NGINX_PORT=8080 webserver
+docker run -e NGINX_PORT=8080 webserver
 ```
 
 ***

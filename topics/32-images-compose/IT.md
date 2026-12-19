@@ -23,13 +23,13 @@ Nessuno dei tre, da solo, aggiorna un container già in esecuzione.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/image
+cd docker-course/sources/compose/image
 ```
 
 E analizziamo nuovamente il file `compose.yaml`:
@@ -48,7 +48,7 @@ versione si basa su Alpine Linux, più piccola e con meno librerie, ma soprattut
 Per effettuare il download dell'immagine usiamo il comando:
 
 ```shell
-$ docker compose pull
+docker compose pull
 ```
 ```terminaloutput
 [+] pull 9/9
@@ -58,7 +58,7 @@ $ docker compose pull
 Dopodiché possiamo avviare il servizio con:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -75,7 +75,7 @@ Como al solito possiamo vedere che il servizio è attivo aprendo il nostro brows
 Come sempre per eliminare lo stack utilizziamo il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -90,7 +90,7 @@ Ora per vedere come funziona il comando `build` sostituiamo la pagina di benvenu
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/image-build
+cd docker-course/sources/compose/image-build
 ```
 
 Nella quale trovimo il file `index.html`:
@@ -130,7 +130,7 @@ Non stiamo effettuando un mount, in questo caso stiamo proprio copiando il file 
 Ora costruiamo l'immagine personalizzata con il comando:
 
 ```shell
-$ docker compose build
+docker compose build
 ```
 ```terminaloutput
 [+] Building 0.3s (9/9) FINISHED
@@ -157,7 +157,7 @@ $ docker compose build
 Senza un campo `image`, Compose assegna all'immagine costruita un nome basato su progetto e servizio.
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 ```terminaloutput
 ...
@@ -169,7 +169,7 @@ compose-image-build-web:latest              ef085dfbf11f       61.8MB           
 Avviamo poi nuovamente lo stack con il comando:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -187,7 +187,7 @@ nessuna differenza, in quanto il file è stato copiato durante la build proprio 
 Per cui, dopo aver modificato il file, per ricostruire l'immagine e riavviare lo stack in un unico passaggio usiamo:
 
 ```shell
-$ docker compose up -d --build
+docker compose up -d --build
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED
@@ -217,7 +217,7 @@ Ed ecco che la pagina si aggiornerà con il nuovo contenuto.
 Infine eliminiamo lo stack con il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -261,7 +261,7 @@ una label dell'immagine.
 Avviamo lo stack con il comando:
 
 ```shell
-$ docker compose up -d --build
+docker compose up -d --build
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED
@@ -290,7 +290,7 @@ $ docker compose up -d --build
 Oltre alla solita pagina web, possiamo verificare che la label sia stata applicata con il comando:
 
 ```shell
-$ docker image inspect compose-image-build-args-web --format '{{ index .Config.Labels "org.opencontainers.image.version" }}'
+docker image inspect compose-image-build-args-web --format '{{ index .Config.Labels "org.opencontainers.image.version" }}'
 ```
 ```terminaloutput
 1.0
@@ -304,7 +304,7 @@ possiamo osservare nel log dell'ultima build che abbiamo eseguito.
 Se vogliamo verificare se è presente una versione più recente dell'immagine indicata da `FROM`, possiamo forzarla con:
 
 ```shell
-$ docker compose build --pull
+docker compose build --pull
 ```
 
 In questo caso vedremo che ci impiegherà qualche secondo in più, perché riscaricherà l'immagine base più recente prima
@@ -313,7 +313,7 @@ di eseguire la build.
 Se invece vogliamo eseguire nuovamente tutti i passaggi senza riutilizzare la cache della build possiamo usare:
 
 ```shell
-$ docker compose build --no-cache
+docker compose build --no-cache
 ```
 
 In questo caso, come vediamo l'immagine base resta in cache, ma tutti i passaggi successivi vengono rieseguiti.
@@ -327,7 +327,7 @@ durante la costruzione aggiorna le immagini di base.
 Eliminiamo anche questo stack con il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -356,7 +356,7 @@ Ovviamente voi sostituite `zavy86` con il vostro username del Docker Hub.
 Poi con il comando:
 
 ```shell
-$ docker login
+docker login
 ```
 ```terminaloutput
 USING WEB-BASED LOGIN
@@ -370,7 +370,7 @@ Login Succeeded
 Effettuiamo la login, dopodiché procediamo con il ricostruire l'immagine con:
 
 ```shell
-$ docker compose build web
+docker compose build web
 ```
 ```terminaloutput
 [+] Building 0.2s (9/9) FINISHED
@@ -400,7 +400,7 @@ il nome composto in automatico con il nome del progetto e quello del servizio.
 Procediamo quindi con la pubblicazione dell'immagine con il comando:
 
 ```shell
-$ docker compose push web
+docker compose push web
 ```
 ```terminaloutput
 [+] push 2/10
@@ -421,7 +421,7 @@ services:
 Se infatti rilanciamo lo stack vedremo che tutto continua a funzionare correttamente:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ``` terminaloutput
 [+] up 2/2
@@ -432,7 +432,7 @@ $ docker compose up -d
 Ed eliminiamo lo stack con il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -462,7 +462,7 @@ platforms:
 Rilanciamo quindi la build con:
 
 ```shell
-$ docker compose build --builder multiarch --push web
+docker compose build --builder multiarch --push web
 ```
 ```terminaloutput
 [+] Building 19.0s (14/14) FINISHED                                                                                                                                     
@@ -539,7 +539,7 @@ Se questo passaggio dovesse darvi un errore, probabilmente non avete ancora conf
 architetture, installatelo con il comando:
 
 ```shell
-$ docker buildx create --name multiarch --driver docker-container --use
+docker buildx create --name multiarch --driver docker-container --use
 ```
 
 E rilanciate nuovamente il comando di build.

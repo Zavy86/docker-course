@@ -123,7 +123,7 @@ cercare, scaricare o caricare le immagini che ci interessano.
 Guardiamo ora quali immagini sono presenti all'interno della nostra macchina:
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 
 Riceveremo in output un elenco di tutte le immagini che possediamo:
@@ -140,7 +140,7 @@ Possiamo vedere il nome dell'immagine, il tag, l'identificativo univoco, la data
 Se vogliamo cercare una nuova immagine sul registro ufficiale di Docker, possiamo utilizzare il comando:
 
 ```shell
-$ docker search wordpress
+docker search wordpress
 ```
 
 Cercando Wordpress otterremo un sacco di immagini, la cosa più importante che dobbiamo guardare è la colonna OFFICIAL.
@@ -159,7 +159,7 @@ bitnami/wordpress   Bitnami container image for WordPress           274
 Una volta identificato il nome dell'immagine che ci interessa, possiamo scaricarla tramite il comando:
 
 ```shell
-$ docker pull wordpress
+docker pull wordpress
 ```
 
 Dopo un breve periodo di esecuzione, in base alla velocità della connessione, riceveremo un output simile a questo:

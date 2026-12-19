@@ -163,19 +163,19 @@ Andiamo ora a provare il nostro piccolo esempio.
 Verifichiamo di avere a disposizione Docker Compose con il comando:
 
 ```shell
-$ docker compose version
+docker compose version
 ```
 
 E qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/syntax
+cd docker-course/sources/compose/syntax
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -191,7 +191,7 @@ services:
 Con Docker avviato, da questa directory controlliamo che la configurazione sia valida:
 
 ```shell
-$ docker compose config -q
+docker compose config -q
 ```
 
 Il parametro `-q` sta per _quiet_ che indica di eseguire il comando in modalità silenziosa, se non ci sono errori non
@@ -202,7 +202,7 @@ Fate attenzione che questo comando verifica la sintassi della configurazione, ma
 Avviamo quindi il servizio in background con il comando:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -219,7 +219,7 @@ Aprendo il browser all'indirizzo [http://localhost:8080](http://localhost:8080) 
 Per vedere lo stato del progetto e dei servizi possiamo usare il comando:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME            IMAGE   COMMAND                  SERVICE   CREATED          STATUS          PORTS
@@ -231,7 +231,7 @@ Ritroveremo il servizio `web`, l'immagine utilizzata, lo stato del container e l
 Mentre se vogliamo vedere i singoli container gestiti direttamente dall'Engine di Docker possiamo usare il comando:
 
 ```shell
-$ docker ps
+docker ps
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE   COMMAND                  CREATED          STATUS          PORTS                  NAMES
@@ -244,7 +244,7 @@ Se lanciamo nuovamente `up` dalla stessa directory, senza modificare nulla, Comp
 manterrà infatti il container già avviato senza aggiungere un nuovo server web a ogni esecuzione.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -254,7 +254,7 @@ $ docker compose up -d
 Quando abbiamo finito possiamo fermare e rimuovere l'esempio con il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 
 In questo caso vengono rimossi il container e la rete creata per il progetto. Il nostro `compose.yaml` rimane al

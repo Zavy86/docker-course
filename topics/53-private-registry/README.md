@@ -26,13 +26,13 @@ same computer, using only our Docker Engine to host the registry as well.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/registry
+cd docker-course/sources/compose/registry
 ```
 
 And then we analyze the `compose.yaml` file:
@@ -122,7 +122,7 @@ we'll use to consume the image or any other files we might add later in the lab 
 Let's start with running just the registry first:
 
 ```shell
-$ docker compose up -d registry
+docker compose up -d registry
 ```
 ```terminaloutput
 [+] up 1/1
@@ -136,7 +136,7 @@ Compose will create the project volume and network, then start the registry cont
 Let's check the service and try to contact its API:
 
 ```shell
-$ curl --fail http://localhost:5000/v2/
+curl --fail http://localhost:5000/v2/
 ```
 ```terminaloutput
 {}
@@ -149,7 +149,7 @@ If we get a small empty JSON object, that means the registry is up and running.
 We can now build the application image:
 
 ```shell
-$ docker compose build app
+docker compose build app
 ```
 ```terminaloutput
 [+] Building 1.1s (9/9) FINISHED                                                                    
@@ -187,7 +187,7 @@ build, the result is still on our local daemon.
 So let's move on to publishing:
 
 ```shell
-$ docker compose push app
+docker compose push app
 ```
 ```terminaloutput
 [+] push 12/12
@@ -201,7 +201,7 @@ The registry doesn't have a web page to browse through the images, but we can qu
 repository we just created:
 
 ```shell
-$ curl --fail http://localhost:5000/v2/compose-custom-app/tags/list
+curl --fail http://localhost:5000/v2/compose-custom-app/tags/list
 ```
 ```terminaloutput
 {"name":"compose-custom-app","tags":["1.0"]}
@@ -214,7 +214,7 @@ In the response, you'll find the name of the image and the published tag.
 To make the passage from the registry visible, we remove the local copy of the just-built image:
 
 ```shell
-$ docker image rm localhost:5000/compose-custom-app:1.0
+docker image rm localhost:5000/compose-custom-app:1.0
 ```
 ```terminaloutput
 Untagged: localhost:5000/compose-custom-app:1.0
@@ -229,7 +229,7 @@ The base Nginx and any shared layers can stay in the cache; we don't need to run
 With the registry still running, let's move into the `consumer` directory:
 
 ```shell
-$ cd consumer
+cd consumer
 ```
 
 Where do we find another `compose.yaml` file?
@@ -248,7 +248,7 @@ copy of the page to mount.
 Download the image with:
 
 ```shell
-$ docker compose pull app
+docker compose pull app
 ```
 ```terminaloutput
 [+] pull 12/12
@@ -261,7 +261,7 @@ previous directory. Even so, the available layers can be reused without download
 We start the application with:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -300,7 +300,7 @@ to share alongside the application. What we publish is only the image.
 Finally, let's stop and remove first the project that runs the application:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -311,13 +311,13 @@ $ docker compose down
 Then we go back to the previous directory:
 
 ```shell
-$ cd ..
+cd ..
 ```
 
 And we also remove the registry project:
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
 ```terminaloutput
 [+] down 2/2

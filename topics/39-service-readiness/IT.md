@@ -21,13 +21,13 @@ nel servizio che la usa, facendogli riprovare le richieste finché la dipendenza
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/readiness
+cd docker-course/sources/compose/readiness
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -79,7 +79,7 @@ i segnali e ripulire eventuali processi figli terminati.
 Proviamo quindi ad avviare lo stack e vediamo cosa succede:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] up 6/6
@@ -119,7 +119,7 @@ connessioni HTTP, il risultato è stato appunto quello di ricevere degli errori 
 Usiamo `Ctrl+C` per uscire e arrestiamo lo stack con il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3
@@ -172,7 +172,7 @@ Infine, nel servizio `client` sostituiamo la lista di `depends_on` con questa ma
 Rifacciamo la prova rilanciando lo stack con:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] up 3/3
@@ -224,7 +224,7 @@ Ricordiamoci che un healthcheck ci dice soltanto ciò che abbiamo deciso di misu
 Ora riavviamo nuovamente lo stack in background con:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -235,7 +235,7 @@ $ docker compose up -d
 E fermiamo manualmente il server con il comando:
 
 ```shell
-$ docker compose stop server
+docker compose stop server
 ```
 ```terminaloutput
 [+] stop 1/1
@@ -245,7 +245,7 @@ $ docker compose stop server
 E andiamo a vedere gli ultimi logs del client:
 
 ```shell
-$ docker compose logs --tail 10 -f client
+docker compose logs --tail 10 -f client
 ```
 ```terminaloutput
 client-1  | Request succeeded
@@ -268,7 +268,7 @@ Come possiamo notare, il client continua a vivere e segnala che il servizio non 
 Usciamo dai log con `Ctrl+C`, poi riavviamo il server:
 
 ```shell
-$ docker compose start server
+docker compose start server
 ```
 ```terminaloutput
 [+] start 1/1
@@ -278,7 +278,7 @@ $ docker compose start server
 E torniamo a visionare il log del client:
 
 ```shell
-$ docker compose logs --tail 10 -f client
+docker compose logs --tail 10 -f client
 ```
 ```terminaloutput
 client-1  | wget: bad address 'server:8080'
@@ -308,13 +308,13 @@ Facciamo ora un'ultima prova, senza fermare il server. Usciamo dai log e spostia
 dentro il container:
 
 ```shell
-$ docker compose exec server mv /www/ready /www/ready.off
+docker compose exec server mv /www/ready /www/ready.off
 ```
 
 Dopo alcuni controlli falliti, Docker ci mostrerà `server` ancora in esecuzione ma `unhealthy`.
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME                         IMAGE     COMMAND                   SERVICE   CREATED          STATUS
@@ -325,7 +325,7 @@ compose-readiness-server-1   busybox   "sh -c 'sleep 9\nmkdi…"   server    18 
 Il server funziona, però quell'URL non risponde più con successo. Anche il client registrerà il problema:
 
 ```shell
-$ docker compose logs --tail 10 -f client
+docker compose logs --tail 10 -f client
 ```
 ```terminaloutput
 client-1  | Request succeeded
@@ -354,13 +354,13 @@ già superato la condizione `service_healthy`.
 Ripristiniamo quindi il file:
 
 ```shell
-$ docker compose exec server mv /www/ready.off /www/ready
+docker compose exec server mv /www/ready.off /www/ready
 ```
 
 E noteremo che lo stato tornerà ad essere `healthy`:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME                         IMAGE     COMMAND                   SERVICE   CREATED          STATUS
@@ -371,7 +371,7 @@ compose-readiness-server-1   busybox   "sh -c 'sleep 9\nmkdi…"   server    20 
 Rimuoviamo infine lo stack con il solito comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

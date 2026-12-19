@@ -27,19 +27,19 @@ failure to follow the path from the problem to the alert.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/monitoring
+cd docker-course/sources/compose/monitoring
 ```
 
 And let's see which files it contains:
 
 ```shell
-$ ls
+ls
 ```
 ```terminaloutput
 alerts.yaml
@@ -103,7 +103,7 @@ of the chapter. Then, we expose port `9090` and mount the configuration file in 
 At this point, we can start the stack.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 
 Once the service is up and running, open `http://localhost:9090` and navigate to the targets page in the status menu. If
@@ -222,7 +222,7 @@ Before applying the changes, let's check the configuration of both services with
 images, starting with Prometheus:
 
 ```shell
-$ docker compose run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yaml
+docker compose run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yaml
 ```
 ```terminaloutput
 [+] run 1/1
@@ -237,7 +237,7 @@ Checking /etc/prometheus/alerts.yaml
 For Alertmanager:
 
 ```shell
-$ docker compose run --rm --no-deps --entrypoint amtool alertmanager check-config /etc/alertmanager/alertmanager.yaml
+docker compose run --rm --no-deps --entrypoint amtool alertmanager check-config /etc/alertmanager/alertmanager.yaml
 ```
 ```terminaloutput
 [+] run 10/10
@@ -256,7 +256,7 @@ Found:
 If everything has gone smoothly, we'll recreate the containers to load the new files:
 
 ```shell
-$ docker compose up -d --force-recreate
+docker compose up -d --force-recreate
 ```
 ```terminaloutput
 [+] up 2/2
@@ -276,7 +276,7 @@ collection will fail, while Prometheus will continue to function and can therefo
 We apply the change by forcing the recreation of the container:
 
 ```shell
-$ docker compose up -d --force-recreate prometheus
+docker compose up -d --force-recreate prometheus
 ```
 ```terminaloutput
 [+] up 1/1
@@ -296,7 +296,7 @@ After a few collection and evaluation cycles, we'll see `up` drop to zero and th
 After the test, let's restore `localhost:9090` and recreate Prometheus with the same command:
 
 ```shell
-$ docker compose up -d --force-recreate prometheus
+docker compose up -d --force-recreate prometheus
 ```
 ```terminaloutput
 [+] up 1/1
@@ -315,7 +315,7 @@ new value of `9090` doesn't replace the one for `9091`.
 Let's stop the stack with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

@@ -72,7 +72,7 @@ Now, let's look at some examples of resource limitation.
 Let's run a Python container limiting its memory to 100 megabytes:
 
 ```shell
-$ docker run -ti --rm --memory 100m python
+docker run -ti --rm --memory 100m python
 ```
 
 In this way, as soon as we exceed 100 megabytes of memory, the container will start using `swap` memory and will become 
@@ -90,7 +90,7 @@ while True:
 If instead we launch it with both options:
 
 ```shell
-$ docker run -ti --rm --memory 100m --memory-swap 150m python
+docker run -ti --rm --memory 100m --memory-swap 150m python
 ```
 
 As before, our container will start using `swap` memory once it exceeds 100 megabytes of memory, but after consuming 50 
@@ -108,13 +108,13 @@ while True:
 If we want to limit its CPU usage to 50%:
 
 ```shell
-$ docker run -ti --rm --cpus="0.5" python
+docker run -ti --rm --cpus="0.5" python
 ```
 
 If we have multiple cores available, we can even exceed 100%:
 
 ```shell
-$ docker run -ti --rm --cpus="2" python
+docker run -ti --rm --cpus="2" python
 ```
 
 In this case, we are using 200% of the CPU, meaning two entire cores.
@@ -124,7 +124,7 @@ As for storage, as mentioned earlier, it depends on the storage driver in use, a
 In any case, to check the storage space used by each container, we can use the following command:
 
 ```shell
-$ docker ps -as
+docker ps -as
 ```
 
 This will show us an additional column with the size in use:

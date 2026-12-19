@@ -34,19 +34,19 @@ In questo capitolo proveremo queste azioni e vedremo come gestire una sessione W
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/watch
+cd docker-course/sources/compose/watch
 ```
 
 E analizziamo la struttura di questo stack:
 
 ```shell
-$ tree
+tree
 ```
 ```terminaloutput
 .watch/
@@ -115,7 +115,7 @@ indica in questo esempio `site/drafts/`.
 Lanciamo quindi lo stack e vediamo cosa succede:
 
 ```shell
-$ docker compose up --build --watch
+docker compose up --build --watch
 ```
 ```terminaloutput
 [+] Building 0.3s (10/10) FINISHED                                                                  
@@ -157,7 +157,7 @@ Se apriamo il nostro browser su  [http://localhost:8080](http://localhost:8080) 
 In un altro terminale, andiamo poi a modificarne il sorgente:
 
 ```shell
-$ nano site/index.html
+nano site/index.html
 ```
 ```html
 <!doctype html>
@@ -219,7 +219,7 @@ Fermiamo la sessione con `Ctrl+C` e aggiungiamo questa seconda regola alla lista
 E riavviamo nuovamente lo stack:
 
 ```shell
-$ docker compose up --build --watch
+docker compose up --build --watch
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                  
@@ -255,7 +255,7 @@ Attaching to web-1
 In un altro terminale, modifichiamo il commento in `httpd.conf`:
 
 ```shell
-$ nano httpd.conf
+nano httpd.conf
 ```
 ```conf
 # Demo server configuration updated
@@ -284,7 +284,7 @@ Fermiamo nuovamente la sessione con `Ctrl+C` e aggiungiamo una terza regola:
 E riavviamo nuova mente lo stack:
 
 ```shell
-$ docker compose up --build --watch
+docker compose up --build --watch
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                  
@@ -320,7 +320,7 @@ Attaching to web-1
 In un altro terminale, andiamo poi a modificare il file `Dockerfile` aggiungendo ad esempio una variabile d'ambiente:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 ```dockerfile
 ENV DEMO_BUILD=test
@@ -383,7 +383,7 @@ Container watch-web-1 Recreated
 Ovviamente questa volta cambierà anche l'ID del container e quando tornerà disponibile potremo verificare la variabile:
 
 ```shell
-$ docker compose exec web printenv DEMO_BUILD
+docker compose exec web printenv DEMO_BUILD
 ```
 ```terminaloutput
 test
@@ -397,7 +397,7 @@ Un dettaglio in più, se preferiamo separare i log applicativi dai messaggi di W
 solito `CTRL+C` e rilanciarla con questi due comandi separati, prima la build:
 
 ```shell
-$ docker compose up -d --build
+docker compose up -d --build
 ```
 ```terminaloutput
 [+] Building 0.2s (10/10) FINISHED                                                                  
@@ -431,7 +431,7 @@ $ docker compose up -d --build
 E poi il watch:
 
 ```shell
-$ docker compose watch --no-up
+docker compose watch --no-up
 ```
 ```terminaloutput
 Watch enabled
@@ -440,7 +440,7 @@ Watch enabled
 In questo modo modificando nuovamente il commento in `httpd.conf`:
 
 ```shell
-$ nano httpd.conf
+nano httpd.conf
 ```
 ```conf
 # Demo server configuration
@@ -459,7 +459,7 @@ L'opzione `--no-up` osserva servizi già avviati, interrompendo questo comando c
 non i servizi avviati in background precedentemente.
 
 ```shell
-$ docker ps
+docker ps
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                    NAMES
@@ -469,7 +469,7 @@ CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS   
 Quindi come sempre, fermiamo tutto lo stack con il comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

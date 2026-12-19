@@ -22,7 +22,7 @@ Ma non perdiamoci in chiacchiere e riapriamo il nostro fantastico terminale.
 La documentazione ufficiale di Docker ci propone di eseguire il comando:
 
 ```shell
-$ docker run hello-world
+docker run hello-world
 ```
 ```terminaloutput
 Unable to find image 'hello-world:latest' locally
@@ -44,7 +44,7 @@ To generate this message, Docker took the following steps:
     to your terminal.
 
 To try something more ambitious, you can run an Ubuntu container with:
- $ docker run -it ubuntu bash
+ docker run -it ubuntu bash
 
 Share images, automate workflows, and more with a free Docker ID:
  https://hub.docker.com/
@@ -60,7 +60,7 @@ Se otteniamo questo output, significa che l'installazione è andata a buon fine 
 Procediamo poi con un comando un pochino più complicato rispetto a quello che ci era stato proposto dall'installer: 
 
 ```shell
-$ docker run busybox echo hello world
+docker run busybox echo hello world
 ```
 
 Lanciando questo comando chiederemo al motore di Docker di creare e avviare un container partendo dall'immagine chiamata
@@ -91,7 +91,7 @@ Con il comando precedente, abbiamo semplicemente avviato un container e abbiamo 
 Proviamo ora invece a eseguire sempre il comando `run` ma con altri parametri.
 
 ```shell
-$ docker run -ti alpine
+docker run -ti alpine
 ```
 
 Questo comando avvia un nuovo container, completamente separato rispetto a quello precedente.
@@ -199,7 +199,7 @@ liberate. Ma resta comunque presente su disco, con tutti i suoi files, pronto pe
 Torniamo quindi nel nostro terminale e rilanciamo il comando:
 
 ```shell
-$ docker run -ti alpine
+docker run -ti alpine
 ```
 
 E una volta ricollegati alla shell, proviamo a lanciare nuovamente il comando `figlet`:

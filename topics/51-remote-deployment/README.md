@@ -48,7 +48,7 @@ with the username and address of our test server.
 First, let's make sure we can use Docker through SSH:
 
 ```shell
-$ ssh docker-user@lab.example.com docker version
+ssh docker-user@lab.example.com docker version
 ```
 ```terminaloutput
 Client: Docker Engine - Community
@@ -83,7 +83,7 @@ Server: Docker Engine - Community
 Then we create a context called `lab-demo` with the command:
 
 ```shell
-$ docker context create lab-demo --docker host=ssh://docker-user@lab.example.com
+docker context create lab-demo --docker host=ssh://docker-user@lab.example.com
 ```
 ```terminaloutput
 lab-demo
@@ -93,7 +93,7 @@ Successfully created context "lab-demo"
 And let's check the registered destination:
 
 ```shell
-$ docker context inspect lab-demo
+docker context inspect lab-demo
 ```
 ```json
 [
@@ -117,7 +117,7 @@ During this chapter's tests, we'll always use `--context lab-demo`, so the desti
 the machine's default context. Before creating resources, let's read the output of:
 
 ```shell
-$ docker --context lab-demo info
+docker --context lab-demo info
 ```
 ```terminaloutput
 Client:
@@ -149,13 +149,13 @@ connecting to the server and verifying the service.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 And let's move into the directory:
 
 ```shell
-$ cd docker-course/sources/compose/remote
+cd docker-course/sources/compose/remote
 ```
 
 And let's verify the usual `compose.yaml` file:
@@ -172,7 +172,7 @@ services:
 So we start the stack, but we specify the name of the context though:
 
 ```shell
-$ docker --context lab-demo compose up -d
+docker --context lab-demo compose up -d
 ```
 ```terminaloutput
 [+] up 12/12
@@ -184,7 +184,7 @@ $ docker --context lab-demo compose up -d
 If everything went well, let's check the container logs:
 
 ```shell
-$ docker --context lab-demo compose logs web
+docker --context lab-demo compose logs web
 ```
 ```terminaloutput
 web-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
@@ -220,7 +220,7 @@ firewall blocks don't interfere with the connection.
 To stop the stack on the remote server, we use the usual command, of course, making sure to specify the context:
 
 ```shell
-$ docker --context lab-demo compose down
+docker --context lab-demo compose down
 ```
 ```terminaloutput
 [+] down 2/2

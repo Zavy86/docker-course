@@ -38,8 +38,8 @@ Ad esempio alcuni nomi potrebbero essere: happy_curie, clever_hopper, jovial_lov
 Se infatti lanciamo nuovamente un container e andiamo a vedere i processi con i comandi:
 
 ```shell
-$ docker run zavy86/figlet
-$ docker ps -al
+docker run zavy86/figlet
+docker ps -al
 ```
 
 Vedremo in fondo un nome assegnato al container, nel mio caso `loving_visvesvaraya`:
@@ -53,8 +53,8 @@ Qualora invece volessimo specificare un nome personalizzato per il container, no
 l'opzione `--name` al comando:
 
 ```shell
-$ docker run --name figlet zavy86/figlet
-$ docker ps -al
+docker run --name figlet zavy86/figlet
+docker ps -al
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE           [...]   NAMES
@@ -64,8 +64,8 @@ CONTAINER ID   IMAGE           [...]   NAMES
 Inoltre possiamo anche rinominare un container per assegnargli un nuovo nome, per farlo possiamo usare il comando:
 
 ```shell
-$ docker rename figlet zavy-figlet
-$ docker ps -al
+docker rename figlet zavy-figlet
+docker ps -al
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE           [...]   NAMES
@@ -80,9 +80,9 @@ Per quanto riguarda invece le etichette, possiamo aggiungere delle etichette ai 
 o `-l` al momento del `run`, ad esempio:
 
 ```shell
-$ docker run -l owner=zavy zavy86/figlet
-$ docker run -l owner=alice zavy86/figlet
-$ docker run -l owner=bob zavy86/figlet
+docker run -l owner=zavy zavy86/figlet
+docker run -l owner=alice zavy86/figlet
+docker run -l owner=bob zavy86/figlet
 ```
 
 Con questi tre comandi ho avviato tre container, ognuno con un'etichetta `owner` con valore `zavy`, `alice` e `bob`.
@@ -91,7 +91,7 @@ Tramite il solito `docker ps -a` non vedremo tali etichette, ma possono tornarci
 esempio aggiungendo l'opzione `--filter` al comando:
 
 ```shell
-$ docker ps -a --filter label=owner
+docker ps -a --filter label=owner
 ```
 
 Ci mostrerà tutti i container che hanno un etichetta `owner` con qualsiasi valore:
@@ -106,7 +106,7 @@ a0baf847157d   zavy86/figlet   [...]
 Se invece volessimo filtrare anche il valore dell'etichetta, dovremo aggiungere un ulteriore uguale col valore:
 
 ```shell
-$ docker ps -a --filter label=owner=zavy
+docker ps -a --filter label=owner=zavy
 ```
 
 In questo modo, vedremo filtrato solamente il container la cui etichetta `owner` ha valore `zavy`:
@@ -124,7 +124,7 @@ altri servizi possono utilizzare queste etichette per filtrare i container ed ef
 Se volessimo infine avere accesso a tutte le informazioni relative al container, possiamo usare il comando:
 
 ```shell
-$ docker inspect zavy-figlet
+docker inspect zavy-figlet
 ```
 ```terminaloutput
 [
@@ -337,7 +337,7 @@ Tutte queste informazioni potrebbero addirittura spiazzarci, per rendere il tutt
 comoda utility da riga di comando chiamata `jq` che ci permette di interagire con i dati in formato JSON:
 
 ```shell
-$ docker inspect zavy-figlet | jq
+docker inspect zavy-figlet | jq
 ```
 
 Mettendo infatti in pipe l'output del comando `inspect` con `jq` otterremo un oggetto formattato e colorato, ma possiamo
@@ -345,7 +345,7 @@ anche fare di meglio, se volessimo ad esempio ottenere solo il nome dell'immagin
 dell'elemento che ci interessa visualizzare:
 
 ```shell
-$ docker inspect zavy-figlet | jq '.[0].Config.Image'
+docker inspect zavy-figlet | jq '.[0].Config.Image'
 ```
 ```terminaloutput
 "zavy86/figlet"
@@ -355,7 +355,7 @@ Oltre a usare `jq`, possiamo anche usare l'opzione `--format` del comando `inspe
 sulla base del medesimo path:
 
 ```shell
-$ docker inspect --format '{{ json .Config.Image }}' zavy-figlet
+docker inspect --format '{{ json .Config.Image }}' zavy-figlet
 ```
 ```terminaloutput
 "zavy86/figlet"

@@ -25,13 +25,13 @@ distinguendole dai limiti di CPU e memoria.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/resources
+cd docker-course/sources/compose/resources
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -92,7 +92,7 @@ ciascuno, non significa che la macchina disponga automaticamente di 10 GiB per l
 Procediamo quindi con l'avvio dello stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -103,7 +103,7 @@ $ docker compose up -d
 E verifichiamo le impostazioni effettive con il comando:
 
 ```shell
-$ docker inspect --format '{{ json .HostConfig }}' $(docker compose ps -q app) | jq '{ NanoCpus, Memory, PidsLimit }'
+docker inspect --format '{{ json .HostConfig }}' $(docker compose ps -q app) | jq '{ NanoCpus, Memory, PidsLimit }'
 ```
 ```json
 {
@@ -119,7 +119,7 @@ processi. Il primo valore usa miliardesimi di CPU, non indica una frequenza di c
 Per verificare invece le statistiche di runtime utilizziamo il comando:
 
 ```shell
-$ docker stats --no-stream $(docker compose ps -q app)
+docker stats --no-stream $(docker compose ps -q app)
 ```
 ```terminaloutput
 CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O    PIDS
@@ -152,7 +152,7 @@ soltanto i documenti aperti sul disco.
 Per abilitare i nuovi limiti riavviamo il servizio con il comando:
 
 ```shell
-$ docker compose up -d app
+docker compose up -d app
 ```
 ```terminaloutput
 [+] up 1/1
@@ -162,7 +162,7 @@ $ docker compose up -d app
 E verifichiamo l'applicazione dei limiti con il comando:
 
 ```shell
-$ docker compose exec app sh -c 'ulimit -Sn; ulimit -Hn'
+docker compose exec app sh -c 'ulimit -Sn; ulimit -Hn'
 ```
 ```terminaloutput
 1024
@@ -229,7 +229,7 @@ ancora attivo. È un'attesa complessiva, non un tempo assegnato separatamente a 
 Per abilitare i nuovi limiti riavviamo il servizio con il comando:
 
 ```shell
-$ docker compose up -d app
+docker compose up -d app
 ```
 ```terminaloutput
 [+] up 1/1
@@ -239,7 +239,7 @@ $ docker compose up -d app
 Controlliamo poi lo spazio con il comando:
 
 ```shell
-$ docker compose exec app df -h /dev/shm
+docker compose exec app df -h /dev/shm
 ```
 ```terminaloutput
 Filesystem                Size      Used Available Use% Mounted on
@@ -249,7 +249,7 @@ shm                      16.0M         0     16.0M   0% /dev/shm
 Terminiamo poi il tutto con il solito comando:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

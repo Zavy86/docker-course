@@ -29,13 +29,13 @@ combina in un'unica configurazione che Compose userà per avviare lo stack.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/overrides
+cd docker-course/sources/compose/overrides
 ```
 
 Ed analizziamo il file `compose.yaml`:
@@ -68,7 +68,7 @@ Quando non specifichiamo i files, Compose legge normalmente `compose.yaml` e l'e
 Guardiamo infatti il risultato della configurazione senza avviare nulla con il comando:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 services:
@@ -111,7 +111,7 @@ services:
 Per utilizzarlo, questa volta scegliamo i file esplicitamente, usando più volte l'opzione `-f`:
 
 ```shell
-$ docker compose -f compose.yaml -f compose.test.yaml config
+docker compose -f compose.yaml -f compose.test.yaml config
 ```
 ```terminaloutput
 services:
@@ -167,7 +167,7 @@ utilizzando nomi di progetto diversi.
 Possiamo ad esempio avviare lo stack di sviluppo con:
 
 ```shell
-$ docker compose -p dev up -d
+docker compose -p dev up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -178,7 +178,7 @@ $ docker compose -p dev up -d
 E quello di test con:
 
 ```shell
-$ docker compose -p test -f compose.yaml -f compose.test.yaml up -d
+docker compose -p test -f compose.yaml -f compose.test.yaml up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -191,13 +191,13 @@ Aprendo poi sul browser le porte `8080` e `8081` vedremo che entrambe mostrerann
 Per vedere la differenza nelle variabili:
 
 ```shell
-$ docker compose -p dev exec web printenv MESSAGE
+docker compose -p dev exec web printenv MESSAGE
 ```
 ```terminaloutput
 Development environment
 ```
 ```shell
-$ docker compose -p test -f compose.yaml -f compose.test.yaml exec web printenv MESSAGE
+docker compose -p test -f compose.yaml -f compose.test.yaml exec web printenv MESSAGE
 ```
 ```terminaloutput
 Test environment
@@ -206,8 +206,8 @@ Test environment
 Eliminiamo ora entrambi gli stack con:
 
 ```shell
-$ docker compose -p dev down
-$ docker compose -p test -f compose.yaml -f compose.test.yaml down
+docker compose -p dev down
+docker compose -p test -f compose.yaml -f compose.test.yaml down
 ```
 
 ***
@@ -233,7 +233,7 @@ Vediamolo con il solito esempio.
 Se avviamo lo stack includendo tutti i files:
 
 ```shell
-$ docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml up -d
+docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -244,7 +244,7 @@ $ docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml u
 Se facciamo un controllo:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME                      IMAGE     COMMAND                  SERVICE   [...]   PORTS
@@ -256,7 +256,7 @@ Vedremo che il servizio sarà stato esposto su **entrambe le porte**, `8080` e `
 Mentre la variabile `MESSAGE`, invece:
 
 ```shell
-$ docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml exec web printenv MESSAGE
+docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml exec web printenv MESSAGE
 ```
 ```terminaloutput
 Test environment
@@ -267,7 +267,7 @@ Avrà il valore del test.
 Per eliminare lo stack procediamo con il comando composto:
 
 ```shell
-$ docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml down
+docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -297,7 +297,7 @@ services:
 Accodiamolo ai files già precedentemente concatenati:
 
 ```shell
-$ docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml -f compose.replace.yaml config
+docker compose -f compose.yaml -f compose.override.yaml -f compose.test.yaml -f compose.replace.yaml config
 ```
 ```terminaloutput
 name: compose-overrides
@@ -332,7 +332,7 @@ services:
 Che come vedremo lanciando l'interpretazione della configurazione:
 
 ```shell
-$ docker compose -f compose.yaml -f compose.override.yaml -f compose.reset.yaml config
+docker compose -f compose.yaml -f compose.override.yaml -f compose.reset.yaml config
 ```
 ```terminaloutput
 name: compose-overrides

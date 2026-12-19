@@ -19,13 +19,13 @@ programming language. We organize our settings in a structure that Compose can r
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the directory from the previous example.
 
 ```shell
-$ cd docker-course/sources/compose/syntax
+cd docker-course/sources/compose/syntax
 ```
 
 Let's look at `compose.yaml` again.
@@ -279,7 +279,7 @@ environment:
 Let's return to our example file and validate it again.
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 
 If the command prints the configuration it read and exits without errors, validation passed. We can add `-q` if we only
@@ -300,7 +300,7 @@ services:
 Let's run the check again.
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 validating compose.yaml: services.web.ports must be a array
@@ -311,7 +311,7 @@ The error tells us that `ports` expects a list. Removing the dash turned it into
 If we leave out `-q`, we can also see how Compose interprets the configuration.
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: compose

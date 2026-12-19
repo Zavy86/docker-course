@@ -32,8 +32,8 @@ Come dicevamo se stiamo usando Docker Desktop ci ritroveremo già a disposizione
 Se invece siamo, come in questo caso, su un host Linux, dovremo prima di tutto abilitarlo con questi due comandi:
 
 ```shell
-$ docker buildx create --use
-$ docker buildx inspect --bootstrap
+docker buildx create --use
+docker buildx inspect --bootstrap
 ```
 
 Ora possiamo procedere con la costruzione delle immagini multi piattaforma.
@@ -49,19 +49,19 @@ push verso il registro Docker Hub.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 E spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/source/clock
+cd docker-course/source/clock
 ```
 
 Ed effettuiamo la build multi piattaforma con il comando:
 
 ```shell
-$ docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --push .
+docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --push .
 ```
 
 Avendo cura di sostituire `zavy86` con il vostro username.
@@ -96,7 +96,7 @@ Avendo cura di sostituire `zavy86` con il vostro username.
 E andiamo poi ad accertarci che il tutto sia stato eseguito correttamente eseguendo il comando:
 
 ```shell
-$ docker manifest inspect zavy86/clock
+docker manifest inspect zavy86/clock
 ```
 
 Dove potremo notare nella sezione `manifests` che sono state create diverse immagini, una per ogni piattaforma:
@@ -145,7 +145,7 @@ nostro computer, resterà disponibile solamente all'interno della cache. Se vole
 dell'immagine, ai fini di puro debug, dovremo sostituire l'opzione `--push` con l'opzione `--output` in questo modo:
 
 ```shell
-$ docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --output type=oci,dest=clock.oci .
+docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --output type=oci,dest=clock.oci .
 ```
 
 A questo punto ci ritroveremo nella cartella corrente un nuovo file `clock.oci` che rappresenta appunto l'immagine multi 
