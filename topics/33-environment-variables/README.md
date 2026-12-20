@@ -22,13 +22,13 @@ process running in the container will find it among its environment variables.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/env
+cd docker-course/sources/compose/env
 ```
 
 Let's look at `compose.yaml` again.
@@ -52,7 +52,7 @@ is used to print the value of the `MESSAGE` variable and then exits.
 Now with the command:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: compose-env
@@ -77,7 +77,7 @@ Without any external settings, in the interpreted configuration we'll find `alpi
 Let's do a quick test by launching:
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 Container compose-env-demo-run-6ce7644c98cc Creating 
@@ -104,7 +104,7 @@ MESSAGE=Hello by .env
 If we run the command again now:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: compose-env
@@ -129,7 +129,7 @@ We'll see that Compose automatically loads the `.env` file and substitutes the v
 If we run it, we'll see:
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 [+] run 1/1
@@ -143,7 +143,7 @@ If instead we wanted to set a variable temporarily directly in the shell, we can
 the variable assignment, for example:
 
 ```shell
-$ MESSAGE="Hello by shell" docker compose run --rm demo
+MESSAGE="Hello by shell" docker compose run --rm demo
 ```
 ```terminaloutput
 Container compose-env-demo-run-dd5c3022b70e Creating 
@@ -161,7 +161,7 @@ explicitly when starting the stack.
 Create a new file called `test.env`:
 
 ```shell
-$ nano test.env
+nano test.env
 ```
 ```dotenv
 MESSAGE=Hello by test.env
@@ -170,7 +170,7 @@ MESSAGE=Hello by test.env
 And to use it, we use the `--env-file` option:
 
 ```shell
-$ docker compose --env-file test.env run --rm demo
+docker compose --env-file test.env run --rm demo
 ```
 ```terminaloutput
 Container compose-env-demo-run-bd08de262530 Creating 
@@ -188,7 +188,7 @@ get stuck with an error and the stack won't start.
 We can also pass the `--env-file` option multiple times, for example with:
 
 ```shell
-$ docker compose --env-file .env --env-file test.env config
+docker compose --env-file .env --env-file test.env config
 ```
 ```terminaloutput
 name: compose-env
@@ -215,7 +215,7 @@ previous file.
 In this case as well, the shell environment variable continues to take precedence:
 
 ```shell
-$ MESSAGE="Hello by shell" docker compose --env-file .env --env-file test.env run --rm demo
+MESSAGE="Hello by shell" docker compose --env-file .env --env-file test.env run --rm demo
 ```
 ```terminaloutput
 Container compose-env-demo-run-f6cbef645183 Creating 
@@ -251,7 +251,7 @@ To see these various forms in action, let's modify the `MESSAGE` in our compose 
 
 
 ```shell
-$ nano compose.yaml
+nano compose.yaml
 ```
 ```yaml
 environment:
@@ -261,7 +261,7 @@ environment:
 And let's temporarily remove the `MESSAGE` variable from the `.env` file:
 
 ```shell
-$ nano .env
+nano .env
 ```
 ```dotenv
 TAG=3.6
@@ -271,7 +271,7 @@ TAG=3.6
 If we launch our stack again now:
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 error while interpolating services.demo.environment.MESSAGE: required variable MESSAGE is missing a value: 
@@ -284,7 +284,7 @@ warning.
 Now let's try passing an empty value from the shell for this variable:
 
 ```shell
-$ MESSAGE= docker compose run --rm demo
+MESSAGE= docker compose run --rm demo
 ```
 ```terminaloutput
 error while interpolating services.demo.environment.MESSAGE: required variable MESSAGE is missing a value:
@@ -301,7 +301,7 @@ environment:
 And let's run the same command again:
 
 ```shell
-$ MESSAGE= docker compose run --rm demo
+MESSAGE= docker compose run --rm demo
 ```
 ```terminaloutput
 Container compose-env-demo-run-005d238a9765 Creating 
@@ -330,7 +330,7 @@ So that the user only needs to specify the flag without necessarily knowing whic
 Now let's create a new file `runtime.env`, still in the same directory:
 
 ```shell
-$ nano runtime.env
+nano runtime.env
 ```
 ```dotenv
 MESSAGE=Hello by runtime.env
@@ -355,7 +355,7 @@ Now if we take a look, we find that we have a variable defined twice. Indeed, `M
 `runtime.env` file and in the `compose.yaml`. Let's see how precedence works in this case.
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: compose-env
@@ -383,7 +383,7 @@ The resolved configuration also contains a new environment variable called extra
 for instance by specifying the command ourselves.
 
 ```shell
-$ docker compose run --rm demo printenv EXTRA
+docker compose run --rm demo printenv EXTRA
 ```
 ```terminaloutput
 Container compose-env-demo-run-1c17aa0f5858 Creating 

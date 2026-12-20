@@ -1,4 +1,4 @@
-# Application configs
+# Configurazione applicativa
 
 > __managing application configuration with configs__
 >
@@ -23,13 +23,13 @@ stessa immagine in più ambienti e scegliere per ciascuno la configurazione più
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/configs
+cd docker-course/sources/compose/configs
 ```
 
 E analizziamo il file `default.conf`:
@@ -85,7 +85,7 @@ da `web_config` ma leggerebbe la versione standard del file presente nell'immagi
 Testiamo ora la configurazione sfruttando il parametro `-t` di Nginx:
 
 ```shell
-$ docker compose run --rm web nginx -t
+docker compose run --rm web nginx -t
 ```
 ```terminaloutput
 Container compose-configs-web-run-a1a9ba450963 Creating 
@@ -105,7 +105,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 Se vediamo che il test passa, proseguiamo quindi con l'avvio dello stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -119,7 +119,7 @@ Aprendo il browser all'indirizzo `http://localhost:8080` al posto della pagina i
 Procediamo ora aggiornando il saluto nella configurazione:
 
 ```shell
-$ nano default.conf
+nano default.conf
 ```
 ```nginx
 server {
@@ -137,7 +137,7 @@ applicazioni, come Nginx in questo caso richiedo il `reload` per applicare modif
 Procediamo quindi con il comando:
 
 ```shell
-$ docker compose up -d --force-recreate web
+docker compose up -d --force-recreate web
 ```
 ```terminaloutput
 [+] up 1/1
@@ -151,7 +151,7 @@ Anche in questo caso l'immagine non è stata ricostruita ma è stato sostituito 
 Quando abbiamo finito, rimuoviamo le risorse dell'esempio con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1
@@ -173,7 +173,7 @@ Io solitamente se l'applicazione accetta una semplice variabile, come un livello
 solitamente opto per gli `environments`, se l'applicazione legge un file strutturato, `configs` rende esplicito che 
 stiamo fornendo configurazione e ci permette di scrivere un file di configurazione più comodamente.
 
-Nel caso invece in cui voglio condividere una intera directory di sorgenti o altri file dell'host utilizzo il bind mount
+Nel caso invece in cui voglio condividere un'intera directory di sorgenti o altri file dell'host utilizzo il bind mount
 che mi permette in un colpo solo di condividere il tutto e mantenerli sincronizzati in entrambe le direzioni.
 
 Nel nostro esempio potremmo infatti ottenere un risultato simile con un volume:

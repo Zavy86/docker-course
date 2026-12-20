@@ -1,4 +1,4 @@
-# Restarting and attaching to containers
+# Riavviare e collegarsi ai container
 
 ![cover](https://img.youtube.com/vi/c9Qtc1M_zxk/mqdefault.jpg)  
 [https://youtu.be/c9Qtc1M_zxk](https://youtu.be/c9Qtc1M_zxk)
@@ -28,7 +28,7 @@ server fisico all'interno di un datacenter.
 Se avviamo un container in modalità interattiva, come abbiamo fatto prima, con il comando:
 
 ```shell
-$ docker run -ti alpine
+docker run -ti alpine
 ```
 
 Possiamo in qualunque momento staccarci dal container con la sequenza di shortcut `^P` e `^Q`, mi raccomando non con la
@@ -43,13 +43,13 @@ Qualora volessimo modificare manualmente questa sequenza di shortcut, possiamo f
 seguita dalla stringa contenente la sequenza di tasti desiderata, ad esempio:
 
 ```shell
-$ docker run -ti --detach-keys ctrl-x alpine
+docker run -ti --detach-keys ctrl-x alpine
 ```
 
 Dopodiché premiamo `^X` per staccarci dal container e verifichiamo che il container sia ancora in esecuzione con:
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE     COMMAND     [...]
@@ -62,7 +62,7 @@ al file di configurazione di Docker.
 Mentre se stiamo eseguendo un container in modalità non interattiva, proviamo ad esempio a rilanciare il container:
 
 ```shell
-$ docker run zavy86/clock
+docker run zavy86/clock
 ```
 
 Se proviamo a staccarci dal container con la shortcut `^P` e `^Q`, non otterremo alcun risultato, in quanto non essendo
@@ -84,7 +84,7 @@ in questo caso il nostro terminale.
 Per ricollegarsi a un container in background, possiamo utilizzare il comando `attach` seguito dall'id del container:
 
 ```shell
-$ docker attach 9dd
+docker attach 9dd
 ```
 
 Per poter utilizzare questo comando, il container deve essere ancora in esecuzione e tenete anche a mente che più client
@@ -100,7 +100,7 @@ interattiva, in quel caso ci basta utilizzare il comando `logs` con l'opzione `-
 Se invece volessimo ricollegarci a un container che era stato arrestato, troviamo il suo ID con il comando:
 
 ```shell
-$ docker ps -a
+docker ps -a
 ```
 
 E per l'appunto se il container è in stato Exited, come ad esempio il nostro alpine di prima:
@@ -113,20 +113,20 @@ CONTAINER ID   IMAGE     COMMAND     [...]   STATUS                       [...]
 Dobbiamo, prima di ricollegarci, farlo ripartire con il comando `start` seguito dall'id del container:
 
 ```shell
-$ docker start 76b
+docker start 76b
 ```
 
 In questo modo il container verrà riavviato con le stesse e identiche impostazioni con le quali era stato creato
 originariamente, e potremo poi ricollegarci a esso con il comando `attach`:
 
 ```shell
-$ docker attach 76b
+docker attach 76b
 ```
 
 Come potrete notare siamo nuovamente nella shell del container. 
 
 Tuttavia a volte potrebbe capitare di non visualizzare nulla quando ci colleghiamo a un container, questo succede se ad
-accoglierci c'è un programma che funziona in modalità REPL (Read-Eval-Print-Loop) perche essendo il collegamento un atto 
+accoglierci c'è un programma che funziona in modalità REPL (Read-Eval-Print-Loop) perché essendo il collegamento un atto 
 che non invia comandi, il sistema potrebbe non sapere di doverci rinviare nulla. In questi casi ci basterà inviare il 
 comando `^L` o `Enter` per ripristinare il prompt.
 

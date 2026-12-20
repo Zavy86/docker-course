@@ -38,14 +38,14 @@ Let's get straight to how it all works.
 Let's start by creating a working directory and moving into it:
 
 ```shell
-$ mkdir figlet && cd $_
+mkdir figlet && cd $_
 ```
 
 Let's proceed with creating our first Dockerfile using your preferred editor. If you are experienced with Linux, you are
 probably a wizard with `vim`, but if you are a beginner, I recommend using:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 Nano is a text editor that allows you to create and edit files in a simple and intuitive way. At the bottom, you can see
@@ -75,7 +75,7 @@ and continue with building our image.
 To do this, we will use Docker's builder by running the following command:
 
 ```shell
-$ docker build .
+docker build .
 ```
 
 The dot `.` at the end of the command tells Docker the build context. We will cover this topic in more detail later, but
@@ -83,17 +83,17 @@ for now, it is enough to know that the build context represents the directory wh
 the files needed to build the image.
 
 ```terminaloutput
-[+] Building 0.6s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 69B                                                                                                                                       0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => [2/2] RUN apk add figlet                                                                                                                                              0.6s 
- => exporting to image                                                                                                                                                    0.0s
- => => exporting layers                                                                                                                                                   0.0s
- => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                                                                              0.0s
+[+] Building 0.6s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 69B                                                                                 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => [2/2] RUN apk add figlet                                                                                        0.6s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                        0.0s
 ```
 
 The output you see may be slightly different depending on the Docker version you are using, especially if the build is
@@ -115,8 +115,8 @@ but the order of the instructions is always respected to ensure a consistent fin
 As usual, let's test it by running a container in interactive mode:
 
 ```shell
-$ docker run -ti d5e
-$ figlet "Hello Builder!"
+docker run -ti d5e
+figlet "Hello Builder!"
 ```
 
 And as expected, everything works perfectly:
@@ -134,25 +134,25 @@ ways to do this: either directly during the build phase by adding the `-t` optio
 the `tag` command followed by the ID of the image that was just created.
 
 ```shell
-$ docker build -t figlet .
-$ docker tag d5e figlet
+docker build -t figlet .
+docker tag d5e figlet
 ```
 
 If we run the `build` command again, we will notice that the execution is almost instantaneous:
 
 ```terminaloutput
-[+] Building 0.0s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 69B                                                                                                                                       0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => CACHED [1/2] FROM docker.io/library/alpine:latest                                                                                                                     0.0s 
- => CACHED [2/2] RUN apk add figlet                                                                                                                                       0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                                                                              0.0s 
- => => naming to docker.io/library/figlet                                                                                                                                 0.0s 
+[+] Building 0.0s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 69B                                                                                 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => CACHED [1/2] FROM docker.io/library/alpine:latest                                                               0.0s
+ => CACHED [2/2] RUN apk add figlet                                                                                 0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                        0.0s
+ => => naming to docker.io/library/figlet                                                                           0.0s
 ```
 
 This happens because Docker's builder uses a highly efficient caching system that avoids re-executing instructions that
@@ -169,30 +169,30 @@ the cache.
 If you want to force the builder not to use the cache, you can add the `--no-cache` option to the command:
 
 ```shell
-$ docker build -t figlet --no-cache .
+docker build -t figlet --no-cache .
 ```
 
 And you will see that in this case all the instructions will be executed again:
 
 ```terminaloutput
-[+] Building 0.6s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 69B                                                                                                                                       0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => [2/2] RUN apk add figlet                                                                                                                                              0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                                                                              0.0s 
- => => naming to docker.io/library/figlet                                                                                                                                 0.0s 
+[+] Building 0.6s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 69B                                                                                 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => [2/2] RUN apk add figlet                                                                                        0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                        0.0s
+ => => naming to docker.io/library/figlet                                                                           0.0s
 ```
 
 If we want to see in detail which layers make up our image, we can view the history of our image with the command:
 
 ```shell
-$ docker history figlet
+docker history figlet
 ```
 
 This will show us a list of all the commands that contributed to the creation of the image, the layer ID, its size, the
@@ -247,7 +247,7 @@ Alternatively, if we want to avoid having the command parsed by the shell, we ca
 arguments of the `RUN` command by using the JSON syntax:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 Let\`s now modify our Dockerfile as follows:
@@ -260,30 +260,30 @@ RUN [ "apk", "add", "figlet" ]
 Exit the editor by saving the file, and proceed again with the build:
 
 ```shell
-$ docker build -t figlet .
+docker build -t figlet .
 ```
 
 As we can see, the output is practically identical to before, except for the RUN command that we modified:
 
 ```terminaloutput
-[+] Building 0.5s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 69B                                                                                                                                       0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => [2/2] RUN [ "apk", "add", "figlet" ]                                                                                                                                  0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                                                                              0.0s 
- => => naming to docker.io/library/figlet                                                                                                                                 0.0s 
+[+] Building 0.5s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 69B                                                                                 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => [2/2] RUN [ "apk", "add", "figlet" ]                                                                            0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                        0.0s
+ => => naming to docker.io/library/figlet                                                                           0.0s
 ```
 
 If we take a look at the history of our image:
 
 ```shell
-$ docker history figlet
+docker history figlet
 ```
 
 You will notice that the `RUN` command this time is exactly as we specified in the Dockerfile, without any modification, 

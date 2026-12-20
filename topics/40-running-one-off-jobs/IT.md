@@ -1,4 +1,4 @@
-# Running one-off jobs
+# Eseguire job temporanei
 
 > __running one-off jobs__
 >
@@ -27,13 +27,13 @@ con un errore, quel servizio resta fermo e possiamo verificare che cosa sia anda
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/jobs
+cd docker-course/sources/compose/jobs
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -52,7 +52,7 @@ abbiamo ancora definito), ma possiamo comunque richiamarlo direttamente, come ab
 Procediamo quindi con il comando:
 
 ```shell
-$ docker compose run --rm tools
+docker compose run --rm tools
 ```
 ```terminaloutput
 [+] run 1/1
@@ -66,11 +66,11 @@ E come possiamo vedere otterremo, come immaginato, il messaggio `Operation compl
 
 ***
 
-Come gia visto nella prima parte di questo corso, anche tramite compose possiamo specificare un comando alternativo
+Come già visto nella prima parte di questo corso, anche tramite compose possiamo specificare un comando alternativo
 all'avvio di un container del nostro stack specificandolo dopo al nome del servizio:
 
 ```shell
-$ docker compose run --rm tools uname -m
+docker compose run --rm tools uname -m
 ```
 ```terminaloutput
 Container jobs-tools-run-61b8ae226bbd Creating 
@@ -89,14 +89,14 @@ vengono invece pubblicate, salvo richiederlo con `--service-ports` oppure con un
 Normalmente `run` avvia anche le dipendenze necessarie. Se sono già pronte oppure non servono al comando che stiamo
 eseguendo, possiamo aggiungere `--no-deps` per evitare di avviarle.
 
-...
+---
 
 Per vedere la differenza con `exec`, avviamo un container del servizio mantenendolo in attesa.
 
 Sostituiamo nel file la riga `command` con questa:
 
 ```shell
-$ nano compose.yaml
+nano compose.yaml
 ```
 ```yaml
 command: [ "sleep", "infinity" ]
@@ -105,7 +105,7 @@ command: [ "sleep", "infinity" ]
 Avviamo nuovamente il container del servizio:
 
 ```shell
-$ docker compose up -d tools
+docker compose up -d tools
 ```
 ```terminaloutput
 [+] up 1/1
@@ -115,7 +115,7 @@ $ docker compose up -d tools
 E lanciamo il comando `uname` tramite l'opzione `exec`:
 
 ```shell
-$ docker compose exec tools uname -m
+docker compose exec tools uname -m
 ```
 ```terminaloutput
 aarch64
@@ -124,7 +124,7 @@ aarch64
 Dopo aver ottenuto nuovamente l'architettura del container, lanciamo lo stesso comando tramite `run`:
 
 ```shell
-$ docker compose run --rm tools uname -m
+docker compose run --rm tools uname -m
 ```
 ```terminaloutput
 Container jobs-tools-run-507bfaca8848 Creating 
@@ -135,7 +135,7 @@ aarch64
 Infine, verifichiamo tramite `ps` quali container sono ancora in esecuzione:
 
 ```shell
-$ docker compose ps -a
+docker compose ps
 ```
 ```terminaloutput
 NAME           IMAGE     COMMAND            SERVICE   CREATED              STATUS              
@@ -150,7 +150,7 @@ lasciando quindi acceso solamente il primo.
 Questo ci può fare facilmente intuire che se volessimo entrare nella shell di un servizio esistente potremmo usare:
 
 ```shell
-$ docker compose exec tools sh
+docker compose exec tools sh
 ```
 
 Una volta entrati nella shell lanciamo ad esempio il comando:
@@ -169,7 +169,7 @@ Facciamo attenzione che un comando eseguito con `exec` non diventa una modifica 
 Se facciamo infatti nuovamente:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME           IMAGE     COMMAND            SERVICE   CREATED              STATUS              
@@ -181,7 +181,7 @@ Vedremo che il container è ancora in esecuzione con il comando `sleep infinity`
 Stoppiamo infine il tutto come sempre con il comando:
 
 ```shell
-$ docker compose --profile "*" down
+docker compose --profile "*" down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -257,7 +257,7 @@ servizio `app` venga avviato.
 Proviamo quindi a lanciare questo stack e vediamo cosa succede:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 4/4
@@ -272,7 +272,7 @@ Come possiamo vedere, viene prima avviato il container `prepare` e una volta usc
 Se verifichiamo i processi attivi:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   CREATED          STATUS                     
@@ -286,7 +286,7 @@ container `app` è stato avviato ed è rimasto in esecuzione come previsto.
 Se andiamo a controllare i logs:
 
 ```shell
-$ docker compose logs
+docker compose logs
 ```
 ```terminaloutput
 prepare-1  | Preparation completed
@@ -301,7 +301,7 @@ Per osservare il caso di errore, eseguiamo prima `docker compose down` (senza `-
 procediamo poi con il riavvio dello stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -317,7 +317,7 @@ fallito, uscendo con codice `1`, Compose se ne è accorto e nonostante `app` sia
 Se verifichiamo infatti i processi:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   CREATED          STATUS                      
@@ -327,7 +327,7 @@ initialization-prepare-1   alpine    "sh -ec 'if [ -f /da…"   prepare   18 sec
 
 Vedremo che lo stato del container `initialization-app-1 ` è rimasto fermo a `created`.
 
-Ricordatevi di fare attenzione che questo vincolo vale solamenta durante l'operazione `up` di Compose, non spegne
+Ricordatevi di fare attenzione che questo vincolo vale solamente durante l'operazione `up` di Compose, non spegne
 un'applicazione già in esecuzione se lanciamo successivamente un altro job che fallisce.
 
 Inoltre non è neppure una garanzia di esecuzione unica per tutta la vita del progetto.
@@ -335,7 +335,7 @@ Inoltre non è neppure una garanzia di esecuzione unica per tutta la vita del pr
 Stoppiamo nuovamente lo stack, questa volta, con:
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
 ```terminaloutput
 [+] down 3/3

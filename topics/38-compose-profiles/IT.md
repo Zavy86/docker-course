@@ -1,4 +1,4 @@
-# Compose profiles
+# Profili Compose
 
 > __selecting optional services__
 >
@@ -25,13 +25,13 @@ e più facile da controllare.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/profiles
+cd docker-course/sources/compose/profiles
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -59,14 +59,14 @@ Mentre i servizi `debug` e `info` appartengono al profilo `debug`.
 Il nome del servizio e quello del profilo coincidono per uno dei servizi, ma sono due cose distinte, il profilo è una
 semplice etichetta che può raggruppare più servizi, non è necessario che ci sia un servizio con lo stesso nome.
 
-Il servizio `debug`, tamite il comando `sleep` rimane in esecuzione per permetterci di lanciare comandi al suo interno.
+Il servizio `debug`, tramite il comando `sleep` rimane in esecuzione per permetterci di lanciare comandi al suo interno.
 
 Mentre il servizio `info` stampa l'architettura vista dal container e termina.
 
 Verifichiamo ora i profili disponibili con il comando:
 
 ```shell
-$ docker compose config --profiles
+docker compose config --profiles
 ```
 ```terminaloutput
 debug
@@ -75,7 +75,7 @@ debug
 Mentre con il comando:
 
 ```shell
-$ docker compose config --services
+docker compose config --services
 ```
 ```terminaloutput
 web
@@ -87,7 +87,7 @@ soltanto `web`.
 Lanciamo quindi lo stack principale con il comando:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -104,7 +104,7 @@ Attiviamo ora il profilo di debug.
 Per prima cosa verifichiamo nuovamente la configurazione passando il parametro aggiuntivo:
 
 ```shell
-$ docker compose --profile debug config --services
+docker compose --profile debug config --services
 ```
 ```terminaloutput
 web
@@ -117,7 +117,7 @@ In questo caso come possiamo vedere attiveremo tutti e tre i servizi presenti ne
 Avviamo lo stack con questo profilo selezionato:
 
 ```shell
-$ docker compose --profile debug up -d
+docker compose --profile debug up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -129,7 +129,7 @@ $ docker compose --profile debug up -d
 Lanciamo un `ps` per verificare i container attivi:
 
 ```shell
-$ docker compose --profile debug ps -a
+docker compose --profile debug ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   [...]
@@ -141,7 +141,7 @@ compose-profiles-web-1     nginx     "/docker-entrypoint.…"   web       [...]
 E proviamo a vedere il log del servizio `info`:
 
 ```shell
-$ docker compose --profile debug logs info
+docker compose --profile debug logs info
 ```
 ```terminaloutput
 info-1 | aarch64
@@ -152,7 +152,7 @@ Che comprende solamente la stampa dell'architettura sulla quale gira il containe
 E passiamo poi a sfruttare invece il container di debug per provare a scaricare la pagina predefinita di Nginx:
 
 ```shell
-$ docker compose exec debug wget -q -O - http://web
+docker compose exec debug wget -q -O - http://web
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -186,7 +186,7 @@ Se tutto è andato a buon fine riceveremo l'HTML della pagina.
 
 ***
 
-In casi più complessi potremmo anche avere la necessita di selezionare più profili contemporaneamente, in quei casi ci
+In casi più complessi potremmo anche avere la necessità di selezionare più profili contemporaneamente, in quei casi ci
 basterà ripetere `--profile` più volte, ad esempio `--profile debug --profile tools` oppure possiamo impostare nella
 shell la variabile di ambiente `COMPOSE_PROFILES=debug,tools` direttamente nella console o nel file `.env`.
 
@@ -196,7 +196,7 @@ avviato quando è attivo in **almeno uno** dei profili specificati, non soltanto
 Ora stoppiamo lo stack con:
 
 ```shell
-$ docker compose --profile "*" down
+docker compose --profile "*" down
 ```
 ```terminaloutput
 [+] down 4/4
@@ -211,7 +211,7 @@ Tramite l'asterisco possiamo stoppare tutti i profili definiti in un colpo solo.
 E avviamo solamente il servizio `debug` tramite il comando:
 
 ```shell
-$ docker compose up -d debug
+docker compose up -d debug
 ```
 ```terminaloutput
 [+] up 3/3
@@ -224,7 +224,7 @@ Come possiamo vedere, in questo caso è stato avviato il container `debug` e anc
 configurazione:
 
 ```shell
-$ cat compose.yaml
+cat compose.yaml
 ```
 ```yaml
 services:
@@ -238,12 +238,12 @@ services:
   [...]
 ```
 
-Avevamo specificicato la dipendenza, e Compose in questo caso l'ha rispettata!
+Avevamo specificato la dipendenza, e Compose in questo caso l'ha rispettata!
 
 Stoppiamo nuovamente tutto con:
 
 ```shell
-$ docker compose --profile "*" down
+docker compose --profile "*" down
 ```
 ```terminaloutput
 [+] down 3/3

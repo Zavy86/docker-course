@@ -176,7 +176,7 @@ seguito, ci troveremo a dover distribuire solamente le parti che cambiano, rispa
 
 Prima di Docker, le differenze fra gli ambienti di sviluppo, test e produzione erano all'ordine del giorno. Ognuno aveva
 un proprio sistema operativo, le proprie versioni di librerie e dipendenze, e la propria configurazione. E capitava 
-spesso che un applicazione funzionasse perfettamente in locale, desse dei warning in fase di test e crashasse 
+spesso che un'applicazione funzionasse perfettamente in locale, desse dei warning in fase di test e crashasse 
 terribilmente una volta portata in produzione.
 
 Grazie a Docker possiamo finalmente essere certi al cento per cento che se l'applicazione funziona in locale, lo farà

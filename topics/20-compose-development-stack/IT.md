@@ -1,4 +1,4 @@
-# Compose for development stack
+# Sviluppare tramite Compose
 
 ![cover](https://img.youtube.com/vi/sEiff3wgq_I/mqdefault.jpg)  
 [https://youtu.be/sEiff3wgq_I](https://youtu.be/sEiff3wgq_I)
@@ -19,7 +19,7 @@ complicato gestire la compilazione e il lancio di svariati container, gestirne l
 solo replicare eventuali parametri di lancio e variabili di ambiente.
 
 La soluzione a questi "problemi" è offerta da **Docker Compose**, uno strumento che permette di definire e gestire 
-applicazioni e configurazioni tramite un unica configurazione per tutto lo stack.
+applicazioni e configurazioni tramite un'unica configurazione per tutto lo stack.
 
 Vediamolo quindi in azione su uno stack di sviluppo locale per un'applicazione **Node.js** con database **Postgres**.
 
@@ -28,22 +28,22 @@ Vediamolo quindi in azione su uno stack di sviluppo locale per un'applicazione *
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 E spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/source/subscriptions
+cd docker-course/source/subscriptions
 ```
 
 In cui è presente il nostro progetto di web application Node/Postgres chiamato **subscriptions** comprensivo del file di
 configurazione di Docker Compose.
 
-Diamo un occhiata in giro:
+Diamo un'occhiata in giro:
 
 ```shell
-$ tree
+tree
 ```
 
 Possiamo vedere all'interno della directory il file `package.json` che contiene tutte le informazioni sulla nostra web
@@ -54,7 +54,7 @@ Il `Dockerfile` è molto simile a quello visto nel capitolo precedente, soffermi
 [`docker-compose.yml`](../../sources/subscriptions/docker-compose.yml):
 
 ```shell
-$ cat docker-compose.yml
+cat docker-compose.yml
 ```
 
 Senza soffermarci troppo sulla sintassi YAML del Compose, come possiamo vedere il file è strutturato in più sezioni. La 
@@ -77,43 +77,43 @@ il servizio `app` dipende dal servizio `db`, in modo che Docker Compose avvii pr
 Procediamo quindi con l'avvio dello stack, per farlo dovremo semplicemente lanciare il comando:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] Running 11/11
- ✔ db Pulled                                                                                                                                                                   8.4s 
-   ✔ 6b59a28fa201 Already exists                                                                                                                                               0.0s 
-   ✔ e268d9926fd7 Pull complete                                                                                                                                                0.6s 
-   ✔ fa72dc705f57 Pull complete                                                                                                                                                0.7s 
-   ✔ b0ad42f9114e Pull complete                                                                                                                                                0.7s 
-   ✔ b8766da0c426 Pull complete                                                                                                                                                6.2s 
-   ✔ 9f71dc4be8f8 Pull complete                                                                                                                                                6.2s 
-   ✔ d9708c695497 Pull complete                                                                                                                                                6.2s 
-   ✔ 94800f566750 Pull complete                                                                                                                                                6.2s 
-   ✔ aa4fc12bd3e6 Pull complete                                                                                                                                                6.2s 
-   ✔ e0cd6769e23c Pull complete                                                                                                                                                6.3s 
-[+] Building 1.3s (10/10) FINISHED                                                                                                                                                  
- => [internal] load local bake definitions                                                                                                                                     0.0s
- => => reading from stdin 559B                                                                                                                                                 0.0s
- => [internal] load build definition from Dockerfile                                                                                                                           0.0s 
- => => transferring dockerfile: 342B                                                                                                                                           0.0s 
- => [internal] load metadata for docker.io/library/node:24-alpine                                                                                                              1.0s 
- => [auth] library/node:pull token for registry-1.docker.io                                                                                                                    0.0s
- => [internal] load .dockerignore                                                                                                                                              0.0s
- => => transferring context: 2B                                                                                                                                                0.0s 
- => [1/3] FROM docker.io/library/node:24-alpine@sha256:775ba24d35a13e74dedce1d2af4ad510337b68d8e22be89e0ce2ccc299329083                                                        0.0s 
- => CACHED [2/3] WORKDIR /app                                                                                                                                                  0.0s 
- => CACHED [3/3] RUN [ "npm", "install", "-g", "nodemon" ]                                                                                                                     0.0s 
- => exporting to image                                                                                                                                                         0.0s 
- => => exporting layers                                                                                                                                                        0.0s 
- => => writing image sha256:550e48e80e11e826e848d89b4862b5f9ea061118c29ea51cebaac2396fb63527                                                                                   0.0s 
- => => naming to docker.io/library/subscriptions-app                                                                                                                           0.0s 
- => resolving provenance for metadata file                                                                                                                                     0.0s 
-[+] Running 4/4                                                                                                                                                                     
- ✔ subscriptions-app              Built                                                                                                                                        0.0s 
- ✔ Network subscriptions_default  Created                                                                                                                                      0.0s 
- ✔ Container subscriptions-db-1   Created                                                                                                                                      0.2s 
- ✔ Container subscriptions-app-1  Created                                                                                                                                      0.1s 
+ ✔ db Pulled                                                                                                        8.4s
+   ✔ 6b59a28fa201 Already exists                                                                                    0.0s
+   ✔ e268d9926fd7 Pull complete                                                                                     0.6s
+   ✔ fa72dc705f57 Pull complete                                                                                     0.7s
+   ✔ b0ad42f9114e Pull complete                                                                                     0.7s
+   ✔ b8766da0c426 Pull complete                                                                                     6.2s
+   ✔ 9f71dc4be8f8 Pull complete                                                                                     6.2s
+   ✔ d9708c695497 Pull complete                                                                                     6.2s
+   ✔ 94800f566750 Pull complete                                                                                     6.2s
+   ✔ aa4fc12bd3e6 Pull complete                                                                                     6.2s
+   ✔ e0cd6769e23c Pull complete                                                                                     6.3s
+[+] Building 1.3s (10/10) FINISHED
+ => [internal] load local bake definitions                                                                          0.0s
+ => => reading from stdin 559B                                                                                      0.0s
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 342B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/node:24-alpine                                                   1.0s
+ => [auth] library/node:pull token for registry-1.docker.io                                                         0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/3] FROM docker.io/library/node:24-alpine@sha256:775ba24d35a13e74dedce1d2af4ad510337b68d8e22be89e0ce2ccc29... 0.0s
+ => CACHED [2/3] WORKDIR /app                                                                                       0.0s
+ => CACHED [3/3] RUN [ "npm", "install", "-g", "nodemon" ]                                                          0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:550e48e80e11e826e848d89b4862b5f9ea061118c29ea51cebaac2396fb63527                        0.0s
+ => => naming to docker.io/library/subscriptions-app                                                                0.0s
+ => resolving provenance for metadata file                                                                          0.0s
+[+] Running 4/4
+ ✔ subscriptions-app              Built                                                                             0.0s
+ ✔ Network subscriptions_default  Created                                                                           0.0s
+ ✔ Container subscriptions-db-1   Created                                                                           0.2s
+ ✔ Container subscriptions-app-1  Created                                                                           0.1s
 Attaching to app-1, db-1
 db-1   | The files belonging to this database system will be owned by user "postgres".
 db-1   | This user must also own the server process.
@@ -225,26 +225,26 @@ entrambi i container e li fermerebbe.
 In alternativa potremmo aprire una nuova console, spostarci nella directory del progetto e lanciare il comando:
 
 ```shell
-$ docker compose stop
+docker compose stop
 ```
 
 Per riavviare lo stack in un secondo momento invece, potremmo utilizzare il comando:
 
 ```shell
-$ docker compose start
+docker compose start
 ```
 
 Se volessimo rimuovere completamente lo stack, compresi i container, la rete e i volumi, potremmo utilizzare il comando:  
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 
 In questo modo però, a differenza di usare stop e start, perderemo anche tutti i dati salvati all'interno del volume del
 container del database Postgres. Per poter riavviare lo stack in futuro, dovremmo nuovamente lanciare il comando:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 
 Che si occuperò per l'appunto di ricreare tutto lo stack da zero ed eseguirlo poi in background.

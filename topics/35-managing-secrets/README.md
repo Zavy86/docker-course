@@ -26,30 +26,30 @@ the file's content when it needs the credential to authenticate.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/secrets
+cd docker-course/sources/compose/secrets
 ```
 
 And we create the file manually:
 
 ```shell
-$ nano token.secret
+nano token.secret
 ```
 ```text
 sample-secret-token
 ```
 
-How can we see in this directory that we already have the _ignore_ files, which are used to ignore any files with a
-`.secret` extension?
+As we can see, this directory already contains the _ignore_ files, which are used to ignore any files with a `.secret`
+extension.
 
 ```shell
-$ cat .dockerignore
-$ cat .gitignore
+cat .dockerignore
+cat .gitignore
 ```
 ```terminaloutput
 *.secret
@@ -93,7 +93,7 @@ in the terminal and exits with a code `1`.
 So let's try running the container with the command:
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 Container compose-secrets-demo-run-cbd4914c62ff Creating 
@@ -201,7 +201,7 @@ The same applies at runtime—no `cat`ting the secret, no passwords in debug mes
 At the end of the test, as always, we launch a:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1

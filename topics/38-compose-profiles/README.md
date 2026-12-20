@@ -25,13 +25,13 @@ manage.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/profiles
+cd docker-course/sources/compose/profiles
 ```
 
 Let's look at the `compose.yaml` file.
@@ -67,7 +67,7 @@ While the `info` service prints the architecture seen from the container and exi
 Now let's check the available profiles with the command:
 
 ```shell
-$ docker compose config --profiles
+docker compose config --profiles
 ```
 ```terminaloutput
 debug
@@ -76,7 +76,7 @@ debug
 While with the command:
 
 ```shell
-$ docker compose config --services
+docker compose config --services
 ```
 ```terminaloutput
 web
@@ -88,7 +88,7 @@ We can see which services are included in the current configuration. If we don't
 Let's launch the main stack with the command:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -105,7 +105,7 @@ Now let's activate the debug profile.
 First, let's verify the configuration again by passing the additional parameter:
 
 ```shell
-$ docker compose --profile debug config --services
+docker compose --profile debug config --services
 ```
 ```terminaloutput
 web
@@ -118,7 +118,7 @@ In this case, as we can see, we'll activate all three services present in our Co
 Start the stack with this profile selected:
 
 ```shell
-$ docker compose --profile debug up -d
+docker compose --profile debug up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -130,7 +130,7 @@ $ docker compose --profile debug up -d
 Let's run a `ps` to check the active containers:
 
 ```shell
-$ docker compose --profile debug ps -a
+docker compose --profile debug ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   [...]
@@ -142,7 +142,7 @@ compose-profiles-web-1     nginx     "/docker-entrypoint.…"   web       [...]
 And let's check the log for the service `info`:
 
 ```shell
-$ docker compose --profile debug logs info
+docker compose --profile debug logs info
 ```
 ```terminaloutput
 info-1 | aarch64
@@ -153,7 +153,7 @@ It only includes the printing of the architecture on which the container itself 
 And then we use the debug container to try downloading the default Nginx landing page:
 
 ```shell
-$ docker compose exec debug wget -q -O - http://web
+docker compose exec debug wget -q -O - http://web
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -197,7 +197,7 @@ A service can also belong to several profiles. We list them in the array in the 
 Now let's stop the stack with:
 
 ```shell
-$ docker compose --profile "*" down
+docker compose --profile "*" down
 ```
 ```terminaloutput
 [+] down 4/4
@@ -212,7 +212,7 @@ With the asterisk, we can stop all defined profiles at once.
 And we start only the `debug` service with the command:
 
 ```shell
-$ docker compose up -d debug
+docker compose up -d debug
 ```
 ```terminaloutput
 [+] up 3/3
@@ -225,7 +225,7 @@ As you can see, in this case, the `debug` container and the `web` container have
 configuration:
 
 ```shell
-$ cat compose.yaml
+cat compose.yaml
 ```
 ```yaml
 services:
@@ -244,7 +244,7 @@ We had specified the dependency, and Compose honored it!
 Let's stop everything with:
 
 ```shell
-$ docker compose --profile "*" down
+docker compose --profile "*" down
 ```
 ```terminaloutput
 [+] down 3/3

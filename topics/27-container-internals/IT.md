@@ -1,4 +1,4 @@
-# Container internals
+# Funzionamento interno dei container
 
 ![cover](https://img.youtube.com/vi/1L4UZUPWAOM/mqdefault.jpg)  
 [https://youtu.be/1L4UZUPWAOM](https://youtu.be/1L4UZUPWAOM)
@@ -63,7 +63,7 @@ L'interfaccia principale di interazione con i `control groups`, come d'altronde 
 o diciamo una rappresentazione a file, se infatti lanciamo il comando:
 
 ```shell
-$ tree /sys/fs/cgroup/ -d
+tree /sys/fs/cgroup/ -d
 ```
 
 Otterremo un albero con al suo interno fra le altre cose anche i container che sono attualmente in esecuzione:
@@ -94,7 +94,7 @@ Otterremo un albero con al suo interno fra le altre cose anche i container che s
 Se volessimo per esempio verificare l'utilizzo del processore, possiamo utilizzare il comando:
 
 ```shell
-$ cat /proc/$$/cgroup
+cat /proc/$$/cgroup
 ```
 
 Per risalire al nodo della sessione corrente:
@@ -106,7 +106,7 @@ Per risalire al nodo della sessione corrente:
 E dopodiché possiamo utilizzare il comando:
 
 ```shell
-$ cat /sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
+cat /sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
 ```
 
 Per ottenere il limite attuale:
@@ -122,7 +122,7 @@ In questo caso `max` significa illimitato e 100.000 rappresenta il periodo in mi
 Anche la memoria è monitorata e gestibile tramite file, ad esempio con il comando:
 
 ```shell
-$ cat /sys/fs/cgroup/user.slice/user-1001.slice/memory.max
+cat /sys/fs/cgroup/user.slice/user-1001.slice/memory.max
 ```
 
 Possiamo verificare se sul nostro utente sono stati impostati dei limiti:
@@ -134,7 +134,7 @@ max
 In questo caso no, e tramite il file:
 
 ```shell
-$ cat /sys/fs/cgroup/memory.stat
+cat /sys/fs/cgroup/memory.stat
 ```
 
 Potremo verificare l'utilizzo della memoria da parte di files, processi del kernel, socket e molto altro:
@@ -180,7 +180,7 @@ tutte le risorse a esso associate vengono rimossi automaticamente dal sistema.
 Anche i `namespaces` sono materializzati all'interno del sistema come files e possiamo vederli con il comando:
 
 ```shell
-$ ls -l /proc/self/ns
+ls -l /proc/self/ns
 ```
 ```terminaloutput
 lrwxrwxrwx 1 ubuntu ubuntu 0 Oct 25 12:57 cgroup -> 'cgroup:[4026531835]'
@@ -198,7 +198,7 @@ lrwxrwxrwx 1 ubuntu ubuntu 0 Oct 25 12:57 uts -> 'uts:[4026531838]'
 Se volessimo creare un semplice namespace `uts` per dimostrare il livello di separazione possiamo eseguire il comando:
 
 ```shell
-$ sudo unshare --uts
+sudo unshare --uts
 ```
 
 E già qui notiamo che ora siamo diventati `root` e non siamo più l'utente `ubuntu`:
@@ -236,7 +236,7 @@ zavy-namespace
 Ma se ora apriamo un nuovo terminale sempre sul nostro server e lanciamo il comando:
 
 ```shell
-$ hostname
+hostname
 ```
 
 Qui vedremo che la modifica non è stata apportata, infatti vediamo nuovamente:
@@ -283,22 +283,22 @@ Per mostrarvi l'efficienza dei container vi farò un semplice esempio, lanciamo 
 e vediamo come si comportano:
 
 ```shell
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 
 Innanzitutto come possiamo aver notato i container sono stati tutti avviati in una manciata di millisecondi, ma la cosa
 più assurda è che se lanciamo il comando:
 
 ```shell
-$ docker ps --size
+docker ps --size
 ```
 
 Vedremo che lo spazio occupato da tutti questi container è `0B (virtual 4.17MB)` ovvero zero bytes, il peso invece che
@@ -324,19 +324,19 @@ presenti al loro interno non sono altro che dei link ai files presenti nell'imma
 Se da un altro terminale lanciamo un ulteriore container in modalità interattiva:
 
 ```shell
-$ docker run -ti zavy86/clock sh
+docker run -ti zavy86/clock sh
 ```
 
 E andiamo a creare un nuovo file al suo interno:
 
 ```shell
-$ echo "Hello World!" > test.txt
+echo "Hello World!" > test.txt
 ```
 
 E lanciamo nuovamente il comando:
 
 ```shell
-$ docker ps --size
+docker ps --size
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE          [...]   NAMES                 SIZE
@@ -358,7 +358,7 @@ abbiamo appena creato e questo peso ovviamente non ha nessun impatto su tutti gl
 Se lanciamo poi il comando:
 
 ```shell
-$ docker diff ac3
+docker diff ac3
 ```
 
 Noteremo proprio le differenze apportate rispetto all'immagine originale:

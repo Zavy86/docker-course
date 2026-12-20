@@ -20,13 +20,13 @@ But as always, we see in practice how to leverage this feature directly from the
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/scaling
+cd docker-course/sources/compose/scaling
 ```
 
 Let's look at the `compose.yaml` file.
@@ -56,7 +56,7 @@ without developing a full-fledged application.
 So let's launch the stack with the usual:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -68,7 +68,7 @@ $ docker compose up -d
 If we wanted to manually scale our server, we could do it using the scale option directly in the up command:
 
 ```shell
-$ docker compose up -d --scale server=3
+docker compose up -d --scale server=3
 ```
 ```terminaloutput
 [+] up 4/4
@@ -78,10 +78,10 @@ $ docker compose up -d --scale server=3
  ✔ Container scaling-client-1 Started                                                                               3.2s
 ```
 
-How can we see from the log or with the command:
+We can see the running containers in the log or with the following command:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME               IMAGE     COMMAND                  SERVICE   CREATED          STATUS          
@@ -97,14 +97,14 @@ configuration, but they have their own writable processes, network, and file sys
 If we wanted to run a command on a specific replica at this point, we would have to specify its index:
 
 ```shell
-$ docker compose exec --index 1 server hostname
+docker compose exec --index 1 server hostname
 ```
 ```terminaloutput
 91e0911b4c12
 ```
 
 ```shell
-$ docker compose exec --index 2 server hostname
+docker compose exec --index 2 server hostname
 ```
 ```terminaloutput
 edce81ee79d7
@@ -115,7 +115,7 @@ The two commands show the hostnames of the respective replicas.
 If we don't specify the index but only the name of the service:
 
 ```shell
-$ docker compose logs server
+docker compose logs server
 ```
 ```terminaloutput
 server-3 | Starting HTTP server on 73155d675b5c
@@ -131,7 +131,7 @@ replicas.
 To reduce the number of instances, we can use the same command always:
 
 ```shell
-$ docker compose up -d --scale server=1
+docker compose up -d --scale server=1
 ```
 ```terminaloutput
 [+] up 4/4
@@ -159,7 +159,7 @@ server:
 At this point, if we restart the stack without specifying the number of replicas:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 4/4
@@ -176,7 +176,7 @@ Restart our three replicas of the server.
 At this point, let's use the client to run a couple of tests:
 
 ```shell
-$ docker compose exec client nslookup server
+docker compose exec client nslookup server
 ```
 ```terminaloutput
 Server:  127.0.0.11
@@ -196,7 +196,7 @@ Through the lookup, we can see that the DNS resolves the service name to three I
 If we then try to download the web page using the client always:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:8080
+docker compose exec client wget -q -O - http://server:8080
 ```
 ```terminaloutput
 835b0a608735
@@ -205,7 +205,7 @@ $ docker compose exec client wget -q -O - http://server:8080
 Each request will return the hostname of one of the three servers; repeating the request might yield different replicas.
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:8080
+docker compose exec client wget -q -O - http://server:8080
 ```
 ```terminaloutput
 d96346db532a
@@ -214,7 +214,7 @@ d96346db532a
 But we shouldn't expect a regular rotation or an even distribution:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:8080
+docker compose exec client wget -q -O - http://server:8080
 ```
 ```terminaloutput
 93d595a28bd5
@@ -248,7 +248,7 @@ server:
 It would therefore conflict as soon as Docker Compose tried to start the second replica:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/4
@@ -275,7 +275,7 @@ server:
 This way, Docker will choose an available port for each container:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 4/4
@@ -288,7 +288,7 @@ $ docker compose up -d
 With the usual:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME               IMAGE     COMMAND                  SERVICE   CREATED          STATUS          PORTS
@@ -310,7 +310,7 @@ But as already mentioned, we'll tackle this specific topic in the next chapter.
 Finally, let's stop this stack with the usual command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 5/5

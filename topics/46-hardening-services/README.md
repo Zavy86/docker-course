@@ -23,13 +23,13 @@ continues to work correctly after each change.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/hardening
+cd docker-course/sources/compose/hardening
 ```
 
 Let's look at the `compose.yaml` file.
@@ -46,7 +46,7 @@ We'll start with the usual `busybox` image and the same `sleep infinity` command
 We start by bringing up the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -57,7 +57,7 @@ $ docker compose up -d
 And let's check with which ID this image is run:
 
 ```shell
-$ docker compose exec app id
+docker compose exec app id
 ```
 ```terminaloutput
 uid=0(root) gid=0(root) groups=0(root),10(wheel)
@@ -80,7 +80,7 @@ user: "1000:1000"
 And we restart the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -90,7 +90,7 @@ $ docker compose up -d
 At this point, if we re-run the same command:
 
 ```shell
-$ docker compose exec app id
+docker compose exec app id
 ```
 ```terminaloutput
 uid=1000 gid=1000 groups=1000
@@ -132,7 +132,7 @@ allows writing for all users.
 Restart the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -142,7 +142,7 @@ $ docker compose up -d
 If we then try to create a file:
 
 ```shell
-$ docker compose exec app touch /etc/test-file
+docker compose exec app touch /etc/test-file
 ```
 ```terminaloutput
 touch: /etc/test-file: Read-only file system
@@ -153,10 +153,10 @@ We'll address the specific error that indicates the file system is read-only.
 If we try to read and write in the `tmp` directory:
 
 ```shell
-$ docker compose exec app sh -c 'echo temporary > /tmp/test-file'
+docker compose exec app sh -c 'echo temporary > /tmp/test-file'
 ```
 ```shell
-$ docker compose exec app cat /tmp/test-file
+docker compose exec app cat /tmp/test-file
 ```
 ```terminaloutput
 temporary
@@ -191,7 +191,7 @@ running programs like `setuid`. However, it's still necessary to use a non-root 
 We restart the stack with:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -201,7 +201,7 @@ $ docker compose up -d
 And let's verify that the security settings are active in the container:
 
 ```shell
-$ docker compose exec app sh -c 'grep -E "CapEff|NoNewPrivs" /proc/1/status'
+docker compose exec app sh -c 'grep -E "CapEff|NoNewPrivs" /proc/1/status'
 ```
 ```terminaloutput
 CapEff: 0000000000000000
@@ -214,7 +214,7 @@ errors at startup is not a guarantee that all expected functionalities are worki
 Finally, let's stop the entire stack with the usual command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

@@ -1,4 +1,4 @@
-# Images registry
+# Registri delle immagini
 
 ![cover](https://img.youtube.com/vi/kS0iEs6UMk0/mqdefault.jpg)  
 [https://youtu.be/kS0iEs6UMk0](https://youtu.be/kS0iEs6UMk0)
@@ -16,7 +16,7 @@ In Docker taggare un'immagine è un po' come in Git quando si tagga un commit. U
 specifica ID immagine. Possiamo quindi aggiungere più tag alla stessa immagine. Questo tag sarà poi quello vedremo come
 se fosse il nome dell'immagine.
 
-Un images registry è un servizio che permette di archiviare, condividere e gestire le immagini Docker.
+Un image registry è un servizio che permette di archiviare, condividere e gestire le immagini Docker.
 
 In pratica, è un "magazzino" online (o in locale) dove puoi salvare le immagini che hai creato, rendendole disponibili 
 per il download e l'utilizzo su altri host o da altri utenti.
@@ -55,7 +55,7 @@ Accediamo quindi alla pagina di [registrazione](https://app.docker.com/signup) e
 Una volta confermata la mail di verifica e completata la registrazione, dobbiamo effettuare la login nella CLI.
 
 ```shell
-$ docker login
+docker login
 ```
 
 Verremo reindirizzati al sito web di Docker dove potremo inserire le credenziali per accedere al nostro account.
@@ -70,8 +70,8 @@ con il registry sul quale la vogliamo pubblicare.
 Se vogliamo ad esempio utilizzare il Docker Hub, dovremo usare la sintassi `username/image`, quindi nel mio caso:
 
 ```shell
-$ docker tag figlet zavy86/figlet
-$ docker image ls
+docker tag figlet zavy86/figlet
+docker image ls
 ```
 ```terminaloutput
 REPOSITORY      TAG        IMAGE ID       CREATED         SIZE
@@ -85,7 +85,7 @@ diversi, ora se facciamo il run di qualunque di queste immagini, il risultato sa
 Ora che abbiamo un nome compatibile, procediamo con la pubblicazione:
 
 ```shell
-$ docker push zavy86/figlet
+docker push zavy86/figlet
 ```
 ```terminaloutput
 Using default tag: latest
@@ -125,7 +125,7 @@ Ma per questo tutorial vogliamo rimanere sul semplice e utilizzeremo quindi il D
 Lanciamo quindi un container con l'immagine del registry:
 
 ```shell
-$ docker run --name registry -d -p 5000:5000 registry:2
+docker run --name registry -d -p 5000:5000 registry:2
 ```
 
 Fatto, a questo punto potremo taggare e pubblicare le immagini sul nostro registry privato.
@@ -134,13 +134,13 @@ Se ad esempio volessimo distribuire la nostra immagine `figlet` sul nostro regis
 con l'URL del nostro registry privato (avendo cura di specificare anche la porta):
 
 ```shell
-$ docker tag figlet localhost:5000/figlet
+docker tag figlet localhost:5000/figlet
 ```
 
 Ed infine effettuare il push:
 
 ```shell
-$ docker push localhost:5000/figlet
+docker push localhost:5000/figlet
 ```
 ```terminaloutput
 Using default tag: latest

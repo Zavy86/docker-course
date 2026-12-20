@@ -27,19 +27,19 @@ The application might no longer be able to read the data in the new format.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/updates
+cd docker-course/sources/compose/updates
 ```
 
 And let's see which files it contains:
 
 ```shell
-$ ls
+ls
 ```
 ```terminaloutput
 compose.yaml
@@ -92,7 +92,7 @@ functionality.
 So let's move on to building the image:
 
 ```shell
-$ docker build -t compose-update-demo:v1 .
+docker build -t compose-update-demo:v1 .
 ```
 ```terminaloutput
 [+] Building 0.1s (7/7) FINISHED                                                                    docker:desktop-linux
@@ -119,7 +119,7 @@ $ docker build -t compose-update-demo:v1 .
 And the service startup:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -130,7 +130,7 @@ $ docker compose up -d
 Once the startup is complete, send an HTTP request to check the page:
 
 ```shell
-$ curl --fail http://localhost:8080
+curl --fail http://localhost:8080
 ```
 ```terminaloutput
 <h1>version one</h1>
@@ -141,7 +141,7 @@ And just as we expected, we'll get version one.
 We also retrieve the ID of the image actually used by the service with the command:
 
 ```shell
-$ docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
+docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
 ```
 ```terminaloutput
 compose-update-demo:v1 sha256:d1cf35333ec49f8da3f0449d9a36c831e1e51935dd2f51191373e632a7533914
@@ -168,7 +168,7 @@ So let's change the page by replacing the text with `version two` and update the
 So let's proceed with building the image with the tag `v2`:
 
 ```shell
-$ docker build -t compose-update-demo:v2 .
+docker build -t compose-update-demo:v2 .
 ```
 ```terminaloutput
 [+] Building 0.1s (7/7) FINISHED                                                                    docker:desktop-linux
@@ -201,7 +201,7 @@ reading `version one`.
 So we proceed by asking Compose to apply the change to the service:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -213,7 +213,7 @@ At the end of the update, go back to the browser and verify the result of the su
 Then we also check the image ID:
 
 ```shell
-$ docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
+docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
 ```
 ```terminaloutput
 compose-update-demo:v2 sha256:6cf673c6d986892e59a65a850496aa16ac4094a9bdd91579c6332d5048fff1b6
@@ -230,7 +230,7 @@ Without having to modify the HTML file, we can simply tell Docker to use the pre
 restart the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -248,7 +248,7 @@ compose.yaml file. If we try to insert the image ID (including `sha256:`) of the
 everything continues to work correctly:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -258,7 +258,7 @@ $ docker compose up -d
 Finish the browser checks as always, and we wrap up with a:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

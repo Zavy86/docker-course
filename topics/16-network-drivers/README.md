@@ -63,7 +63,7 @@ To manage networks in Docker, just like with images, we can use the group of com
 the command:
 
 ```shell
-$ docker network ls
+docker network ls
 ```
 
 We will see the list of currently available networks:
@@ -100,13 +100,13 @@ its IP address. The container name is always used as the default alias.
 Let's now create a new custom network called `tutorial`:
 
 ```shell
-$ docker network create tutorial
+docker network create tutorial
 ```
 
 And as we can see, by default the `bridge` driver will be used:
 
 ```shell
-$ docker network ls
+docker network ls
 ```
 ```terminaloutput
 NETWORK ID     NAME       DRIVER    SCOPE
@@ -119,13 +119,13 @@ ed6460e832d4   host       host      local
 Let's launch a container and assign it to this new network:
 
 ```shell
-$ docker run -d --name webserver --net tutorial nginx
+docker run -d --name webserver --net tutorial nginx
 ```
 
 Now let's launch a new container on the same network:
 
 ```shell
-$ docker run -ti --net tutorial busybox
+docker run -ti --net tutorial busybox
 ```
 
 And let's try to ping the Nginx container:

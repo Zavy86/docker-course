@@ -24,13 +24,13 @@ work.
 Let's begin, as shown in previous chapters, by running a container in interactive mode:
 
 ```shell
-$ docker run -ti alpine
+docker run -ti alpine
 ```
 
 Once Alpine has started, proceed again with the installation of Figlet:
 
 ```shell
-$ apk add figlet
+apk add figlet
 ```
 ```terminaloutput
 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/APKINDEX.tar.gz
@@ -43,7 +43,7 @@ OK: 8 MiB in 17 packages
 Let's make sure everything worked correctly by running the following command:
 
 ```shell
-$ figlet "Hello"
+figlet "Hello"
 ```
 ```terminaloutput
  _   _      _ _       
@@ -57,8 +57,8 @@ At this point, exit the container by typing `exit` and use the `docker diff` com
 recently stopped container and the original image:
 
 ```shell
-$ docker ps -al
-$ docker diff 87b
+docker ps -al
+docker diff 87b
 ```
 ```terminaloutput
 C /etc
@@ -156,7 +156,7 @@ With the `docker diff` command, we can see which files have been added, modified
 Now that we know what changes have been made, we can save everything into a new image with the following command:
 
 ```shell
-$ docker commit 87b
+docker commit 87b
 ```
 
 The output of this command will return the ID of the newly created image:
@@ -168,8 +168,8 @@ sha256:d04de44212d57d10f5300cab64e1116ac4ba4a151cdb3e22e997813317906288
 If we want to test it, we can start a new container based on this image:
 
 ```shell
-$ docker run -ti d04
-$ figlet "Hello Again!"
+docker run -ti d04
+figlet "Hello Again!"
 ```
 
 And as we can see, Figlet is present and fully functional right from the first startup:
@@ -190,15 +190,15 @@ There are two ways to do this: either directly during the commit phase by adding
 using the dedicated tag command, making sure to specify the image ID and not the container ID.
 
 ```shell
-$ docker commit 87b alpine-figlet
-$ docker tag d04 alpine-figlet
+docker commit 87b alpine-figlet
+docker tag d04 alpine-figlet
 ```
 
 In this way, to start our special version of Alpine with Figlet, we just need to type:
 
 ```shell
-$ docker run -ti alpine-figlet
-$ figlet Hello Tag!
+docker run -ti alpine-figlet
+figlet Hello Tag!
 ```
 
 And as we can see, everything works as expected:

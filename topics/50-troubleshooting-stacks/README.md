@@ -31,19 +31,19 @@ In this chapter, we'll see how to investigate the cause of a problem.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/troubleshooting
+cd docker-course/sources/compose/troubleshooting
 ```
 
 And let's verify the stack configuration:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: troubleshooting
@@ -80,7 +80,7 @@ networks:
 Start the stack if it's not already running (obviously, in a production context, it will already be running):
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -92,7 +92,7 @@ $ docker compose up -d
 And we find out the details of the stack with:
 
 ```shell
-$ docker compose ls
+docker compose ls
 ```
 ```terminaloutput
 NAME                STATUS              CONFIG FILES
@@ -102,7 +102,7 @@ troubleshooting     running(2)          /Users/Zavy/Repositories/docker/sources/
 And the detail of the containers with:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   CREATED              STATUS
@@ -117,7 +117,7 @@ distributed.
 So let's go and view the client logs to better understand what's happening:
 
 ```shell
-$ docker compose logs --tail 9 --timestamps client
+docker compose logs --tail 9 --timestamps client
 ```
 ```terminaloutput
 client-1  | 2026-11-14T09:24:36.956208800Z wget: can't connect to remote host (172.19.0.2): Connection refused
@@ -138,7 +138,7 @@ still failing.
 Since we haven't yet seen evidence of a Docker issue, let's try simulating the client's behavior:
 
 ```shell
-$ docker compose exec client nslookup web
+docker compose exec client nslookup web
 ```
 ```terminaloutput
 Server:         127.0.0.11
@@ -148,10 +148,10 @@ Name:    web
 Address: 172.19.0.2
 ```
 
-How can we see if hostname resolution is working correctly, so let's try to download the page:
+As we can see, hostname resolution is working correctly, so let's try to download the page:
 
 ```shell
-$ docker compose exec client wget -T 2 -O - http://web:8080
+docker compose exec client wget -T 2 -O - http://web:8080
 ```
 ```terminaloutput
 Connecting to web:8080 (172.19.0.2:8080)
@@ -166,14 +166,14 @@ We're getting the expected result with this second command too, so what's happen
 Let's go back to check the `compose.yaml` file:
 
 ```shell
-$ nano compose.yaml
+nano compose.yaml
 ```
 
 If we look closely, the server is correctly exposing the service on port `8080`, but our client is trying to connect to
 port `8081`. So, we need to go ahead and correct the client command, and then recreate the stack.
 
 ```shell
-$ docker compose up -d client
+docker compose up -d client
 ```
 ```terminaloutput
 [+] up 1/1
@@ -183,7 +183,7 @@ $ docker compose up -d client
 Let's check the logs again:
 
 ```shell
-$ docker compose logs --tail 9 --timestamps client
+docker compose logs --tail 9 --timestamps client
 ```
 ```terminaloutput
 client-1  | 2026-11-14T09:37:25.304351044Z Service available
@@ -202,7 +202,7 @@ And now we can see that everything is working correctly again.
 We then destroy the stack with the usual command:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

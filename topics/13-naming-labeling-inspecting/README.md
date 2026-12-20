@@ -37,8 +37,8 @@ For example, some names could be: happy_curie, clever_hopper, jovial_lovelace, e
 If we launch a container again and check the processes using the commands:
 
 ```shell
-$ docker run zavy86/figlet
-$ docker ps -al
+docker run zavy86/figlet
+docker ps -al
 ```
 
 At the end, we will see a name assigned to the container, in my case `loving_visvesvaraya`:
@@ -52,8 +52,8 @@ If, on the other hand, we want to specify a custom name for the container, we ju
 the command:
 
 ```shell
-$ docker run --name figlet zavy86/figlet
-$ docker ps -al
+docker run --name figlet zavy86/figlet
+docker ps -al
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE           [...]   NAMES
@@ -63,8 +63,8 @@ CONTAINER ID   IMAGE           [...]   NAMES
 Additionally, we can rename a container to assign it a new name using the following command:
 
 ```shell
-$ docker rename figlet zavy-figlet
-$ docker ps -al
+docker rename figlet zavy-figlet
+docker ps -al
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE           [...]   NAMES
@@ -78,9 +78,9 @@ And as we can see, the container now has a new name.
 As for labels, we can add labels to our containers using the `--label` or `-l` option at `run` time, for example:
 
 ```shell
-$ docker run -l owner=zavy zavy86/figlet
-$ docker run -l owner=alice zavy86/figlet
-$ docker run -l owner=bob zavy86/figlet
+docker run -l owner=zavy zavy86/figlet
+docker run -l owner=alice zavy86/figlet
+docker run -l owner=bob zavy86/figlet
 ```
 
 With these three commands, I started three containers, each with an `owner` label set to `zavy`, `alice`, and `bob`.
@@ -89,7 +89,7 @@ Using the usual `docker ps -a` command, we will not see these labels, but they c
 by adding the `--filter` option to the command:
 
 ```shell
-$ docker ps -a --filter label=owner
+docker ps -a --filter label=owner
 ```
 
 It will show us all containers that have an `owner` label with any value:
@@ -104,7 +104,7 @@ a0baf847157d   zavy86/figlet   [...]
 If, on the other hand, we want to filter by the label value as well, we need to add another equal sign with the value:
 
 ```shell
-$ docker ps -a --filter label=owner=zavy
+docker ps -a --filter label=owner=zavy
 ```
 
 In this way, we will see only the container whose `owner` label has the value `zavy`:
@@ -122,7 +122,7 @@ these labels to filter containers and perform distinct operations on them.
 Finally, if we want to access all the information related to a container, we can use the command:
 
 ```shell
-$ docker inspect zavy-figlet
+docker inspect zavy-figlet
 ```
 ```terminaloutput
 [
@@ -335,14 +335,14 @@ All this information might even be overwhelming, so to make everything more read
 utility called `jq` that allows us to interact with data in JSON format:
 
 ```shell
-$ docker inspect zavy-figlet | jq
+docker inspect zavy-figlet | jq
 ```
 
 By piping the output of the `inspect` command to `jq`, we get a formatted and colorized JSON object. However, we can do
 even better: if we want to extract only the image name, we can specify the path of the element we want to display:
 
 ```shell
-$ docker inspect zavy-figlet | jq '.[0].Config.Image'
+docker inspect zavy-figlet | jq '.[0].Config.Image'
 ```
 ```terminaloutput
 "zavy86/figlet"
@@ -352,7 +352,7 @@ In addition to using `jq`, we can also use the `--format` option of the `inspect
 information based on the same path:
 
 ```shell
-$ docker inspect --format '{{ json .Config.Image }}' zavy-figlet
+docker inspect --format '{{ json .Config.Image }}' zavy-figlet
 ```
 ```terminaloutput
 "zavy86/figlet"

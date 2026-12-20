@@ -26,7 +26,7 @@ listens on port 80 and serves a basic HTML page.
 Let's run it!
 
 ```shell
-$ docker run -d -P nginx
+docker run -d -P nginx
 ```
 
 The command is the same as we have seen so far, but this time we have simply added a new option: `-P` (uppercase) which
@@ -37,7 +37,7 @@ This option tells Docker to publish all the ports that the container declares as
 Let's find out what is happening:
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 
 As we can see from the output of this command, in the `ports` section we now observe a specific indication:
@@ -54,7 +54,7 @@ case `80`).
 We can obtain a similar result with the following command:
 
 ```shell
-$ docker port 91a
+docker port 91a
 ```
 
 But in this case, the output will be reversed: on the left, we will have the container port, and on the right, the port 
@@ -74,7 +74,7 @@ Just make sure to replace `50001` with the random port number generated in your 
 Alternatively, if you prefer to stay in the terminal, you can use the following command:
 
 ```shell
-$ curl localhost:50001
+curl localhost:50001
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -105,7 +105,7 @@ But how did Docker know it had to expose port `80` of the container?
 Let's take a look at the details of the Nginx image:
 
 ```shell
-$ docker inspect nginx | jq
+docker inspect nginx | jq
 ```
 
 Towards the end, we will notice a section called `ExposedPorts` where the port `80/tcp` is listed:
@@ -123,7 +123,7 @@ This port has been defined within the image using the `EXPOSE 80` instruction.
 We can easily verify this by checking the image history:
 
 ```shell
-$ docker history nginx
+docker history nginx
 ```
 ```terminaloutput
 IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
@@ -154,8 +154,8 @@ If we try to launch a second Nginx container with the same `-P` (uppercase) opti
 container started:
 
 ```shell
-$ docker run -d -P nginx
-$ docker ps -l
+docker run -d -P nginx
+docker ps -l
 ```
 
 We will see that this one also points to port `80` of the container, but this time it is mapped to another random port:
@@ -169,10 +169,10 @@ If instead we want to manually specify the port number to use, instead of using 
 the `-p` (lowercase) option, which stay for port, and specify the desired port number:
 
 ```shell
-$ docker run -d -p 80:80 nginx
-$ docker run -d -p 8000:80 nginx
-$ docker run -d -p 8080:80 -p 8888:80 nginx
-$ docker ps
+docker run -d -p 80:80 nginx
+docker run -d -p 8000:80 nginx
+docker run -d -p 8080:80 -p 8888:80 nginx
+docker ps
 ```
 
 With these three commands, we have launched three Nginx containers, each with its own exposed port:
@@ -188,7 +188,7 @@ Now, whichever of these ports you open in your browser or access using curl, you
 served by the corresponding container:
 
 ```shell
-$ curl localhost:8080
+curl localhost:8080
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -219,7 +219,7 @@ Commercial support is available at
 To retrieve the IP address assigned to the container, we can use the following command:
 
 ```shell
-$ docker inspect --format '{{ json .NetworkSettings.IPAddress }}' 91a
+docker inspect --format '{{ json .NetworkSettings.IPAddress }}' 91a
 ```
 
 Obtaining, as output, the IP address assigned to the container:
@@ -231,7 +231,7 @@ Obtaining, as output, the IP address assigned to the container:
 If we are on a Linux system, we can also ping the container's IP address directly:
 
 ```shell
-$ ping 172.17.0.2
+ping 172.17.0.2
 ```
 
 However, if we are on MacOS or Windows using Docker Desktop, you will not be able to access this IP address directly due 
@@ -239,7 +239,7 @@ to Docker's internal routing techniques. Instead, you can verify that the contai
 from another container:
 
 ```shell
-$ docker run busybox ping 172.17.0.2
+docker run busybox ping 172.17.0.2
 ```
 ```terminaloutput
 PING 172.17.0.2 (172.17.0.2): 56 data bytes

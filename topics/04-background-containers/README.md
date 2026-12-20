@@ -24,7 +24,7 @@ containers, how to read their logs, how to stop them, and how to get the list of
 Let's start by running a small [container](../../sources/clock) in non-interactive mode.
 
 ```shell
-$ docker run zavy86/clock
+docker run zavy86/clock
 ```
 
 Once started, it will simply print the current date and time every second.
@@ -81,7 +81,7 @@ To run a container in the background, we need to add the `-d` option, which stan
 command:
 
 ```shell
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 
 And this time, the output will only show the ID of the newly started container:
@@ -101,7 +101,7 @@ On Unix systems, the `ps` command allows us to see running processes; similarly,
 command:
 
 ```shell
-$ docker ps
+docker ps
 ```
 
 With this command, we can see some useful information about the running containers.
@@ -120,8 +120,8 @@ the next chapters.
 Now let's start two more containers in the background:
 
 ```shell
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 
 And we will get two different IDs as output:
@@ -134,7 +134,7 @@ a658e9ee5d97afd72bdc52653f118f0881bf481f13aa4f2f35b616ff9ea20a8e
 Let's run the command again:
 
 ```shell
-$ docker ps
+docker ps
 ```
 
 And we can see that there are three containers running:
@@ -151,7 +151,7 @@ running. In these cases, the output of the `docker ps` command can become very l
 the `-l` option comes into play, allowing us to display only the last started container.
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 
 As we can see, the command now returns only one container:
@@ -164,7 +164,7 @@ CONTAINER ID   IMAGE          [...]   CREATED              STATUS              [
 Another interesting option is `-q`, which stands for Quick:
 
 ```shell
-$ docker ps -q
+docker ps -q
 ``` 
 
 Which allows us to display only the IDs of the running containers:
@@ -178,7 +178,7 @@ a658e9ee5d97
 Of course, these options can be combined together:
 
 ```shell
-$ docker ps -lq
+docker ps -lq
 ``` 
 
 By using both options together, we will get the ID of the last container we started as a result:
@@ -197,7 +197,7 @@ Returning to the output of containers, as mentioned earlier, Docker collects all
 a log. To view these logs, you can use the following command:
 
 ```shell
-$ docker logs 58f
+docker logs 58f
 ``` 
 
 As previously mentioned, you can enter just a part of the container ID as long as it is unique. As we can see, this 
@@ -214,7 +214,7 @@ This command shows us all the logs captured from the container, which can often 
 can use the `--tail` parameter to display only a specified number of lines:
 
 ```shell
-$ docker logs --tail 1 58f
+docker logs --tail 1 58f
 ``` 
 
 In this way, we will obtain only one line from the log, starting from the end:
@@ -227,7 +227,7 @@ Thu Aug 07 18:36:36 UTC 2025
 Another useful thing is to listen to the logs in real time. To achieve this, we need to use the `--follow` option:
 
 ```shell
-$ docker logs --tail 1 --follow 58f
+docker logs --tail 1 --follow 58f
 ``` 
 
 As you will notice, this command does not return any output until a change occurs in the log, in the case of our 
@@ -265,7 +265,7 @@ it, your application will terminate cleanly. If the container is still running a
 Let's proceed with the following command:
 
 ```shell
-$ docker stop 58f
+docker stop 58f
 ```
 
 You will notice that nothing happens, since the container contains a simple shell script that was not designed to handle
@@ -275,7 +275,7 @@ terminate the process.
 For the next two containers, we will use the more aggressive command directly:
 
 ```shell
-$ docker kill a65 66e
+docker kill a65 66e
 ```
 
 As we can see, both containers will be stopped immediately.
@@ -283,7 +283,7 @@ As we can see, both containers will be stopped immediately.
 If we now run the command again:
 
 ```shell
-$ docker ps
+docker ps
 ```
 
 We will no longer see anything running.
@@ -297,7 +297,7 @@ CONTAINER ID   IMAGE   [...]   CREATED   STATUS   [...]
 If we finally want to see what happened to the containers we stopped, we need to use the following command:
 
 ```shell
-$ docker ps -a
+docker ps -a
 ```
 
 Which stands for `all`, and as expected, it returns all containers, including those that have been stopped:

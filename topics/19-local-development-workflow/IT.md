@@ -1,4 +1,4 @@
-# Local development workflow
+# Flusso di sviluppo locale
 
 ![cover](https://img.youtube.com/vi/rTweJwbEH-k/mqdefault.jpg)  
 [https://youtu.be/rTweJwbEH-k](https://youtu.be/rTweJwbEH-k)
@@ -9,7 +9,7 @@
 > - inconsistent environments
 > - it works on my machine!
 
-Sfruttare i container nel proprio ambiente di sviluppo locale è un ottima soluzione per risolvere alcuni dei principali
+Sfruttare i container nel proprio ambiente di sviluppo locale è un'ottima soluzione per risolvere alcuni dei principali
 problemi dei più classici workflow di sviluppo, come la gestione delle dipendenze e la coerenza tra ambienti di sviluppo 
 dei vari collaboratori. Come abbiamo già detto per risolvere una volta per tutte il _"It works on my machine!"_.
 
@@ -20,22 +20,22 @@ Vediamo quindi quale potrebbe essere un semplice workflow di sviluppo locale per
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Il che potrebbe rappresentare di per se un qualunque repository nel quale andremo a inserire il nostro progetto e poi
 spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/source/namer
+cd docker-course/source/namer
 ```
 
 In cui è presente il nostro progetto di web application Node chiamato **namer** comprensivo di Dockerfile.
 
-Diamo un occhiata in giro:
+Diamo un'occhiata in giro:
 
 ```shell
-$ tree
+tree
 ```
 
 Possiamo vedere all'interno della directory `public` il file `index.html` che rappresenta la pagina web principale della
@@ -45,7 +45,7 @@ nostra applicazione e un `server.js` che contiene il codice del nostro server No
 Ma soffermiamoci un attimo sul [`Dockerfile`](../../sources/namer/Dockerfile):
 
 ```shell
-$ cat Dockerfile
+cat Dockerfile
 ```
 
 Come possiamo notare è piuttosto semplice, parte dall'immagine ufficiale di Node e installa a livello globale `nodemom`, 
@@ -56,29 +56,29 @@ infine espone la porta 3000, quella standard di Node.js.
 Procediamo quindi con la compilazione dell'immagine:
 
 ```shell
-$ docker build -t namer .
+docker build -t namer .
 ```
 ```terminaloutput
-[+] Building 1.2s (8/8) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 334B                                                                                                                                      0.0s 
- => [internal] load metadata for docker.io/library/node:24-alpine                                                                                                         1.1s 
- => [auth] library/node:pull token for registry-1.docker.io                                                                                                               0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/3] FROM docker.io/library/node:24-alpine@sha256:775ba24d35a13e74dedce1d2af4ad510337b68d8e22be89e0ce2ccc299329083                                                   0.0s 
- => CACHED [2/3] WORKDIR /app                                                                                                                                             0.0s 
- => CACHED [3/3] RUN [ "npm", "install", "-g", "nodemon" ]                                                                                                                0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:c3cef0d1ca3d2595187841b8b01b70959a381e067d901ac61c408aa574e72de0                                                                              0.0s 
- => => naming to docker.io/library/namer                                                                                                                                  0.0s 
+[+] Building 1.2s (8/8) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 334B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/node:24-alpine                                                   1.1s
+ => [auth] library/node:pull token for registry-1.docker.io                                                         0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/3] FROM docker.io/library/node:24-alpine@sha256:775ba24d35a13e74dedce1d2af4ad510337b68d8e22be89e0ce2ccc29... 0.0s
+ => CACHED [2/3] WORKDIR /app                                                                                       0.0s
+ => CACHED [3/3] RUN [ "npm", "install", "-g", "nodemon" ]                                                          0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:c3cef0d1ca3d2595187841b8b01b70959a381e067d901ac61c408aa574e72de0                        0.0s
+ => => naming to docker.io/library/namer                                                                            0.0s
 ```
 
 A questo punto non ci resta che avviare il container con alcuni parametri aggiuntivi:
 
 ```shell
-$ docker run --rm -ti -p 3000:3000 -v $(pwd):/app namer
+docker run --rm -ti -p 3000:3000 -v $(pwd):/app namer
 ```
 
 Il primo parametro `--rm` indica che il container dovrà essere rimosso al termine dell'esecuzione, il parametro `-ti`
@@ -123,7 +123,7 @@ Ora ipotizziamo di voler modificare qualcosa all'interno del codice del nostro p
 Apriamo il file `server.js`:
 
 ```shell
-$ nano server.js
+nano server.js
 ```
 
 E modifichiamo la riga `31` in modo da aggiungere un log per ogni nome generato.
@@ -149,7 +149,7 @@ Se notate ora è presente una nuova directory `node_modules` che contiene tutte 
 `package.json`. 
 
 ```shell
-$ ls -l
+ls -l
 ```
 ```terminaloutput
 total 120
@@ -168,7 +168,7 @@ non sia necessario installarle a ogni avvio del container, risparmiando tempo e 
 Qualora in ogni caso cancellassimo questa cartella:
 
 ```shell
-$ rm -R node_modules 
+rm -R node_modules 
 ```
 
 Al successivo avvio del container, verrebbe ricreata automaticamente.

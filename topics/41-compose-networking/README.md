@@ -24,13 +24,13 @@ needs, limiting thus the possible communications, which is always a good practic
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/lookup
+cd docker-course/sources/compose/lookup
 ```
 
 Let's look at the `compose.yaml` file.
@@ -46,11 +46,11 @@ services:
     command: [ "sleep", "infinity" ]
 ```
 
-How can we see, it's a simple stack with two services inside, a web server (nginx) exposed on port `80` of the container
-and `8080` on the host. We then proceed by starting it in the background:
+As we can see, it's a simple stack with two services, a web server (nginx) exposed on port `80` of the container and
+`8080` on the host, and a client (busybox). We then proceed by starting it in the background:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -62,7 +62,7 @@ $ docker compose up -d
 Now let's try to perform a lookup:
 
 ```shell
-$ docker compose exec client nslookup server
+docker compose exec client nslookup server
 ```
 ```terminaloutput
 Server:  127.0.0.11
@@ -73,13 +73,13 @@ Name:    server
 Address: 10.10.5.3
 ```
 
-How can we see this by looking up the IP address associated with the container through the service name we obtained (of
-course, on your computer these addresses might be different).
+As we can see, looking up the service name gave us the IP address associated with the container (of course, these
+addresses might be different on your computer).
 
 Now let's try to request the page using `wget`:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:80
+docker compose exec client wget -q -O - http://server:80
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -115,7 +115,7 @@ browser, we can't use the name `server` or port `80`. We need to visit [http://l
 Once the tests are complete, stop everything with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3
@@ -196,7 +196,7 @@ own network assignment would still use the default network.
 We start up the stack with:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 6/6
@@ -213,7 +213,7 @@ And as we can see, unlike before, now we're only seeing the three networks that 
 Let's test some connections starting from the `app` container:
 
 ```shell
-$ docker compose exec app nslookup backend
+docker compose exec app nslookup backend
 ```
 ```terminaloutput
 Server:         127.0.0.11
@@ -223,10 +223,10 @@ Non-authoritative answer:
 *** Can't find backend: No answer
 ```
 
-How can we see that we're not able to resolve the service address for `backend`, let alone get its web page?
+As we can see, we're not able to resolve the service address for `backend`, let alone get its web page.
 
 ```shell
-$ docker compose exec app wget -q -T 3 -O - http://backend
+docker compose exec app wget -q -T 3 -O - http://backend
 ```
 ```terminaloutput
 wget: bad address 'backend'
@@ -235,7 +235,7 @@ wget: bad address 'backend'
 While we do the same test from the `frontend` container:
 
 ```shell
-$ docker compose exec frontend wget -q -T 3 -O - http://backend
+docker compose exec frontend wget -q -T 3 -O - http://backend
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -268,8 +268,7 @@ security features and capabilities please refer to
 We'll be able to get the web page, even by using the alias `data-service`:
 
 ```shell
-$ docker compose up -d
-$ docker compose exec frontend wget -q -T 3 -O - http://data-service
+docker compose exec frontend wget -q -T 3 -O - http://data-service
 ```
 ```terminaloutput
 <!DOCTYPE html>
@@ -328,7 +327,7 @@ and only connect the services that need to communicate with the outside world.
 Let's stop everything with the usual:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 5/5

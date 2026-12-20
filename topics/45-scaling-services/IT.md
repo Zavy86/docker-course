@@ -1,4 +1,4 @@
-# Scaling services
+# Scalare i servizi
 
 > __scale a service__
 >
@@ -20,13 +20,13 @@ Ma come sempre vediamo nella pratica come sfruttare questa funzionalità diretta
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/scaling
+cd docker-course/sources/compose/scaling
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -56,7 +56,7 @@ semplice di riconoscere quale container ha risposto, senza sviluppare un'applica
 Lanciamo quindi lo stack con il solito:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -68,7 +68,7 @@ $ docker compose up -d
 Se volessimo scalare manualmente il nostro server potremmo farlo tramite l'opzione scale direttamente nel comando up:
 
 ```shell
-$ docker compose up -d --scale server=3
+docker compose up -d --scale server=3
 ```
 ```terminaloutput
 [+] up 4/4
@@ -81,7 +81,7 @@ $ docker compose up -d --scale server=3
 Come possiamo vedere dal log o con il comando:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME               IMAGE     COMMAND                  SERVICE   CREATED          STATUS          
@@ -97,14 +97,14 @@ stessa configurazione del servizio, ma hanno processi, rete e filesystem scrivib
 Se volessimo a questo punto eseguire un comando su una replica specifica dovremmo farlo specificandone l'indice:
 
 ```shell
-$ docker compose exec --index 1 server hostname
+docker compose exec --index 1 server hostname
 ```
 ```terminaloutput
 91e0911b4c12
 ```
 
 ```shell
-$ docker compose exec --index 2 server hostname
+docker compose exec --index 2 server hostname
 ```
 ```terminaloutput
 edce81ee79d7
@@ -115,7 +115,7 @@ I due comandi mostrano gli hostname delle rispettive repliche.
 Se invece non specifichiamo l'indice ma solamente il nome del servizio:
 
 ```shell
-$ docker compose logs server
+docker compose logs server
 ```
 ```terminaloutput
 server-3 | Starting HTTP server on 73155d675b5c
@@ -130,7 +130,7 @@ Vedremo i log di ogni replica con un prefisso che ne indica l'istanza, così che
 Per ridurre il numero delle istanze possiamo utilizzare sempre lo stesso comando:
 
 ```shell
-$ docker compose up -d --scale server=1
+docker compose up -d --scale server=1
 ```
 ```terminaloutput
 [+] up 4/4
@@ -157,7 +157,7 @@ server:
 A questo punto se avviamo nuovamente lo stack, senza specificarne il numero di repliche:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 4/4
@@ -167,14 +167,14 @@ $ docker compose up -d
  ✔ Container scaling-server-2 Started                                                                               0.1s
 ```
 
-Otterreo nuovamente le nostre tre repliche del server.
+Otterremo nuovamente le nostre tre repliche del server.
 
 ***
 
 A questo punto, sfruttiamo il client per effettuare un paio di prove:
 
 ```shell
-$ docker compose exec client nslookup server
+docker compose exec client nslookup server
 ```
 ```terminaloutput
 Server:  127.0.0.11
@@ -194,7 +194,7 @@ Tramite il lookup possiamo vedere che il DNS risolve il nome del servizio con tr
 Se proviamo poi a scaricare la pagina web sempre tramite il client:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:8080
+docker compose exec client wget -q -O - http://server:8080
 ```
 ```terminaloutput
 835b0a608735
@@ -203,7 +203,7 @@ $ docker compose exec client wget -q -O - http://server:8080
 Ogni richiesta restituirà l'hostname di uno dei tre server, ripetendola potremmo incontrare repliche diverse:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:8080
+docker compose exec client wget -q -O - http://server:8080
 ```
 ```terminaloutput
 d96346db532a
@@ -212,7 +212,7 @@ d96346db532a
 Ma non dobbiamo aspettarci una rotazione regolare o una distribuzione uniforme:
 
 ```shell
-$ docker compose exec client wget -q -O - http://server:8080
+docker compose exec client wget -q -O - http://server:8080
 ```
 ```terminaloutput
 93d595a28bd5
@@ -243,10 +243,10 @@ server:
     - "8080:8080"
 ```
 
-Entrerebbe quindi in conflitto appena Composera provasse ad avviare la seconda replica:
+Entrerebbe quindi in conflitto appena Compose provasse ad avviare la seconda replica:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/4
@@ -273,7 +273,7 @@ server:
 In questo modo, sarà l'engine di Docker a scegliere una porta disponibile per ogni container:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 4/4
@@ -286,7 +286,7 @@ $ docker compose up -d
 Con il solito:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME               IMAGE     COMMAND                  SERVICE   CREATED          STATUS          PORTS
@@ -308,7 +308,7 @@ Ma come già detto, affronteremo questo specifico tema in un prossimo capitolo.
 Infine, stoppiamo anche questo stack con il solito:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 5/5

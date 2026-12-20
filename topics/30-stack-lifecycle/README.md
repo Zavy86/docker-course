@@ -18,13 +18,13 @@ Let's go through them one by one, starting from our small web server.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/syntax
+cd docker-course/sources/compose/syntax
 ```
 
 Let's look at `compose.yaml` again.
@@ -40,7 +40,7 @@ services:
 First things first, we'll proceed with starting up the project:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] up 2/2
@@ -76,7 +76,7 @@ Container compose-web-1 Killed
 Container compose-web-1 Stopped 
 ```
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME            IMAGE   COMMAND                  SERVICE   CREATED          STATUS                       PORTS
@@ -88,13 +88,13 @@ The `-a` parameter, like in the classic `docker ps`, shows also the stopped cont
 To keep it running in the background, we use the usual `-d` option:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 
 We can see that the terminal becomes available right away, and with `ps`, we can check the service status:
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME            IMAGE   COMMAND                  SERVICE   CREATED         STATUS         PORTS
@@ -104,7 +104,7 @@ compose-web-1   nginx   "/docker-entrypoint.…"   web       2 minutes ago   Up 
 We can still connect and view the logs when we need to using the command:
 
 ```shell
-$ docker compose logs -f web
+docker compose logs -f web
 ```
 
 If we press `Ctrl+C` from here, we'll only stop the log reading, **we won't shut down Nginx** like before.
@@ -113,7 +113,7 @@ As mentioned in a previous chapter, running `up` again doesn't add more servers 
 changed. Compose keeps the existing containers running.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -128,14 +128,14 @@ distinction more in the chapter on dependencies and health checks. For now, let'
 If we wanted to pause and turn off this stack without deleting it, we would use the command:
 
 ```shell
-$ docker compose stop
+docker compose stop
 ```
 ```terminaloutput
 [+] stop 1/1
  ✔ Container compose-web-1 Stopped                                                                                  0.1s
 ```
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME            IMAGE   COMMAND                  SERVICE   CREATED         STATUS                      PORTS
@@ -145,7 +145,7 @@ compose-web-1   nginx   "/docker-entrypoint.…"   web       9 minutes ago   Exi
 The process has finished, but the container is still running. To restart it, we just need to use the command:
 
 ```shell
-$ docker compose start
+docker compose start
 ```
 ```terminaloutput
 [+] start 1/1
@@ -161,7 +161,7 @@ If we wanted to separate the initial creation from the start, we could use `crea
 `start`.
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -169,7 +169,7 @@ $ docker compose down
  ✔ Network compose_default Removed                                                                                  0.1s
 ```
 ```shell
-$ docker compose create
+docker compose create
 ```
 ```terminaloutput
 [+] create 2/2
@@ -177,7 +177,7 @@ $ docker compose create
  ✔ Container compose-web-1 Created                                                                                  0.0s
 ```
 ```shell
-$ docker compose start
+docker compose start
 ```
 ```terminaloutput
 [+] start 1/1
@@ -191,7 +191,7 @@ In practice, `up -d` lets us do both with a single command.
 To stop and restart the same container in one operation, we can use the command instead:
 
 ```shell
-$ docker compose restart web
+docker compose restart web
 ```
 ```terminaloutput
 [+] restart 0/1
@@ -211,7 +211,7 @@ restart the web server without having to restart the database as well. We'll als
 Now let's change the port in the file by replacing `"8080:80"` with `"8081:80"` and restart the service:
 
 ```shell
-$ docker compose restart web
+docker compose restart web
 ```
 ```terminaloutput
 [+] restart 0/1
@@ -222,7 +222,7 @@ We'll note that the port remains the same, it's not an error. We've simply asked
 retains the settings it was created with. To apply the change, we'll need to recreate it:
 
 ```shell
-$ docker compose up -d web
+docker compose up -d web
 ```
 ```terminaloutput
 [+] up 1/1
@@ -241,7 +241,7 @@ just need to use the `--force-recreate` option to force recreation even without 
 With `ps -q`, we can also get the ID of the running container:
 
 ```shell
-$ docker compose ps -q web
+docker compose ps -q web
 ```
 ```terminaloutput
 f5f554bb14e3c4e92b2ef1f075f482ff23c9a0b946ed378774734fdda745d8d6
@@ -250,7 +250,7 @@ f5f554bb14e3c4e92b2ef1f075f482ff23c9a0b946ed378774734fdda745d8d6
 So let's proceed with applying the forced recreation:
 
 ```shell
-$ docker compose up -d --force-recreate web
+docker compose up -d --force-recreate web
 ```
 ```terminaloutput
 [+] up 1/1
@@ -260,7 +260,7 @@ $ docker compose up -d --force-recreate web
 And let's double-check the container ID:
 
 ```shell
-$ docker compose ps -q web
+docker compose ps -q web
 ```
 ```terminaloutput
 e0e7f70400d3f1ea957eef151586c1bec66c8773f431ef99a920756509e116a2
@@ -332,7 +332,7 @@ services:
 Apply the change with the usual command:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -342,7 +342,7 @@ $ docker compose up -d
 And let's manually stop the web service:
 
 ```shell
-$ docker compose stop web
+docker compose stop web
 ```
 ```terminaloutput
 [+] stop 1/1
@@ -352,7 +352,7 @@ $ docker compose stop web
 If we run `ps -a`, we'll see that the container remains stopped as we expect:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME            IMAGE   COMMAND                  SERVICE   CREATED         STATUS                          PORTS
@@ -382,7 +382,7 @@ with an error, represented by `exit 1`.
 Let's run it again:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -393,7 +393,7 @@ $ docker compose up -d
 And let's connect to the logs of the `echo` service to observe the behavior:
 
 ```shell
-$ docker compose logs -f echo
+docker compose logs -f echo
 ```
 ```terminaloutput
 echo-1  | Started
@@ -403,7 +403,7 @@ echo-1 exited with code 1
 After termination, you can check with the command:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME             IMAGE    COMMAND                    SERVICE   CREATED          STATUS                     PORTS
@@ -416,8 +416,8 @@ Without automatic restart, the container stays stopped with an exit code `1`.
 Now we'll replace `restart: no` with `restart: on-failure`, restart the stack, and follow the logs again:
 
 ```shell
-$ docker compose up -d
-$ docker compose logs -f echo
+docker compose up -d
+docker compose logs -f echo
 ```
 ```terminaloutput
 echo-1  | Started
@@ -434,8 +434,8 @@ The message `Started` will repeat, and after each error, the container will be r
 If we change the exit code to `exit 0`, the container will terminate without any errors and won't be restarted anymore.
 
 ```shell
-$ docker compose up -d
-$ docker compose logs -f echo
+docker compose up -d
+docker compose logs -f echo
 ```
 ```terminaloutput
 echo-1  | Started
@@ -445,8 +445,8 @@ echo-1 exited with code 0
 If we change the value of `restart` to `always`, we'll see that it will be restarted infinitely.
 
 ```shell
-$ docker compose up -d
-$ docker compose logs -f echo
+docker compose up -d
+docker compose logs -f echo
 ```
 ```terminaloutput
 echo-1  | Started
@@ -463,7 +463,7 @@ echo-1 exited with code 0
 To remove just the container of a service, we need to stop it first:
 
 ```shell
-$ docker compose stop web
+docker compose stop web
 ```
 ```terminaloutput
 [+] stop 1/1
@@ -473,7 +473,7 @@ $ docker compose stop web
 Then use the remove command, Compose will ask for confirmation and you respond with `y`:
 
 ```shell
-$ docker compose rm web
+docker compose rm web
 ```
 ```terminaloutput
 ? Going to remove compose-web-1 (y/N) y
@@ -484,7 +484,7 @@ $ docker compose rm web
 The definition of `web` still remains in the file, so we can recreate it simply with:
 
 ```shell
-$ docker compose up -d web
+docker compose up -d web
 ```
 ```terminaloutput
 [+] up 1/1
@@ -496,7 +496,7 @@ $ docker compose up -d web
 Once all our tests are complete, we'll execute:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

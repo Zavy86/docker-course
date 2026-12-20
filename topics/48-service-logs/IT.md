@@ -1,4 +1,4 @@
-# Service logs
+# Log dei servizi
 
 > __read what services report__
 >
@@ -24,13 +24,13 @@ in favore di quelli nuovi.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/logs
+cd docker-course/sources/compose/logs
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -57,7 +57,7 @@ esempio non scriviamo i logs su un file, faremo in modo che Docker li raccolga d
 Lanciamo quindi lo stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -68,7 +68,7 @@ $ docker compose up -d
 e analizziamo i logs:
 
 ```shell
-$ docker compose logs -f --timestamps app
+docker compose logs -f --timestamps app
 ```
 ```terminaloutput
 app-1  | 2026-11-14T10:53:23.429826875Z level=warn event=demo_warning
@@ -84,10 +84,10 @@ Interrompiamo poi la lettura con `Ctrl+C`, senza fermare il container.
 Oltre che vedere i log in diretta, possiamo anche esportarne una porzione per una diagnosi più approfondita:
 
 ```shell
-$ docker compose logs --no-color --timestamps --since 9m app > logs.txt
+docker compose logs --no-color --timestamps --since 9m app > logs.txt
 ```
 
-In questo modo, Docker estrare i logs degli ultimi 9 minuti del servizio `app` e li salverà in un file sul nostro host.
+In questo modo, Docker estrarrà i logs degli ultimi 9 minuti del servizio `app` e li salverà in un file sul nostro host.
 
 ***
 
@@ -134,8 +134,7 @@ rotazione il driver eliminerà i file più vecchi lasciandoci a disposizione sem
 Riavviamo lo stack:
 
 ```shell
-$ docker compose up -d
-$ 
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -145,7 +144,7 @@ $
 E verifichiamo le opzioni applicate:
 
 ```shell
-$ docker inspect $(docker compose ps -q app) --format '{{json .HostConfig.LogConfig}}' | jq
+docker inspect $(docker compose ps -q app) --format '{{json .HostConfig.LogConfig}}' | jq
 ```
 ```json
 {
@@ -157,12 +156,12 @@ $ docker inspect $(docker compose ps -q app) --format '{{json .HostConfig.LogCon
 }
 ```
 
-Le dimensioni valgono per ogni container, se un servizio dispone di più repliche, ogniuna avrà i suoi tre file di logs.
+Le dimensioni valgono per ogni container, se un servizio dispone di più repliche, ognuna avrà i suoi tre file di logs.
 
 Una volta terminate le prove, stoppiamo lo stack con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

@@ -20,13 +20,13 @@ Finally, we'll also see why keeping data doesn't mean you have a backup.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/storage
+cd docker-course/sources/compose/storage
 ```
 
 Let's look at the `compose.yaml` file.
@@ -49,7 +49,7 @@ the container.
 Once the stack is up and running:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -64,14 +64,14 @@ volume.
 Let's try writing two demonstrative files, one inside a volume and one outside of a volume:
 
 ```shell
-$ docker compose exec app sh -c 'echo persistent > /data/message.txt'
-$ docker compose exec app sh -c 'echo temporary > /tmp/message.txt'
+docker compose exec app sh -c 'echo persistent > /data/message.txt'
+docker compose exec app sh -c 'echo temporary > /tmp/message.txt'
 ```
 
 And let's force the recreation of the containers in the stack:
 
 ```shell
-$ docker compose up -d --force-recreate app
+docker compose up -d --force-recreate app
 ```
 ```terminaloutput
 [+] up 1/1
@@ -81,7 +81,7 @@ $ docker compose up -d --force-recreate app
 At this point, let's try to read the two files created previously:
 
 ```shell
-$ docker compose exec app cat /data/message.txt
+docker compose exec app cat /data/message.txt
 ```
 ```terminaloutput
 persistent
@@ -90,7 +90,7 @@ persistent
 As expected, the first file is still available inside the volume mounted on the container.
 
 ```shell
-$ docker compose exec app cat /tmp/message.txt
+docker compose exec app cat /tmp/message.txt
 ```
 ```terminaloutput
 cat: can't open '/tmp/message.txt': No such file or directory
@@ -104,7 +104,7 @@ container is destroyed and recreated.
 Let's try taking down and recreating the entire stack from scratch:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -117,7 +117,7 @@ As we can see from the log, the container and the connected network have been re
 If we start the stack again, though:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -128,7 +128,7 @@ $ docker compose up -d
 We'll see that only these last two will be recreated, and if we try the file check again:
 
 ```shell
-$ docker compose exec app cat /data/message.txt
+docker compose exec app cat /data/message.txt
 ```
 ```terminaloutput
 persistent
@@ -140,7 +140,7 @@ declaration from earlier, so Compose is reassigning us the exact same volume we 
 If we wanted to see the name of the storage volume connected to the container, we could use these commands:
 
 ```shell
-$ docker inspect --format '{{json .Mounts}}' "$(docker compose ps -q app)" | jq
+docker inspect --format '{{json .Mounts}}' "$(docker compose ps -q app)" | jq
 ```
 ```json
 [
@@ -194,13 +194,13 @@ during container execution. Unlike the first two, its contents don't survive the
 Create an `input` directory next to the Compose file:
 
 ```shell
-$ mkdir input
+mkdir input
 ```
 
 Inside, with our preferred code editor, we create the file:
 
 ```shell
-$ nano input/message.txt
+nano input/message.txt
 ```
 ```text
 host file
@@ -225,7 +225,7 @@ ending up with an accidentally created empty directory.
 We restart the stack again with the command:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -235,7 +235,7 @@ $ docker compose up -d
 And let's try to read the file present in the mounted directory:
 
 ```shell
-$ docker compose exec app cat /input/message.txt
+docker compose exec app cat /input/message.txt
 ```
 ```terminaloutput
 host file
@@ -245,7 +245,7 @@ In this case, as expected, we'll be able to read the file, but since we've mount
 write attempts will fail:
 
 ```shell
-$ docker compose exec app sh -c 'echo test > /input/other.txt'
+docker compose exec app sh -c 'echo test > /input/other.txt'
 ```
 ```terminaloutput
 sh: can't create /input/other.txt: Read-only file system
@@ -278,7 +278,7 @@ tmpfs:
 Let's proceed with the usual stack restart using:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -288,7 +288,7 @@ $ docker compose up -d
 And let's verify that the file system is actually in the container with the command:
 
 ```shell
-$ docker compose exec app df -h /scratch
+docker compose exec app df -h /scratch
 ```
 ```terminaloutput
 Filesystem                Size      Used   Available   Use%   Mounted on
@@ -301,13 +301,13 @@ data end up in the host's swap space, but don't take that as an absolute guarant
 Let's try writing to a file:
 
 ```shell
-$ docker compose exec app sh -c 'echo temporary > /scratch/test.txt'
+docker compose exec app sh -c 'echo temporary > /scratch/test.txt'
 ```
 
 And after restarting the service container:
 
 ```shell
-$ docker compose restart app
+docker compose restart app
 ```
 ```terminaloutput
 [+] restart 0/1
@@ -317,7 +317,7 @@ $ docker compose restart app
 We'll note that the file won't be present anymore:
 
 ```shell
-$ docker compose exec app cat /scratch/test.txt
+docker compose exec app cat /scratch/test.txt
 ```
 ```terminaloutput
 cat: can't open '/scratch/test.txt': No such file or directory
@@ -339,7 +339,7 @@ service's `volumes` list:
 Once the stack is restarted:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -351,7 +351,7 @@ Docker creates the volume and assigns it an automatically generated identifier.
 To show only the mount with destination `/cache`, we can filter the output:
 
 ```shell
-$ docker inspect --format '{{range .Mounts}}{{if eq .Destination "/cache"}}{{json .}}{{end}}{{end}}' "$(docker compose ps -q app)" | jq
+docker inspect --format '{{range .Mounts}}{{if eq .Destination "/cache"}}{{json .}}{{end}}{{end}}' "$(docker compose ps -q app)" | jq
 ```
 ```json
 {
@@ -408,7 +408,7 @@ in this case both the user of the process and the file permissions come into pla
 Through the command:
 
 ```shell
-$ docker compose exec app id
+docker compose exec app id
 ```
 ```terminaloutput
 uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
@@ -419,7 +419,7 @@ We'll remove the user that the container is run as, its primary group, and any a
 These identifiers help determine which files the process can read or modify.
 
 ```shell
-$ docker compose exec app ls -ldn /data /data/message.txt
+docker compose exec app ls -ldn /data /data/message.txt
 ```
 ```terminaloutput
 drwxr-xr-x   2   0   0   4096   Nov 5   08:16   /data
@@ -435,7 +435,7 @@ permissions. This way, we can identify the issue before changing the permissions
 Finally, to destroy the stack including all linked volumes, we use the command:
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
 ```terminaloutput
 [+] down 3/3

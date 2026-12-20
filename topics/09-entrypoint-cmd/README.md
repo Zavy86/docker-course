@@ -29,7 +29,7 @@ Let's see them in action...
 Let's take the Dockerfile we created in the previous chapter and modify it:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 Let's add the command:
@@ -50,22 +50,22 @@ mind that if you define it multiple times, the last one will always take precede
 Let's exit, save the file, and rebuild the image:
 
 ```shell
-$ docker build -t figlet .
+docker build -t figlet .
 ```
 ```terminaloutput
-[+] Building 0.1s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 111B                                                                                                                                      0.0s
- => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 3)                                           0.0s
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s
- => => transferring context: 2B                                                                                                                                           0.0s
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s
- => CACHED [2/2] RUN [ "apk", "add", "figlet" ]                                                                                                                           0.0s
- => exporting to image                                                                                                                                                    0.0s
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:e35f3599a6cfadf7530756eba187d1565756412975ffc3ae2c28d913bebdf607                                                                              0.0s 
- => => naming to docker.io/library/figlet                                                                                                                                 0.0s 
+[+] Building 0.1s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 111B                                                                                0.0s
+ => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS s... 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => CACHED [2/2] RUN [ "apk", "add", "figlet" ]                                                                     0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:e35f3599a6cfadf7530756eba187d1565756412975ffc3ae2c28d913bebdf607                        0.0s
+ => => naming to docker.io/library/figlet                                                                           0.0s
  1 warning found (use docker --debug to expand):
  - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 3)                                                       
 ```
@@ -79,7 +79,7 @@ instruction, `CMD` also accepts JSON syntax, but for now, we can ignore this not
 Let's run the container:
 
 ```shell
-$ docker run figlet
+docker run figlet
 ```
 ```terminaloutput
  _              _                           
@@ -99,7 +99,7 @@ Therefore, if we want to regain access to the shell, we need to specify a new co
 defined in the Dockerfile:
 
 ```shell
-$ docker run -ti figlet /bin/sh
+docker run -ti figlet /bin/sh
 ```
 
 Or even just `sh`, in any case the command must be entered after the image name.
@@ -112,7 +112,7 @@ Now, suppose we want to allow the user to customize the message displayed direct
 point, the user could do so by overriding the command as follows:
 
 ```shell
-$ docker run figlet figlet Hello Zavy
+docker run figlet figlet Hello Zavy
 ```
 ```terminaloutput
  _   _      _ _         _____                 
@@ -131,7 +131,7 @@ If we want the `figlet` command to be implicit, possibly with a parameter to cus
 Let's modify the Dockerfile again:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 This time, let's use the JSON syntax, primarily to avoid the warning, but not only for that reason:
@@ -156,20 +156,20 @@ any further parameters.
 Let's rebuild the image:
 
 ```shell
-$ docker build -t figlet .
+docker build -t figlet .
 ```
 ```terminaloutput
-[+] Building 0.0s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 120B                                                                                                                                      0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => CACHED [2/2] RUN [ "apk", "add", "figlet" ]                                                                                                                           0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:1e07b8999b54f162bc5bbd2d4664793c3639c393c42d3f230677efa82aeccab2                                                                              0.0s 
+[+] Building 0.0s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 120B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => CACHED [2/2] RUN [ "apk", "add", "figlet" ]                                                                     0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:1e07b8999b54f162bc5bbd2d4664793c3639c393c42d3f230677efa82aeccab2                        0.0s
  => => naming to docker.io/library/figlet
 ```
 
@@ -178,7 +178,7 @@ Also in this case, as expected, nothing related to the entry point appears durin
 Now let's run the container, this time passing only the message we want to display as a parameter:
 
 ```shell
-$ docker run figlet Hello Zavy
+docker run figlet Hello Zavy
 ```
 ```terminaloutput
  ,          _   _          __                   
@@ -197,7 +197,7 @@ However, if we now try to run the container with the shell name at the end to en
 previously:
 
 ```shell
-$ docker run -ti figlet sh
+docker run -ti figlet sh
 ```
 
 We will notice something strange: instead of getting the `sh` shell, we received the word `sh` rendered by Figlet:
@@ -216,7 +216,7 @@ This is because, as mentioned, if an `ENTRYPOINT` is present, any command passed
 If we want to obtain a shell, we need to override the `ENTRYPOINT` instruction with the shell:
 
 ```shell
-$ docker run -ti --entrypoint sh figlet
+docker run -ti --entrypoint sh figlet
 ```
 
 In this way, we have obtained the `sh` shell as expected.
@@ -224,7 +224,7 @@ In this way, we have obtained the `sh` shell as expected.
 If we then want to combine both instructions, we can modify the Dockerfile again:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 And insert both of them:
@@ -239,27 +239,27 @@ CMD [ "welcome" ]
 Let's rebuild the image:
 
 ```shell
-$ docker build -t figlet .
+docker build -t figlet .
 ```
 ```terminaloutput
-[+] Building 0.0s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 120B                                                                                                                                      0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => CACHED [2/2] RUN [ "apk", "add", "figlet" ]                                                                                                                           0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:1e07b8999b54f162bc5bbd2d4664793c3639c393c42d3f230677efa82aeccab2                                                                              0.0s 
+[+] Building 0.0s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 120B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => CACHED [2/2] RUN [ "apk", "add", "figlet" ]                                                                     0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:1e07b8999b54f162bc5bbd2d4664793c3639c393c42d3f230677efa82aeccab2                        0.0s
  => => naming to docker.io/library/figlet
 ```
 
 In this way, if we do not specify any command, we will get the welcome message from Figlet:
 
 ```shell
-$ docker run figlet
+docker run figlet
 ```
 ```terminaloutput
  _              _                           
@@ -272,7 +272,7 @@ $ docker run figlet
 Whereas if we specify a command, as we did before, we will get the customized message:
 
 ```shell
-$ docker run figlet Zavy
+docker run figlet Zavy
 ```
 ```terminaloutput
  __                   

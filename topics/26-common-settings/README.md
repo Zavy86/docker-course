@@ -24,13 +24,13 @@ In this chapter, we will see how to configure storage, networking, and some othe
 First of all, to modify Docker's settings, you need to edit the file:
 
 ```shell
-$ nano /etc/docker/daemon.json
+nano /etc/docker/daemon.json
 ```
 
 Or, if you are running Docker in rootless mode, you will need to edit the file:
 
 ```shell
-$ nano ~/.config/docker/daemon.json
+nano ~/.config/docker/daemon.json
 ```
 
 Alternatively, if you are using Docker Desktop on Windows or macOS, refer to the settings section.
@@ -191,7 +191,7 @@ documentation for a comprehensive overview.
 Once you have finished making all the necessary changes, remember to restart Docker:
 
 ```shell
-$ sudo systemctl restart docker
+sudo systemctl restart docker
 ```
 
 ***

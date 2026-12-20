@@ -1,4 +1,4 @@
-# Logging and monitoring
+# Registrazione e monitoraggio
 
 ![cover](https://img.youtube.com/vi/sW32Peg83RA/mqdefault.jpg)  
 [https://youtu.be/sW32Peg83RA](https://youtu.be/sW32Peg83RA)
@@ -38,7 +38,7 @@ Come dovremmo comportarci quindi con quelle applicazioni che possono solamente g
 Una soluzione potrebbe essere quella di utilizzare un volume montato nella directory in cui i logs vengono scritti in
 maniera predefinita dall'applicazione e potremmo lanciare quindi un secondo container che condivida lo stesso volume con
 un'applicazione come `filebeat` che si occupi di raccogliere i log e di inviarli a un server di logs centralizzato.
-Un'altra potrebbe essere quella di usare un volume mappato in una directory locale cosi da poterci accedere direttamente
+Un'altra potrebbe essere quella di usare un volume mappato in una directory locale così da poterci accedere direttamente
 dall'host.
 
 ---
@@ -60,7 +60,7 @@ questi verranno trasmessi direttamente all'interno del file di logs del containe
 utilizzato da Docker è il `json-file` come possiamo facilmente verificare tramite il comando:
 
 ```shell
-$ docker info --format '{{ json .LoggingDriver}}'
+docker info --format '{{ json .LoggingDriver}}'
 ```
 
 Ma tramite plugin potremo scegliere di utilizzare il metodo che più si adatta al nostro ambiente.
@@ -79,13 +79,13 @@ capitolo dedicato alle [impostazioni di Docker](../26-common-settings/IT.md) o p
 Utilizzando l'opzione `--log-opt` possiamo impostare alcune variabili come ad esempio:
 
 ```shell
-$ docker run -d --log-opt max-size=9m --log-opt max-file=3 zavy86/clock
+docker run -d --log-opt max-size=9m --log-opt max-file=3 zavy86/clock
 ```
 
 E per verificare le impostazioni possiamo utilizzare il comando:
 
 ```shell
-$ docker inspect --format '{{json .HostConfig.LogConfig}}' $(docker ps -lq) | jq
+docker inspect --format '{{json .HostConfig.LogConfig}}' $(docker ps -lq) | jq
 ```
 ```json
 {
@@ -126,19 +126,19 @@ questo repository.
 Qualora ancora non l'avessimo fatto cloniamolo:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 E spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/source/elk
+cd docker-course/source/elk
 ```
 
 E lanciamo il comando:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] Running 4/4
@@ -151,7 +151,7 @@ $ docker compose up -d
 Come potrete vedere dai container che sono stati avviati stiamo usando le immagini ufficiali del Docker Hub.
 
 ```shell
-$ cat docker-compose.yml
+cat docker-compose.yml
 ```
 
 E la configurazione è semplicissima, per quanto riguarda Elasticsearch abbiamo semplicemente impostato l'immagine, per 
@@ -162,7 +162,7 @@ di base per ricevere i log in formato `GELF` sulla porta `12201/udp` e inoltrarl
 Lanciamo poi il nostro container `clock` per intasare un po' i nostri log:
 
 ```shell
-$ docker run -d --log-driver=gelf --log-opt=gelf-address=udp://localhost:12201 zavy86/clock
+docker run -d --log-driver=gelf --log-opt=gelf-address=udp://localhost:12201 zavy86/clock
 ```
 
 Apriamo quindi la pagina web di Kibana alla porta `5601` dell'indirizzo IP del nostro host e creiamo un nuovo index name

@@ -22,13 +22,13 @@ the same image in multiple environments and choose the most suitable configurati
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/configs
+cd docker-course/sources/compose/configs
 ```
 
 And let's analyze the `default.conf` file:
@@ -84,7 +84,7 @@ would read the standard version of the file that's present in the image.
 Now let's test the configuration using the `-t` parameter of Nginx:
 
 ```shell
-$ docker compose run --rm web nginx -t
+docker compose run --rm web nginx -t
 ```
 ```terminaloutput
 Container compose-configs-web-run-a1a9ba450963 Creating 
@@ -104,7 +104,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 If the test passes, we'll then proceed with starting the stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -118,7 +118,7 @@ Opening the browser to `http://localhost:8080`, instead of the initial page, we'
 Now let's update the greeting in the configuration:
 
 ```shell
-$ nano default.conf
+nano default.conf
 ```
 ```nginx
 server {
@@ -136,7 +136,7 @@ Nginx in this case, require a `reload` to apply changes to their configuration.
 So let's proceed with the command:
 
 ```shell
-$ docker compose up -d --force-recreate web
+docker compose up -d --force-recreate web
 ```
 ```terminaloutput
 [+] up 1/1
@@ -150,7 +150,7 @@ In this case, the image wasn't rebuilt, but the container was replaced.
 When we're done, we remove the example resources with:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1

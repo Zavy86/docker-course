@@ -1,4 +1,4 @@
-# Reusing configuration
+# Riutilizzo della configurazione
 
 > __reusing configuration__
 >
@@ -24,13 +24,13 @@ un servizio o tenere in un file separato un'intera parte dello stack.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/reuse
+cd docker-course/sources/compose/reuse
 ```
 
 Ed analizziamo il file `compose.yaml`:
@@ -70,7 +70,7 @@ che si tratta di impostazioni condivise.
 Controlliamo il risultato:
 
 ```shell
-$ docker compose run --rm first
+docker compose run --rm first
 ```
 ```terminaloutput
 [+] run 1/1
@@ -84,7 +84,7 @@ small
 ```
 
 ```shell
-$ docker compose run --rm second
+docker compose run --rm second
 ```
 ```terminaloutput
 Container compose-reuse-second-run-9228d410fcef Creating 
@@ -132,7 +132,7 @@ Con le doppie freccette `<<` si inseriscono le chiavi della mappa condivisa, men
 servizio prevale e la sovrascrive, in questo caso `DEMO_COLOR` diventerà `red`, mentre `DEMO_SIZE` rimarrà `small`.
 
 ```shell
-$ docker compose run --rm second
+docker compose run --rm second
 ```
 ```terminaloutput
 Container compose-reuse-second-run-c0feb6bce6f0 Creating 
@@ -144,7 +144,7 @@ small
 Dopo aver verificato, eliminiamo definitivamente questo stack con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1
@@ -156,7 +156,7 @@ applica solo alle **mappe** e tratta le liste come valori interi.
 
 Le anchor valgono nel documento YAML in cui sono definite. Un'anchor nella base non diventa disponibile in un altro file
 passato con `-f`. Inoltre vengono risolte prima dell'interpolazione, possiamo usare variabili nei valori condivisi, ma 
-non possiamo usare la sintassi di interpolazionedelle variabili `${...}` per costruire il nome dell'ancora.
+non possiamo usare la sintassi di interpolazione delle variabili `${...}` per costruire il nome dell'ancora.
 
 ***
 
@@ -185,7 +185,7 @@ Per riutilizzare la definizione di un servizio da un altro file possiamo usare l
 Proviamo questa **alternativa** spostandoci dalla directory `reuse` a `extends`:
 
 ```shell
-$ cd ../extends
+cd ../extends
 ```
 
 E analizzando il file `common.yaml`:
@@ -217,7 +217,7 @@ In questo caso Compose prende la configurazione di `base` e la combina con quell
 Qui è Compose a unire le definizioni, nella mappa `environment` conserva `DEMO_SIZE` e aggiorna il colore.
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 [+] run 1/1
@@ -247,7 +247,7 @@ Per ogni dubbio, ricordiamoci che possiamo sempre leggere il risultato con il co
 Eliminiamo infine lo stack con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1
@@ -279,11 +279,11 @@ attenzione ai nomi che usiamo nei diversi file, così da evitare conflitti quand
 Spostiamoci quindi nella directory `include` e analizziamo la struttura:
 
 ```shell
-$ cd ../include
+cd ../include
 ```
 
 ```shell
-$ tree
+tree
 ```
 ```terminaloutput
 .include/
@@ -296,7 +296,7 @@ $ tree
 Vediamo quindi il contenuto dei vari files:
 
 ```shell
-$ cat compose.yaml
+cat compose.yaml
 ```
 ```yaml
 include:
@@ -311,7 +311,7 @@ Nel file principale troviamo due parti, nella prima viene incluso un altro file 
 dichiarato un servizio `web` basato sull'immagine `nginx`.
 
 ```shell
-$ cat tools/compose.yaml
+cat tools/compose.yaml
 ```
 ```yaml
 services:
@@ -327,7 +327,7 @@ Questo servizio carica le variabili dal file `demo.env` nella stessa directory e
 valore della variabile `MESSAGE`.
 
 ```shell
-$ cat tools/demo.env
+cat tools/demo.env
 ```
 ```dotenv
 MESSAGE=Tools module configuration
@@ -338,7 +338,7 @@ Il file `demo.env` infine, contiene la variabile usata dal servizio `inspect`.
 Proviamo quindi a lanciare questo stack e vediamo cosa succede:
 
 ```shell
-$ docker compose up
+docker compose up
 ```
 ```terminaloutput
 [+] up 13/13
@@ -386,7 +386,7 @@ Container compose-include-web-1 Stopping
 Container compose-include-inspect-1 Stopped
 ```
 
-Al'avvio vedremo i log del container `web` seguiti dala stampa del messaggio da parte di `inspect`.
+All'avvio vedremo i log del container `web` seguiti dalla stampa del messaggio da parte di `inspect`.
 
 Come possiamo notare, il percorso `./demo.env` viene risolto dalla directory `tools`, non da quella del file principale.
 
@@ -396,7 +396,7 @@ progetto**, non otteniamo stack con cicli di vita indipendenti.
 Premiamo `CTRL + C` per chiudere e stoppiamo lo stack con:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

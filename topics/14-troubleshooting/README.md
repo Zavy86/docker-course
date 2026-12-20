@@ -43,14 +43,14 @@ However, sometimes it may be necessary to go beyond the standard practices...
 
 Let's set aside events and volumes for a moment and take a look at process information.
 
-If you are running Docker on Linux (refer to the [second chapter](../02-training-environment/IT.md) for more 
+If you are running Docker on Linux (refer to the [second chapter](../02-training-environment/README.md) for more
 information), Docker processes are tightly integrated with the operating system and can be viewed using the standard
 Linux `ps` command.
 
 Let's start a container in the background:
 
 ```shell
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 ```terminaloutput
 f4a54b52f0cf3d687d4ea00c1e5d798609ee4fb17fd3ab740db12279543218f3
@@ -59,7 +59,7 @@ f4a54b52f0cf3d687d4ea00c1e5d798609ee4fb17fd3ab740db12279543218f3
 And if we now run the following command:
 
 ```shell
-$ ps faux
+ps faux
 ```
 
 At the bottom, we will see a process that, coincidentally, has the same ID as our container:
@@ -82,7 +82,7 @@ server), but this is not the best solution.
 As we have seen previously, we can use the following command:
 
 ```shell
-$ docker exec -ti f4a sh
+docker exec -ti f4a sh
 ```
 
 This command will create a new `sh` process inside the container and attach you to its terminal.
@@ -101,7 +101,7 @@ Let's see how to perform this operation with a Docker container.
 If we try to run [this](../../sources/crash) image:
 
 ```shell
-$ docker run zavy86/crash
+docker run zavy86/crash
 ```
 
 You will notice that the container crashes immediately without providing any output.
@@ -109,7 +109,7 @@ You will notice that the container crashes immediately without providing any out
 Let's proceed to find out the container ID with the usual command:
 
 ```shell
-$ docker ps -aql
+docker ps -aql
 ```
 ```terminaloutput
 ec2e3030bac2
@@ -118,7 +118,7 @@ ec2e3030bac2
 At this point, let's check if there are any differences compared to the image:
 
 ```shell
-$ docker diff ec2
+docker diff ec2
 ```
 ```terminaloutput
 C /var
@@ -132,13 +132,13 @@ As we can see, there are some interesting files that we may want to inspect.
 Let's use the `cp` command to copy the `error.log` file to the current directory:
 
 ```shell
-$ docker cp ec2:/var/log/nginx/error.log .
+docker cp ec2:/var/log/nginx/error.log .
 ```
 
 And let's view its contents:
 
 ```shell
-$ cat error.log
+cat error.log
 ```
 ```terminaloutput
 [emerg] 1#1: unknown directive "invalid_directive" in /etc/nginx/nginx.conf:1
@@ -152,19 +152,19 @@ encounter the exact same error, and unfortunately, this command does not allow u
 However, we can create a new image from the stopped container:
 
 ```shell
-$ docker commit ec2 debug
+docker commit ec2 debug
 ```
 
 And launch a new container from this image, specifying a new entrypoint:
 
 ```shell
-$ docker run -ti --entrypoint sh debug
+docker run -ti --entrypoint sh debug
 ```
 
 In this way, we can perform any operation inside the container and observe the results.
 
 ```shell
-$ cat /var/log/nginx/error.log
+cat /var/log/nginx/error.log
 ```
 ```terminaloutput
 [emerg] 1#1: unknown directive "invalid_directive" in /etc/nginx/nginx.conf:1
@@ -177,7 +177,7 @@ Another very useful operation could be to create a dump of the entire file syste
 This can be achieved using the following command:
 
 ```shell
-$ docker export ec2 | tar tv
+docker export ec2 | tar tv
 ```
 
 We can obtain a detailed list of the entire container's contents:

@@ -1,4 +1,4 @@
-# Hardening services
+# Sicurezza dei servizi Compose
 
 > __reduce unnecessary access__
 >
@@ -23,13 +23,13 @@ il tutto continui a funzionare correttamente.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/hardening
+cd docker-course/sources/compose/hardening
 ```
 
 E analizziamo il file `compose.yaml`:
@@ -46,7 +46,7 @@ Partiremo dalla solita immagine `busybox` con il solito comando `sleep infinity`
 Avviamo quindi lo stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -57,7 +57,7 @@ $ docker compose up -d
 E verifichiamo con quale id viene eseguita questa immagine:
 
 ```shell
-$ docker compose exec app id
+docker compose exec app id
 ```
 ```terminaloutput
 uid=0(root) gid=0(root) groups=0(root),10(wheel)
@@ -66,7 +66,7 @@ uid=0(root) gid=0(root) groups=0(root),10(wheel)
 Come possiamo vedere, in questa immagine, il processo parte come utente root.
 
 Questo non significa che ogni container root possa controllare automaticamente tutto l'host, ma possiamo evitare di dare
-privilegi che non sono necesari al nostro piccolo servizio, rendendo il tutto più sicuro.
+privilegi che non sono necessari al nostro piccolo servizio, rendendo il tutto più sicuro.
 
 ***
 
@@ -80,7 +80,7 @@ user: "1000:1000"
 E riavviamo lo stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -90,7 +90,7 @@ $ docker compose up -d
 A questo punto se rilanciamo lo stesso comando:
 
 ```shell
-$ docker compose exec app id
+docker compose exec app id
 ```
 ```terminaloutput
 uid=1000 gid=1000 groups=1000
@@ -132,7 +132,7 @@ In questo modo la directory `/tmp` verrà impostata come un'area temporanea di 1
 Rilanciamo lo stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -142,7 +142,7 @@ $ docker compose up -d
 Se proviamo poi a creare un file: 
 
 ```shell
-$ docker compose exec app touch /etc/test-file
+docker compose exec app touch /etc/test-file
 ```
 ```terminaloutput
 touch: /etc/test-file: Read-only file system
@@ -153,10 +153,10 @@ Otterremo per l'appunto un errore che ci indica che il file system è in sola le
 Se proviamo invece a leggere e scrivere nella directory `tmp`:
 
 ```shell
-$ docker compose exec app sh -c 'echo temporary > /tmp/test-file'
+docker compose exec app sh -c 'echo temporary > /tmp/test-file'
 ```
 ```shell
-$ docker compose exec app cat /tmp/test-file
+docker compose exec app cat /tmp/test-file
 ```
 ```terminaloutput
 temporary
@@ -186,12 +186,12 @@ Le capability permettono di assegnare a un processo specifici privilegi, il nost
 quindi possiamo rimuoverli tutti. Per altre applicazioni dovremmo verificare e aggiungere solo quelli necessari.
 
 L'opzione `no-new-privileges` invece impedisce al processo di acquisire nuovi privilegi, eseguendo per esempio alcuni
-programmi come `setuid`, rimane comunque necessario usare un utente non root per evitare toltalmente questo problema.
+programmi come `setuid`, rimane comunque necessario usare un utente non root per evitare totalmente questo problema.
 
 Riavviamo nuovamente lo stack con:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -201,7 +201,7 @@ $ docker compose up -d
 E verifichiamo che le impostazioni di sicurezza siano attive nel container:
 
 ```shell
-$ docker compose exec app sh -c 'grep -E "CapEff|NoNewPrivs" /proc/1/status'
+docker compose exec app sh -c 'grep -E "CapEff|NoNewPrivs" /proc/1/status'
 ```
 ```terminaloutput
 CapEff: 0000000000000000
@@ -214,7 +214,7 @@ l'assenza di errori all'avvio non è una garanzia di funzionamento di tutte le f
 Stoppiamo infine tutto lo stack con il solito:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -244,7 +244,7 @@ Evitiamo opzioni come `privileged`, namespace dell'host, dispositivi e directory
 bisogno concreto. Un mount della home può esporre chiavi e credenziali anche in un container che non viene eseguito come
 utente root.
 
-Il socket Docker merita un'attenzione particolare. Applicazioni come Portainer o simiti che possono comandare un daemon
+Il socket Docker merita un'attenzione particolare. Applicazioni come Portainer o simili che possono comandare un daemon
 con privilegi elevati possono ottenere accessi molto ampi verso l'host. E montare il socket in modalità read-only non
 rende di sola lettura le operazioni dell'API Docker, quindi non è da considerarsi una protezione sufficiente.
 

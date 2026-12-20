@@ -1,4 +1,4 @@
-# Understanding Docker images
+# Comprendere le immagini Docker
 
 ![cover](https://img.youtube.com/vi/EeP0TSWABDE/mqdefault.jpg)  
 [https://youtu.be/EeP0TSWABDE](https://youtu.be/EeP0TSWABDE)
@@ -11,7 +11,7 @@
 > - metadata
 > - layers 
 
-Un immagine Docker è composta da **files** e da **metadata**: i file sono ciò che costituisce il filesystem del nostro
+Un'immagine Docker è composta da **files** e da **metadata**: i file sono ciò che costituisce il filesystem del nostro
 container, mentre i metadati sono tutta una serie di informazioni a corredo dell'immagine, come una sua descrizione, il
 nome dell'autore, le variabili di ambiente da impostare, i comandi da eseguire all'avvio, ecc...
 
@@ -38,7 +38,7 @@ dall'immagine base di Alpine, che contiene solamente una versione lite di Linux,
 installare poi tutte le varie dipendenze necessarie, copiare il codice e gli asset dell'applicazione e infine impostare 
 i vari parametri di configurazione.
 
-Il risultato è un immagine completa e funzionante della nostra applicazione Node che potrà essere eseguita in container.
+Il risultato è un'immagine completa e funzionante della nostra applicazione Node che potrà essere eseguita in container.
 
 Tutti i layer della nostra immagine sono bloccati, in modalità read-only, una volta che avvieremo un container da questa
 immagine, Docker creerà un ulteriore layer in cima a tutti gli altri in modalità read-write, che conterrà tutte le
@@ -53,7 +53,7 @@ modifiche che verranno apportate al filesystem del container durante la sua esec
 > - copy-on-write
 
 Quando avviamo un nuovo container, se disponiamo già dell'immagine, vedremo che sarà immediatamente disponibile. Questo
-succede perche a tutti gli effetti non viene creata una copia dell'intero filesystem dell'immagine, ma viene solamente
+succede perché a tutti gli effetti non viene creata una copia dell'intero filesystem dell'immagine, ma viene solamente
 creato un nuovo layer vuoto in cui iniziare a salvare solamente le modifiche rispetto all'immagine.
 
 Questo significa che dalla stessa immagine potremo avviare più container, ognuno dei quali condividerà tutti i layers in
@@ -123,7 +123,7 @@ cercare, scaricare o caricare le immagini che ci interessano.
 Guardiamo ora quali immagini sono presenti all'interno della nostra macchina:
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 
 Riceveremo in output un elenco di tutte le immagini che possediamo:
@@ -140,7 +140,7 @@ Possiamo vedere il nome dell'immagine, il tag, l'identificativo univoco, la data
 Se vogliamo cercare una nuova immagine sul registro ufficiale di Docker, possiamo utilizzare il comando:
 
 ```shell
-$ docker search wordpress
+docker search wordpress
 ```
 
 Cercando Wordpress otterremo un sacco di immagini, la cosa più importante che dobbiamo guardare è la colonna OFFICIAL.
@@ -159,7 +159,7 @@ bitnami/wordpress   Bitnami container image for WordPress           274
 Una volta identificato il nome dell'immagine che ci interessa, possiamo scaricarla tramite il comando:
 
 ```shell
-$ docker pull wordpress
+docker pull wordpress
 ```
 
 Dopo un breve periodo di esecuzione, in base alla velocità della connessione, riceveremo un output simile a questo:
@@ -177,7 +177,7 @@ docker.io/library/wordpress:latest
 ```
 
 Che ci indicherà che l'immagine è stata scaricata correttamente. Come abbiamo già visto nei capitoli precedente, qualora
-provassimo ad avviare un container con un immagine non presente sulla nostra macchina, Docker provvederà in automatico a
+provassimo ad avviare un container con un'immagine non presente sulla nostra macchina, Docker provvederà in automatico a
 scaricarla prima di avviarla realmente.
 
 Quando scarichiamo un'immagine possiamo anche specificarne la versione tramite il tag, se non indichiamo nulla, Docker
@@ -198,7 +198,7 @@ utilizzerà di default il tag `latest` che dovrebbe rappresentare l'ultima versi
 
 Come abbiamo appena visto, il tag di default è `latest`, ma cosa significa esattamente e quando dovremmo usarlo?
 
-Se stiamo effettuando dei test, stiamo sperimentando o vogliamo provare l'ultima versione di un immagine allora possiamo
+Se stiamo effettuando dei test, stiamo sperimentando o vogliamo provare l'ultima versione di un'immagine allora possiamo
 spingerci senza remore a utilizzare il tag `latest`.
 
 Tuttavia se stiamo mettendo un servizio in produzione, vogliamo rendere le nostre procedure e script riproducibili e

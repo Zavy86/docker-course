@@ -24,13 +24,13 @@ before we really need to use it.
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 And let's move to the directory:
 
 ```shell
-$ cd docker-course/sources/compose/backups
+cd docker-course/sources/compose/backups
 ```
 
 Let's look at the `compose.yaml` file.
@@ -70,7 +70,7 @@ We'll use two different projects, `demo-production` and `demo-restore`, to keep 
 Let's start with the first one:
 
 ```shell
-$ docker compose -p demo-production up -d
+docker compose -p demo-production up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -84,13 +84,13 @@ As planned, the network, volume, and service container will be created.
 So let's proceed by creating a file inside the volume:
 
 ```shell
-$ docker compose -p demo-production exec app sh -c 'echo "data to preserve" > /data/index.html'
+docker compose -p demo-production exec app sh -c 'echo "data to preserve" > /data/index.html'
 ```
 
 And let's make sure it's served correctly by our web server.
 
 ```shell
-$ docker compose -p demo-production exec app wget -q -O - http://localhost:8080
+docker compose -p demo-production exec app wget -q -O - http://localhost:8080
 ```
 ```terminaloutput
 data to preserve
@@ -103,7 +103,7 @@ real system, we'd need to stop or coordinate all processes that write or read th
 external jobs).
 
 ```shell
-$ docker compose -p demo-production stop app
+docker compose -p demo-production stop app
 ```
 ```terminaloutput
 [+] stop 1/1
@@ -113,7 +113,7 @@ $ docker compose -p demo-production stop app
 Next, we'll start the tool to perform the backup:
 
 ```shell
-$ docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -cf /backup/app-data.tar -C /data .'
+docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -cf /backup/app-data.tar -C /data .'
 ```
 ```terminaloutput
 [+] run 1/1
@@ -125,7 +125,7 @@ If everything went well, in the current directory under `backups`, we'll find a 
 Let's verify that the file was created correctly by checking its contents with the command:
 
 ```shell
-$ docker compose -p demo-production run --rm --no-deps -T tools tar -tf /backup/app-data.tar
+docker compose -p demo-production run --rm --no-deps -T tools tar -tf /backup/app-data.tar
 ```
 ```terminaloutput
 ./
@@ -135,7 +135,7 @@ $ docker compose -p demo-production run --rm --no-deps -T tools tar -tf /backup/
 Finally, we restart the application:
 
 ```shell
-$ docker compose -p demo-production start app
+docker compose -p demo-production start app
 ```
 ```terminaloutput
 [+] start 1/1
@@ -151,7 +151,7 @@ permissions. If needed, we can encrypt them and pick the most appropriate storag
 To test the restore procedure without touching the original volume, we'll then start the new stack:
 
 ```shell
-$ docker compose -p demo-restore create app
+docker compose -p demo-restore create app
 ```
 ```terminaloutput
 [+] create 3/3
@@ -166,7 +166,7 @@ volume will be created so that we can use them for the restore.
 Next, we proceed with restoring the data:
 
 ```shell
-$ docker compose -p demo-restore run --rm --no-deps -T tools sh -ec 'tar -xf /backup/app-data.tar -C /data'
+docker compose -p demo-restore run --rm --no-deps -T tools sh -ec 'tar -xf /backup/app-data.tar -C /data'
 ```
 ```terminaloutput
 [+] run 1/1
@@ -176,7 +176,7 @@ $ docker compose -p demo-restore run --rm --no-deps -T tools sh -ec 'tar -xf /ba
 At this point, we can start the service:
 
 ```shell
-$ docker compose -p demo-restore up -d app
+docker compose -p demo-restore up -d app
 ```
 ```terminaloutput
 [+] up 1/1
@@ -186,7 +186,7 @@ $ docker compose -p demo-restore up -d app
 Verify that the data has been restored:
 
 ```shell
-$ docker compose -p demo-restore exec app cat /data/index.html
+docker compose -p demo-restore exec app cat /data/index.html
 ```
 ```terminaloutput
 data to preserve
@@ -195,7 +195,7 @@ data to preserve
 And let's make sure the HTTP server is capable of serving its content:
 
 ```shell
-$ docker compose -p demo-restore exec app wget -q -O - http://localhost:8080
+docker compose -p demo-restore exec app wget -q -O - http://localhost:8080
 ```
 ```terminaloutput
 data to preserve
@@ -206,7 +206,7 @@ Now that we've made sure the restore test worked, we can proceed with the produc
 We tear down the test stack with:
 
 ```shell
-$ docker compose -p demo-restore down
+docker compose -p demo-restore down
 ```
 ```terminaloutput
 [+] down 2/2
@@ -217,7 +217,7 @@ $ docker compose -p demo-restore down
 And just like before, we start by stopping the application in the production project:
 
 ```shell
-$ docker compose -p demo-production stop app
+docker compose -p demo-production stop app
 ```
 ```terminaloutput
 [+] stop 1/1
@@ -227,7 +227,7 @@ $ docker compose -p demo-production stop app
 Next, we'll start the tool to perform the restore:
 
 ```shell
-$ docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -xf /backup/app-data.tar -C /data'
+docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -xf /backup/app-data.tar -C /data'
 ```
 ```terminaloutput
 [+] run 1/1
@@ -237,7 +237,7 @@ $ docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -xf 
 Restarting the application:
 
 ```shell
-$ docker compose -p demo-production start app
+docker compose -p demo-production start app
 ```
 ```terminaloutput
 [+] start 1/1
@@ -247,7 +247,7 @@ $ docker compose -p demo-production start app
 And let's make sure that the HTTP server is once again capable of serving its content:
 
 ```shell
-$ docker compose -p demo-production exec app wget -q -O - http://localhost:8080
+docker compose -p demo-production exec app wget -q -O - http://localhost:8080
 ```
 ```terminaloutput
 data to preserve
@@ -256,7 +256,7 @@ data to preserve
 To wrap up, we'll also remove the production stack:
 
 ```shell
-$ docker compose -p demo-production down
+docker compose -p demo-production down
 ```
 ```terminaloutput
 [+] down 2/2

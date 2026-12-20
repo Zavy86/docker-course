@@ -85,14 +85,14 @@ If instead you have chosen to use Docker Engine on a Linux server, the easiest w
 command:
 
 ```shell
-$ sudo curl -fsSL get.docker.com | sh
+sudo curl -fsSL get.docker.com | sh
 ```
 
 This will use a very convenient script provided by Docker to install Docker on your system. Afterward, if you do not 
 want to use `sudo` for every Docker command, add your user to the `docker` group with the following command:
 
 ```shell
-$ sudo usermod -aG docker $USER
+sudo usermod -aG docker $USER
 ```
 
 And log in to the terminal again to reload your new permissions.
@@ -102,7 +102,7 @@ And log in to the terminal again to reload your new permissions.
 Whichever of the previous options you have chosen, you should now be able to run the following command:
 
 ```shell
-$ docker version
+docker version
 ```
 
 ```terminaloutput

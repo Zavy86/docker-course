@@ -32,7 +32,7 @@ Let's see how this works in practice.
 Let's start by creating a new working directory and moving into it:
 
 ```shell
-$ mkdir hello && cd $_
+mkdir hello && cd $_
 ```
 
 Let's imagine we want to create an image that allows us to compile and run a simple program written in `C`.
@@ -40,7 +40,7 @@ Let's imagine we want to create an image that allows us to compile and run a sim
 So let's create our source file:
 
 ```shell
-$ nano hello.c
+nano hello.c
 ```
 ```c
 #include <stdio.h>
@@ -58,7 +58,7 @@ and we will do this inside our Dockerfile, so you do not need to install anythin
 Let's now create the Dockerfile:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 ```dockerfile
 FROM alpine
@@ -85,26 +85,26 @@ Finally, with `CMD`, as seen previously, we configure the container to execute t
 Let's now build the image:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 ```terminaloutput
-[+] Building 3.3s (9/9) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 138B                                                                                                                                      0.0s 
- => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)                                           0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => CACHED [1/4] FROM docker.io/library/alpine:latest                                                                                                                     0.0s 
- => [internal] load build context                                                                                                                                         0.0s 
- => => transferring context: 107B                                                                                                                                         0.0s 
- => [2/4] RUN apk add gcc libc-dev                                                                                                                                        2.8s 
- => [3/4] COPY hello.c /                                                                                                                                                  0.0s 
- => [4/4] RUN gcc /hello.c -o /hello                                                                                                                                      0.1s 
- => exporting to image                                                                                                                                                    0.3s 
- => => exporting layers                                                                                                                                                   0.3s
- => => writing image sha256:b491cabe6103759a93b4547183d7eba842b3e996aeb0b333f5179ce159b16fab                                                                              0.0s 
- => => naming to docker.io/library/hello                                                                                                                                  0.0s 
+[+] Building 3.3s (9/9) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 138B                                                                                0.0s
+ => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS s... 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => CACHED [1/4] FROM docker.io/library/alpine:latest                                                               0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 107B                                                                                   0.0s
+ => [2/4] RUN apk add gcc libc-dev                                                                                  2.8s
+ => [3/4] COPY hello.c /                                                                                            0.0s
+ => [4/4] RUN gcc /hello.c -o /hello                                                                                0.1s
+ => exporting to image                                                                                              0.3s
+ => => exporting layers                                                                                             0.3s
+ => => writing image sha256:b491cabe6103759a93b4547183d7eba842b3e996aeb0b333f5179ce159b16fab                        0.0s
+ => => naming to docker.io/library/hello                                                                            0.0s
  1 warning found (use docker --debug to expand):
  - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)                                                       
 ```
@@ -115,7 +115,7 @@ that the file copy and the compilation of our program were successful.
 Let's now check if it works:
 
 ```shell
-$ docker run hello
+docker run hello
 ```
 ```terminaloutput
 Hello World
@@ -128,26 +128,26 @@ Now, let's see how the builder cache works when dealing with external files.
 If we try to run the same build again without changing anything:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 ```terminaloutput
-[+] Building 0.0s (9/9) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 127B                                                                                                                                      0.0s 
- => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)                                           0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/4] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => [internal] load build context                                                                                                                                         0.0s 
- => => transferring context: 28B                                                                                                                                          0.0s 
- => CACHED [2/4] RUN apk add gcc libc-dev                                                                                                                                 0.0s 
- => CACHED [3/4] COPY hello.c /                                                                                                                                           0.0s 
- => CACHED [4/4] RUN gcc /hello.c -o /hello                                                                                                                               0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:0917280deb4532e7960fbc4e59f0f8c7eb8c2b1a6fbb5693d03ac80b2424b92b                                                                              0.0s 
- => => naming to docker.io/library/hello                                                                                                                                  0.0s 
+[+] Building 0.0s (9/9) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 127B                                                                                0.0s
+ => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS s... 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/4] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 28B                                                                                    0.0s
+ => CACHED [2/4] RUN apk add gcc libc-dev                                                                           0.0s
+ => CACHED [3/4] COPY hello.c /                                                                                     0.0s
+ => CACHED [4/4] RUN gcc /hello.c -o /hello                                                                         0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:0917280deb4532e7960fbc4e59f0f8c7eb8c2b1a6fbb5693d03ac80b2424b92b                        0.0s
+ => => naming to docker.io/library/hello                                                                            0.0s
  1 warning found (use docker --debug to expand):
  - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)
 ```
@@ -157,7 +157,7 @@ You will see that all operations have been executed using the cache.
 If, on the other hand, we make a small change to our source file:
 
 ```shell
-$ nano hello.c
+nano hello.c
 ```
 ```c
 [...]
@@ -168,26 +168,26 @@ $ nano hello.c
 And let's build again:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 ```terminaloutput
-[+] Building 0.2s (9/9) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 127B                                                                                                                                      0.0s 
- => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)                                           0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/4] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => [internal] load build context                                                                                                                                         0.0s 
- => => transferring context: 106B                                                                                                                                         0.0s 
- => CACHED [2/4] RUN apk add gcc libc-dev                                                                                                                                 0.0s 
- => [3/4] COPY hello.c /                                                                                                                                                  0.0s 
- => [4/4] RUN gcc /hello.c -o /hello                                                                                                                                      0.2s 
- => exporting to image                                                                                                                                                    0.0s
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:0d0307813688cf3cd2c91522a80bb3dd109aab183833be1430646f81f9ac9c05                                                                              0.0s 
- => => naming to docker.io/library/hello                                                                                                                                  0.0s 
+[+] Building 0.2s (9/9) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 127B                                                                                0.0s
+ => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS s... 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/4] FROM docker.io/library/alpine:latest                                                                      0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 106B                                                                                   0.0s
+ => CACHED [2/4] RUN apk add gcc libc-dev                                                                           0.0s
+ => [3/4] COPY hello.c /                                                                                            0.0s
+ => [4/4] RUN gcc /hello.c -o /hello                                                                                0.2s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:0d0307813688cf3cd2c91522a80bb3dd109aab183833be1430646f81f9ac9c05                        0.0s
+ => => naming to docker.io/library/hello                                                                            0.0s
  1 warning found (use docker --debug to expand):
  - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)                                                       
 ```
@@ -200,7 +200,7 @@ the compilation step.
 If we run the container again:
 
 ```shell
-$ docker run hello
+docker run hello
 ```
 ```terminaloutput
 Hello World!
@@ -212,9 +212,9 @@ Just to conclude, the `COPY` command allows us to copy both individual files and
 copy is performed recursively. For example, if we create a directory containing a test file:
 
 ```shell
-$ mkdir test
-$ echo "test" > test/file.txt
-$ echo "hello" > readme.txt
+mkdir test
+echo "test" > test/file.txt
+echo "hello" > readme.txt
 ```
 
 And let's modify the Dockerfile as follows:
@@ -228,13 +228,13 @@ COPY . /
 We will copy all files, directories, and subdirectories present within the build context.
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 
 As we can verify inside the container:
 
 ```shell
-$ docker run -ti hello sh
+docker run -ti hello sh
 # ls -l
 ```
 ```terminaloutput
@@ -245,20 +245,20 @@ bin         etc         hello.c     lib         mnt         proc        run     
 If we also add a `.dockerignore` file containing the name of the `readme.txt` file:
 
 ```shell
-$ echo "readme.txt" > .dockerignore
+echo "readme.txt" > .dockerignore
 ```
 
 And let's run the build again:
 
 ```shell
-$ docker build -t hello .
+docker build -t hello .
 ```
 
 We will copy all files, directories, and subdirectories present within the build context except for those specified in 
 the `.dockerignore` file, as we can easily verify inside the container:
 
 ```shell
-$ docker run -ti hello sh
+docker run -ti hello sh
 # ls -l
 ```
 ```terminaloutput

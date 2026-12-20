@@ -156,19 +156,19 @@ Let's try our example.
 First, let's check that Docker Compose is available.
 
 ```shell
-$ docker compose version
+docker compose version
 ```
 
 If we haven't already done so, let's clone the course repository.
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Let's move into the example directory.
 
 ```shell
-$ cd docker-course/sources/compose/syntax
+cd docker-course/sources/compose/syntax
 ```
 
 Let's look at the `compose.yaml` file.
@@ -184,7 +184,7 @@ services:
 With Docker running, we can check the configuration from this directory.
 
 ```shell
-$ docker compose config -q
+docker compose config -q
 ```
 
 The `-q` option stands for _quiet_. If there are no errors, the command prints nothing.
@@ -194,7 +194,7 @@ This checks the configuration syntax. We'll still need to run the application to
 Let's start the service in the background.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -210,7 +210,7 @@ If we open [http://localhost:8080](http://localhost:8080) in a browser, we'll se
 We can check the status of the project's services with the following command.
 
 ```shell
-$ docker compose ps
+docker compose ps
 ```
 ```terminaloutput
 NAME            IMAGE   COMMAND                  SERVICE   CREATED          STATUS          PORTS
@@ -222,7 +222,7 @@ The output shows the `web` service, its image, the container's status and the pu
 If we'd like to see the individual containers that Docker Engine manages, we can use this command.
 
 ```shell
-$ docker ps
+docker ps
 ```
 ```terminaloutput
 CONTAINER ID   IMAGE   COMMAND                  CREATED          STATUS          PORTS                  NAMES
@@ -235,7 +235,7 @@ If we run `up` again from the same directory without changing anything, Compose 
 don't get another web server each time we run the command.
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -245,7 +245,7 @@ $ docker compose up -d
 When we're done, we can stop and remove the example.
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 
 In this case Compose removes the container and the project network. Our `compose.yaml` stays where it is and the image

@@ -1,4 +1,4 @@
-# Managing secrets
+# Gestione dei secrets
 
 > __managing sensitive data with secrets__
 >
@@ -26,19 +26,19 @@ può leggere il contenuto del file quando le serve la credenziale per autenticar
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/secrets
+cd docker-course/sources/compose/secrets
 ```
 
 E creiamo manualmente il file:
 
 ```shell
-$ nano token.secret
+nano token.secret
 ```
 ```text
 sample-secret-token
@@ -48,8 +48,8 @@ Come possiamo vedere in questa directory sono già presenti i files di _ignore_,
 files con estensione `.secret`.
 
 ```shell
-$ cat .dockerignore
-$ cat .gitignore
+cat .dockerignore
+cat .gitignore
 ```
 ```terminaloutput
 *.secret
@@ -94,7 +94,7 @@ nel terminale e termina con codice `1`.
 Proviamo quindi a eseguire il container con il comando:
 
 ```shell
-$ docker compose run --rm demo
+docker compose run --rm demo
 ```
 ```terminaloutput
 Container compose-secrets-demo-run-cbd4914c62ff Creating 
@@ -177,7 +177,7 @@ poi riavvieremo i servizi che lo utilizzano. Verifichiamo poi che il tutto funzi
 
 Per i servizi persistenti che leggono il secret all'avvio, una possibile applicazione della modifica è quella di usare
 l'opzione `--force-recreate` seguita da nome del singolo servizio che vogliamo rilanciare. Attenzione che se il servizio
-non è replicato incorreremo in una interruzione, quindi pianifichiamo questi aggiornamenti avvisando gli utenti.
+non è replicato incorreremo in un'interruzione, quindi pianifichiamo questi aggiornamenti avvisando gli utenti.
 
 Poi in alcuni casi, ad esempio per il PostgreSQL visto precedentemente, cambiare il file della password non modifica la
 password di un database già inizializzato. In quel caso servirebbe anche l'operazione prevista dal database oltre che
@@ -201,7 +201,7 @@ condivisi.
 Al termine della prova come sempre lanciamo un:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 1/1

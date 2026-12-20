@@ -191,19 +191,19 @@ and source code. This effectively reduces the attack surface by mitigating poten
 To see how the multi-stage build works in practice, let's create a new working directory:
 
 ```shell
-$ mkdir hello-multi-stage && cd $_
+mkdir hello-multi-stage && cd $_
 ```
 
 Let's copy the source file we created earlier:
 
 ```shell
-$ cp ../hello/hello.c ./
+cp ../hello/hello.c ./
 ```
 
 And now let's create our multi-stage Dockerfile:
 
 ```shell
-$ nano Dockerfile
+nano Dockerfile
 ```
 
 As we saw in previous chapters, the first instruction in a Dockerfile must always be `FROM`. In this case, 
@@ -242,27 +242,27 @@ image containing only the Alpine base image), and once the process is complete, 
 still available for cache usage). The result will be only the second, super lightweight image.
 
 ```shell
-$ docker build -t hello-multi-stage .
+docker build -t hello-multi-stage .
 ```
 ```terminaloutput
-[+] Building 0.2s (10/10) FINISHED                                                                                                                                docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 184B                                                                                                                                      0.0s 
- => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 8)                                           0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [internal] load build context                                                                                                                                         0.0s 
- => => transferring context: 106B                                                                                                                                         0.0s 
- => CACHED [compiler 1/4] FROM docker.io/library/alpine:latest                                                                                                            0.0s 
- => CACHED [compiler 2/4] RUN apk add gcc libc-dev                                                                                                                        0.0s 
- => CACHED [compiler 3/4] COPY hello.c /                                                                                                                                  0.0s 
- => CACHED [compiler 4/4] RUN gcc /hello.c -o /hello                                                                                                                      0.0s 
- => [stage-1 2/2] COPY --from=compiler /hello /                                                                                                                           0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:5311a310b00979ff846df48ce5d6b25ed4ac8483c86e610b15f6987cbac04706                                                                              0.0s 
- => => naming to docker.io/library/hello-multi-stage                                                                                                                      0.0s 
+[+] Building 0.2s (10/10) FINISHED                                                                          docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 184B                                                                                0.0s
+ => WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS s... 0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 106B                                                                                   0.0s
+ => CACHED [compiler 1/4] FROM docker.io/library/alpine:latest                                                      0.0s
+ => CACHED [compiler 2/4] RUN apk add gcc libc-dev                                                                  0.0s
+ => CACHED [compiler 3/4] COPY hello.c /                                                                            0.0s
+ => CACHED [compiler 4/4] RUN gcc /hello.c -o /hello                                                                0.0s
+ => [stage-1 2/2] COPY --from=compiler /hello /                                                                     0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:5311a310b00979ff846df48ce5d6b25ed4ac8483c86e610b15f6987cbac04706                        0.0s
+ => => naming to docker.io/library/hello-multi-stage                                                                0.0s
  1 warning found (use docker --debug to expand):
  - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 8)
 ```
@@ -270,7 +270,7 @@ $ docker build -t hello-multi-stage .
 In fact, if we try running the following command:
 
 ```shell
-$ docker image ls
+docker image ls
 ```
 
 You will see that the two images have significantly different sizes:
@@ -284,7 +284,7 @@ hello                latest    0d0307813688   1 days ago      174MB
 And if we try to run our container, we will see that everything continues to work as expected:
 
 ```shell
-$ docker run hello-multi-stage
+docker run hello-multi-stage
 ```
 ```terminaloutput
 Hello World!
@@ -294,32 +294,32 @@ For completeness, it is worth mentioning that you can use stage aliases to allow
 specific stage. For example, we might want to create:
 
 ```shell
-$ docker build --target compiler -t hello-compiler .
+docker build --target compiler -t hello-compiler .
 ```
 ```terminaloutput
-[+] Building 0.0s (9/9) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 184B                                                                                                                                      0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [compiler 1/4] FROM docker.io/library/alpine:latest                                                                                                                   0.0s 
- => [internal] load build context                                                                                                                                         0.0s 
- => => transferring context: 28B                                                                                                                                          0.0s 
- => CACHED [compiler 2/4] RUN apk add gcc libc-dev                                                                                                                        0.0s 
- => CACHED [compiler 3/4] COPY hello.c /                                                                                                                                  0.0s 
- => CACHED [compiler 4/4] RUN gcc /hello.c -o /hello                                                                                                                      0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:a793d46ba2fbbb750cc3c3a57c5c2e5c6f35d73b532c7550394e8622f4835239                                                                              0.0s 
- => => naming to docker.io/library/hello-compiler                                                                                                                         0.0s
+[+] Building 0.0s (9/9) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 184B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [compiler 1/4] FROM docker.io/library/alpine:latest                                                             0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 28B                                                                                    0.0s
+ => CACHED [compiler 2/4] RUN apk add gcc libc-dev                                                                  0.0s
+ => CACHED [compiler 3/4] COPY hello.c /                                                                            0.0s
+ => CACHED [compiler 4/4] RUN gcc /hello.c -o /hello                                                                0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:a793d46ba2fbbb750cc3c3a57c5c2e5c6f35d73b532c7550394e8622f4835239                        0.0s
+ => => naming to docker.io/library/hello-compiler                                                                   0.0s
 ```
 
 In this case, the generated image will be the one used for compiling the program, which we can then access to perform 
 debugging or testing if needed:
 
 ```shell
-$ docker run -ti hello-compiler sh
+docker run -ti hello-compiler sh
 ```
 ```shell
 # ls -l

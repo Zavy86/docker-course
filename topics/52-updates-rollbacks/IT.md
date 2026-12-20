@@ -1,4 +1,4 @@
-# Updates and rollbacks
+# Aggiornamenti e rollback
 
 > __prepare before replacing a service__
 >
@@ -29,19 +29,19 @@ nel nuovo formato.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/updates
+cd docker-course/sources/compose/updates
 ```
 
 E vediamo quali file contiene:
 
 ```shell
-$ ls
+ls
 ```
 ```terminaloutput
 compose.yaml
@@ -55,7 +55,7 @@ Nel file HTML troviamo:
 <h1>version one</h1>
 ```
 
-Un semplice header che ci permetterà di riconoscre quale versione sarà in esecuzione.
+Un semplice header che ci permetterà di riconoscere quale versione sarà in esecuzione.
 
 Un Dockerfile contente:
 
@@ -65,7 +65,7 @@ COPY index.html /www/index.html
 CMD [ "httpd", "-f", "-p", "8080", "-h", "/www" ]
 ```
 
-Un'immagine personalizzata che viene costruira a partire dall'immagine base di `busybox`, prosegue con la copia del file
+Un'immagine personalizzata che viene costruita a partire dall'immagine base di `busybox`, prosegue con la copia del file
 `index.html` e conclude con il comando `CMD` che avvia il server HTTP.
 
 Come sappiamo con `COPY` la pagina viene inclusa direttamente nell'immagine e rimane quindi legata alla versione che
@@ -94,7 +94,7 @@ suo effettivo funzionamento.
 Procediamo quindi con la costruzione dell'immagine:
 
 ```shell
-$ docker build -t compose-update-demo:v1 .
+docker build -t compose-update-demo:v1 .
 ```
 ```terminaloutput
 [+] Building 0.1s (7/7) FINISHED                                                                    docker:desktop-linux
@@ -121,7 +121,7 @@ $ docker build -t compose-update-demo:v1 .
 E l'avvio del servizio:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 2/2
@@ -132,7 +132,7 @@ $ docker compose up -d
 Una volta completato l'avvio, inviamo una richiesta HTTP per controllare la pagina:
 
 ```shell
-$ curl --fail http://localhost:8080
+curl --fail http://localhost:8080
 ```
 ```terminaloutput
 <h1>version one</h1>
@@ -143,7 +143,7 @@ E come ci aspettavamo otterremo la versione uno.
 Recuperiamo poi anche l'ID dell'immagine effettivamente utilizzata dal servizio con il comando:
 
 ```shell
-$ docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
+docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
 ```
 ```terminaloutput
 compose-update-demo:v1 sha256:d1cf35333ec49f8da3f0449d9a36c831e1e51935dd2f51191373e632a7533914
@@ -171,7 +171,7 @@ Modifichiamo quindi la pagina sostituendo il testo con `version two` e aggiornia
 Procediamo quindi con la build dell'immagine con il tag `v2`:
 
 ```shell
-$ docker build -t compose-update-demo:v2 .
+docker build -t compose-update-demo:v2 .
 ```
 ```terminaloutput
 [+] Building 0.1s (7/7) FINISHED                                                                    docker:desktop-linux
@@ -204,7 +204,7 @@ a leggere ancora `version one`.
 Procediamo quindi chiedendo a Compose di applicare la modifica al servizio:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -216,7 +216,7 @@ Al termine dell'aggiornamento, torniamo sul browser e verifichiamo l'esito della
 Verifichiamo poi anche l'ID dell'immagine:
 
 ```shell
-$ docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
+docker inspect $(docker compose ps -q web) --format '{{.Config.Image}} {{.Image}}' 
 ```
 ```terminaloutput
 compose-update-demo:v2 sha256:6cf673c6d986892e59a65a850496aa16ac4094a9bdd91579c6332d5048fff1b6
@@ -233,7 +233,7 @@ Senza dover infatti modificare il file HTMl, possiamo semplicemente dire a Docke
 versione dell'immagine. Se riavviamo lo stack:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -242,7 +242,7 @@ $ docker compose up -d
 
 Vedremo nuovamente nel browse la versione precedente con la scritta `version one`.
 
-Questo ovviamente è stato possibile perche sul nostro host era ancora presente l'immagine precedente, se non utilizziamo
+Questo ovviamente è stato possibile perché sul nostro host era ancora presente l'immagine precedente, se non utilizziamo
 un registro, dobbiamo fare molta attenzione a effettuare periodicamente anche i backup delle immagini. Non diamo per
 scontato che saremo sempre in grado di ricostruirle. Ad esempio l'immagine di partenza, in futuro, potrebbe non essere 
 più disponibile se utilizziamo delle immagini particolari.
@@ -252,7 +252,7 @@ digest dell'immagine nel file compose.yaml, se proviamo infatti a inserire l'ID 
 della prima versione, vedremo che tutto continua a funzionare correttamente:
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 1/1
@@ -262,7 +262,7 @@ $ docker compose up -d
 Terminati i controlli sul browser, come sempre chiudiamo con un:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 2/2

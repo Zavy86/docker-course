@@ -1,4 +1,4 @@
-# Our training environment
+# L'ambiente di formazione
 
 ![cover](https://img.youtube.com/vi/WPAiDstbm-A/mqdefault.jpg)  
 [https://youtu.be/WPAiDstbm-A](https://youtu.be/WPAiDstbm-A)
@@ -85,7 +85,7 @@ Se invece avete scelto di utilizzare il Docker Engine in ambiente Linux Server, 
 utilizzare il comando:
 
 ```shell
-$ sudo curl -fsSL get.docker.com | sh
+sudo curl -fsSL get.docker.com | sh
 ```
 
 Che sfrutterà un comodissimo script messo a disposizione da Docker per installare Docker sul vostro sistema.
@@ -93,7 +93,7 @@ Dopodiché se non volete dover utilizzare `sudo` ad ogni comando Docker, aggiung
 con il comando:
 
 ```shell
-$ sudo usermod -aG docker $USER
+sudo usermod -aG docker $USER
 ```
 
 Ed effettuate nuovamente l'accesso al terminale così da ricaricare i nuovi permessi.
@@ -103,7 +103,7 @@ Ed effettuate nuovamente l'accesso al terminale così da ricaricare i nuovi perm
 Qualunque delle precedenti opzioni abbiate scelto di utilizzare dovreste essere in grado ora di eseguire il comando:
 
 ```shell
-$ docker version
+docker version
 ```
 
 ```terminaloutput

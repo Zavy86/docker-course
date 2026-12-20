@@ -1,4 +1,4 @@
-# Run containers in background
+# Eseguire container in background
 
 ![cover](https://img.youtube.com/vi/KKUrNIsESJQ/mqdefault.jpg)  
 [https://youtu.be/KKUrNIsESJQ](https://youtu.be/KKUrNIsESJQ)
@@ -25,7 +25,7 @@ containers arrestati.
 Iniziamo quindi con l'esecuzione di un piccolo [container](../../sources/clock) in modalità non interattiva.
 
 ```shell
-$ docker run zavy86/clock
+docker run zavy86/clock
 ```
 
 Una volta avviato inizierà a stampare semplicemente la data e l'ora correnti ogni secondo.
@@ -45,8 +45,8 @@ L'unica cosa che possiamo fare è premere `^C` per arrestarlo.
 Non avendo mai utilizzato questa immagine prima d'ora, come già visto precedentemente con l'immagine Alpine, il sistema
 l'ha scaricata in automatico dal registro Docker Hub.
 
-Torneremo più avanti sul concetto di immagini e registri per il momento limitiamoci a considerare che si tratta di un
-immagine personalizzata creata dall'utente `Zavy86`.
+Torneremo più avanti sul concetto di immagini e registri per il momento limitiamoci a considerare che si tratta di
+un'immagine personalizzata creata dall'utente `Zavy86`.
 
 ***
 
@@ -83,7 +83,7 @@ Per lanciare un container in background dobbiamo aggiungere l'opzione `-d`, che 
 `docker run`:
 
 ```shell
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 
 E questa volta, otterremo in output solamente l'ID del container appena avviato:
@@ -103,7 +103,7 @@ Nei sistemi unix esiste il comando `ps` che ci permette di vedere i processi in 
 a disposizione il comando:
 
 ```shell
-$ docker ps
+docker ps
 ```
 
 Tramite il quale potremo vedere alcune informazioni utili sui container in esecuzione.
@@ -122,8 +122,8 @@ nei prossimi capitoli.
 Avviamo ora altri due containers in background:
 
 ```shell
-$ docker run -d zavy86/clock
-$ docker run -d zavy86/clock
+docker run -d zavy86/clock
+docker run -d zavy86/clock
 ```
 
 E otterremo in output altri due diversi ID:
@@ -136,7 +136,7 @@ a658e9ee5d97afd72bdc52653f118f0881bf481f13aa4f2f35b616ff9ea20a8e
 Lanciamo nuovamente il comando:
 
 ```shell
-$ docker ps
+docker ps
 ```
 
 E potremo vedere che sono presenti tre containers in esecuzione:
@@ -153,7 +153,7 @@ esecuzione. E in questi casi l'output del comando `docker ps` potrebbe risultare
 è qui che entra in gioco l'opzione `-l` che ci permette di visualizzare solamente l'ultimo container avviato.
 
 ```shell
-$ docker ps -l
+docker ps -l
 ```
 
 Come possiamo vedere ora il comando ne restituisce soltanto uno:
@@ -166,7 +166,7 @@ CONTAINER ID   IMAGE          [...]   CREATED              STATUS              [
 Un'altra opzione interessante è `-q` che sta per Quick:
 
 ```shell
-$ docker ps -q
+docker ps -q
 ``` 
 
 Che ci permette di visualizzare solamente gli ID dei container in esecuzione:
@@ -180,7 +180,7 @@ a658e9ee5d97
 Ovviamente queste opzioni possono essere combinate fra loro:
 
 ```shell
-$ docker ps -lq
+docker ps -lq
 ``` 
 
 Usandole infatti entrambe otterremo in risposta l'ID dello ultimo container che abbiamo avviato:
@@ -199,7 +199,7 @@ Tornando invece all'output dei containers, come vi dicevo Docker sta collezionan
 salvando in un log. Per visualizzarli potremo usare il comando:
 
 ```shell
-$ docker logs 58f
+docker logs 58f
 ``` 
 
 Come vi avevo già accennato, possiamo inserire anche solo una parte dell'ID del container purché sia univoca. E come 
@@ -216,7 +216,7 @@ Questo comando ci mostra tutti i log catturati dal container, e spesso possono e
 possiamo sfruttare il parametro `--tail` che ci permette di visualizzare solamente un numero prefissato di righe:
 
 ```shell
-$ docker logs --tail 1 58f
+docker logs --tail 1 58f
 ``` 
 
 In questo modo otterremo soltanto una riga del log partendo dal fondo:
@@ -230,7 +230,7 @@ Un'altra cosa utile potrebbe essere quella di mettersi in ascolto dei log in tem
 dovremo usare l'opzione `--follow`:
 
 ```shell
-$ docker logs --tail 1 --follow 58f
+docker logs --tail 1 --follow 58f
 ``` 
 
 Come potrete notare, questo comando non restituisce alcun output fino a quando non si verifica un cambiamento nel log,
@@ -268,7 +268,7 @@ esecuzione invierà il segnale `SIGKILL` e ne forzerà l'arresto immediato.
 Procediamo quindi con il comando:
 
 ```shell
-$ docker stop 58f
+docker stop 58f
 ```
 
 Vedremo che non succederà nulla, in quanto il container contiene un semplice shell script che non è stato progettato 
@@ -278,7 +278,7 @@ sporco lavoro.
 Per i prossimi due andiamo giù pesante direttamente con il comando:
 
 ```shell
-$ docker kill a65 66e
+docker kill a65 66e
 ```
 
 E come possiamo notare, verranno entrambi stoppati immediatamente.
@@ -286,7 +286,7 @@ E come possiamo notare, verranno entrambi stoppati immediatamente.
 Se lanciamo infatti nuovamente il comando:
 
 ```shell
-$ docker ps
+docker ps
 ```
 
 Non vedremo più nulla in esecuzione.
@@ -300,7 +300,7 @@ CONTAINER ID   IMAGE   [...]   CREATED   STATUS   [...]
 Se volessimo infine vedere che fine hanno fatto i container che abbiamo arrestato dovremo usare il comando:
 
 ```shell
-$ docker ps -a
+docker ps -a
 ```
 
 Che sta per all, e ci restituisce per l'appunto tutti i container, anche quelli arrestati:

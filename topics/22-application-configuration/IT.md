@@ -1,4 +1,4 @@
-# Application configuration
+# Configurazione delle applicazioni
 
 ![cover](https://img.youtube.com/vi/4gUm1eZL6xo/mqdefault.jpg)  
 [https://youtu.be/4gUm1eZL6xo](https://youtu.be/4gUm1eZL6xo)
@@ -60,7 +60,7 @@ Sono molto utili per i parametri opzionali, che possono essere omessi senza prob
 
 Sono adatte a configurazioni con molti parametri, proprio perché possiamo specificare solo quelli che vogliamo.
 
-Sono convenienti quando dobbiamo instanziare vari servizi dello stesso tipo molte volte con parametri diversi.
+Sono convenienti quando dobbiamo istanziare vari servizi dello stesso tipo molte volte con parametri diversi.
 
 È comodissima la possibilità di andare a vedere i valori di default all'interno dell'immagine.
 

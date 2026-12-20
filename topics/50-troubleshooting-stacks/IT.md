@@ -1,4 +1,4 @@
-# Troubleshooting stacks
+# Diagnosi degli stack Compose
 
 > __collect evidence before changing things__
 >
@@ -22,7 +22,7 @@ stato dei servizi, potremmo leggere i log e confrontare ciò che osserviamo con 
 informazioni ci aiutano a formulare un'ipotesi e a scegliere una modifica mirata.
 
 Ogni modifica che ci viene in mente di provare dovrà essere applicata una alla volta, ripetendo la verifica ogni volta,
-cosi da capire se la correzione ha avuto l'effetto previsto o meno.
+così da capire se la correzione ha avuto l'effetto previsto o meno.
 
 In questo capitolo vedremo quindi come indagarne la causa di un problema. 
 
@@ -31,19 +31,19 @@ In questo capitolo vedremo quindi come indagarne la causa di un problema.
 Qualora ancora non l'avessimo fatto cloniamo il repository di questo corso:
 
 ```shell
-$ git clone https://github.com/Zavy86/docker-course.git
+git clone https://github.com/Zavy86/docker-course.git
 ```
 
 Spostiamoci nella directory:
 
 ```shell
-$ cd docker-course/sources/compose/troubleshooting
+cd docker-course/sources/compose/troubleshooting
 ```
 
 E verifichiamo la configurazione dello stack:
 
 ```shell
-$ docker compose config
+docker compose config
 ```
 ```terminaloutput
 name: troubleshooting
@@ -80,7 +80,7 @@ networks:
 Avviamo lo stack qualora non lo sia ancora (in un contesto di analisi in produzione ovviamente lo sarà già):
 
 ```shell
-$ docker compose up -d
+docker compose up -d
 ```
 ```terminaloutput
 [+] up 3/3
@@ -92,7 +92,7 @@ $ docker compose up -d
 E scopriamo i dettagli dello stack con:
 
 ```shell
-$ docker compose ls
+docker compose ls
 ```
 ```terminaloutput
 NAME                STATUS              CONFIG FILES
@@ -102,7 +102,7 @@ troubleshooting     running(2)          /Users/Zavy/Repositories/docker/sources/
 E il dettaglio dei container con:
 
 ```shell
-$ docker compose ps -a
+docker compose ps -a
 ```
 ```terminaloutput
 NAME                       IMAGE     COMMAND                  SERVICE   CREATED              STATUS
@@ -117,7 +117,7 @@ di diagnosticare un modello diverso da quello distribuito.
 Andiamo quindi a visualizzare i logs del client per capire meglio cosa sta succedendo:
 
 ```shell
-$ docker compose logs --tail 9 --timestamps client
+docker compose logs --tail 9 --timestamps client
 ```
 ```terminaloutput
 client-1  | 2026-11-14T09:24:36.956208800Z wget: can't connect to remote host (172.19.0.2): Connection refused
@@ -138,7 +138,7 @@ le richieste falliscono lo stesso.
 Non avendo ancora evidenza di un problema legato a Docker, proviamo a simulare il comportamento del client:
 
 ```shell
-$ docker compose exec client nslookup web
+docker compose exec client nslookup web
 ```
 ```terminaloutput
 Server:         127.0.0.11
@@ -151,7 +151,7 @@ Address: 172.19.0.2
 Come possiamo vedere la risoluzione dell'hostname funziona correttamente, proviamo quindi a scaricare la pagina:
 
 ```shell
-$ docker compose exec client wget -T 2 -O - http://web:8080
+docker compose exec client wget -T 2 -O - http://web:8080
 ```
 ```terminaloutput
 Connecting to web:8080 (172.19.0.2:8080)
@@ -166,14 +166,14 @@ Anche in questo secondo comando otteniamo il risultato atteso, cosa sta succeden
 Torniamo a verificare il file `compose.yaml`:
 
 ```shell
-$ nano compose.yaml
+nano compose.yaml
 ```
 
 Se guardiamo attentamente, il server espone correttamente il servizio sulla porta `8080`, tuttavia il nostro client sta
 provando a collegarsi alla porta `8081`. Andiamo quindi a correggere il comando del client e ricreiamo lo stack:
 
 ```shell
-$ docker compose up -d client
+docker compose up -d client
 ```
 ```terminaloutput
 [+] up 1/1
@@ -183,7 +183,7 @@ $ docker compose up -d client
 Controlliamo poi di nuovo i log:
 
 ```shell
-$ docker compose logs --tail 9 --timestamps client
+docker compose logs --tail 9 --timestamps client
 ```
 ```terminaloutput
 client-1  | 2026-11-14T09:37:25.304351044Z Service available
@@ -202,7 +202,7 @@ E come possiamo notare ora tutto è tornato a funzionare correttamente.
 Distruggiamo poi lo stack con il solito:
 
 ```shell
-$ docker compose down
+docker compose down
 ```
 ```terminaloutput
 [+] down 3/3

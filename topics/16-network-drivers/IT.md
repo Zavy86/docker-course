@@ -1,4 +1,4 @@
-# Container network drivers
+# Driver di rete per container
 
 ![cover](https://img.youtube.com/vi/cG5wrwYClLk/mqdefault.jpg)  
 [https://youtu.be/cG5wrwYClLk](https://youtu.be/cG5wrwYClLk)
@@ -32,9 +32,9 @@ Ogni container può poi ovviamente avere le sue personali regole di routing, fir
 ---
 
 Se scegliamo di utilizzare il driver di rete `null`, al container non verrà assegnata nessuna interfaccia di rete
-virtuale, disporra solamente dell'interfaccia di loopback.
+virtuale, disporrà solamente dell'interfaccia di loopback.
 
-Il container non potra né inviare né ricevere traffico di rete.
+Il container non potrà né inviare né ricevere traffico di rete.
 
 È spesso utilizzata in contesti di test o per isolare dei container dall'ambiente host.
 
@@ -64,7 +64,7 @@ Per gestire le reti in Docker, come per le immagini, possiamo utilizzare il grup
 ad esempio con il comando:
 
 ```shell
-$ docker network ls
+docker network ls
 ```
 
 Potremo vedere l'elenco delle reti attualmente disponibili:
@@ -101,13 +101,13 @@ container al posto del suo indirizzo IP. Il nome assegnato al container è sempr
 Creiamo ora una nuova rete personalizzata chiamata `tutorial`:
 
 ```shell
-$ docker network create tutorial
+docker network create tutorial
 ```
 
 E come possiamo vedere di default verrà utilizzato il driver `bridge`:
 
 ```shell
-$ docker network ls
+docker network ls
 ```
 ```terminaloutput
 NETWORK ID     NAME       DRIVER    SCOPE
@@ -120,13 +120,13 @@ ed6460e832d4   host       host      local
 Lanciamo quindi un container e assegniamogli questa nuova rete:
 
 ```shell
-$ docker run -d --name webserver --net tutorial nginx
+docker run -d --name webserver --net tutorial nginx
 ```
 
 Ora lanciamo un nuovo container sulla medesima rete:
 
 ```shell
-$ docker run -ti --net tutorial busybox
+docker run -ti --net tutorial busybox
 ```
 
 E proviamo a effettuare un ping al container di Nginx:

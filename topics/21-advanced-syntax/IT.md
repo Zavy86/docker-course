@@ -1,4 +1,4 @@
-# Advanced dockerfile syntax
+# Sintassi avanzata dei Dockerfile
 
 ![cover](https://img.youtube.com/vi/YNBR2B0wpyo/mqdefault.jpg)  
 [https://youtu.be/YNBR2B0wpyo](https://youtu.be/YNBR2B0wpyo)
@@ -83,7 +83,7 @@ RUN [ "apt-get", "update" ]
 ```
 
 Come dicevamo precedentemente ogni istruzione genera un nuovo layer all'interno della nostra immagine, per cui qualora
-dovessimo eseguire più comandi è buona norma concatenarli in un unica istruzione:
+dovessimo eseguire più comandi è buona norma concatenarli in un'unica istruzione:
 
 ```dockerfile
 RUN apt-get update  && apt-get install -y nginx && apt-get clean
@@ -311,7 +311,7 @@ variarla in fase di avvio del container potremo sovrascriverla con l'opzione `-e
 ambiente e il suo nuovo valore:
 
 ```shell
-$ docker run -e NGINX_PORT=8080 webserver
+docker run -e NGINX_PORT=8080 webserver
 ```
 
 ***
