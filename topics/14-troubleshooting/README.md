@@ -43,7 +43,7 @@ However, sometimes it may be necessary to go beyond the standard practices...
 
 Let's set aside events and volumes for a moment and take a look at process information.
 
-If you are running Docker on Linux (refer to the [second chapter](../02-training-environment/IT.md) for more 
+If you are running Docker on Linux (refer to the [second chapter](../02-training-environment/README.md) for more
 information), Docker processes are tightly integrated with the operating system and can be viewed using the standard
 Linux `ps` command.
 

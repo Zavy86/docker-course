@@ -68,7 +68,7 @@ To avoid this problem, we can set a maximum size for log files and the number of
 are exceeded, the oldest logs will be deleted.
 
 These settings can be managed through the `daemon.json` configuration file, as we will see in a later chapter dedicated
-to [Docker settings](../26-common-settings/IT.md), or per individual container.
+to [Docker settings](../26-common-settings/README.md), or per individual container.
 
 By using the `--log-opt` option, we can set variables such as:
 

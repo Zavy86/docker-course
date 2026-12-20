@@ -148,7 +148,7 @@ Name:    web
 Address: 172.19.0.2
 ```
 
-How can we see if hostname resolution is working correctly, so let's try to download the page:
+As we can see, hostname resolution is working correctly, so let's try to download the page:
 
 ```shell
 docker compose exec client wget -T 2 -O - http://web:8080

@@ -44,8 +44,8 @@ nano token.secret
 sample-secret-token
 ```
 
-How can we see in this directory that we already have the _ignore_ files, which are used to ignore any files with a
-`.secret` extension?
+As we can see, this directory already contains the _ignore_ files, which are used to ignore any files with a `.secret`
+extension.
 
 ```shell
 cat .dockerignore

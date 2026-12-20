@@ -141,7 +141,7 @@ The `SIZE` value indicates the amount of storage used by the container's top wri
 `virtual` value shows the total size, including the base image from which the container was started.
 
 If you want to inspect the changes made by a single container in detail, you can use the `docker diff` command as
-previously discussed in [chapter 7](../07-interactive-images/IT.md).
+previously discussed in [chapter 7](../07-interactive-images/README.md).
 
 ***
 

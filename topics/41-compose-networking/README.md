@@ -46,8 +46,8 @@ services:
     command: [ "sleep", "infinity" ]
 ```
 
-How can we see, it's a simple stack with two services inside, a web server (nginx) exposed on port `80` of the container
-and `8080` on the host. We then proceed by starting it in the background:
+As we can see, it's a simple stack with two services, a web server (nginx) exposed on port `80` of the container and
+`8080` on the host, and a client (busybox). We then proceed by starting it in the background:
 
 ```shell
 docker compose up -d
@@ -73,8 +73,8 @@ Name:    server
 Address: 10.10.5.3
 ```
 
-How can we see this by looking up the IP address associated with the container through the service name we obtained (of
-course, on your computer these addresses might be different).
+As we can see, looking up the service name gave us the IP address associated with the container (of course, these
+addresses might be different on your computer).
 
 Now let's try to request the page using `wget`:
 
@@ -223,7 +223,7 @@ Non-authoritative answer:
 *** Can't find backend: No answer
 ```
 
-How can we see that we're not able to resolve the service address for `backend`, let alone get its web page?
+As we can see, we're not able to resolve the service address for `backend`, let alone get its web page.
 
 ```shell
 docker compose exec app wget -q -T 3 -O - http://backend

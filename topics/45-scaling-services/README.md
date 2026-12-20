@@ -78,7 +78,7 @@ docker compose up -d --scale server=3
  ✔ Container scaling-client-1 Started                                                                               3.2s
 ```
 
-How can we see from the log or with the command:
+We can see the running containers in the log or with the following command:
 
 ```shell
 docker compose ps
