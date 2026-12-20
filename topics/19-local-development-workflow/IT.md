@@ -59,20 +59,20 @@ Procediamo quindi con la compilazione dell'immagine:
 docker build -t namer .
 ```
 ```terminaloutput
-[+] Building 1.2s (8/8) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 334B                                                                                                                                      0.0s 
- => [internal] load metadata for docker.io/library/node:24-alpine                                                                                                         1.1s 
- => [auth] library/node:pull token for registry-1.docker.io                                                                                                               0.0s
- => [internal] load .dockerignore                                                                                                                                         0.0s
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/3] FROM docker.io/library/node:24-alpine@sha256:775ba24d35a13e74dedce1d2af4ad510337b68d8e22be89e0ce2ccc299329083                                                   0.0s 
- => CACHED [2/3] WORKDIR /app                                                                                                                                             0.0s 
- => CACHED [3/3] RUN [ "npm", "install", "-g", "nodemon" ]                                                                                                                0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:c3cef0d1ca3d2595187841b8b01b70959a381e067d901ac61c408aa574e72de0                                                                              0.0s 
- => => naming to docker.io/library/namer                                                                                                                                  0.0s 
+[+] Building 1.2s (8/8) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 334B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/node:24-alpine                                                   1.1s
+ => [auth] library/node:pull token for registry-1.docker.io                                                         0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/3] FROM docker.io/library/node:24-alpine@sha256:775ba24d35a13e74dedce1d2af4ad510337b68d8e22be89e0ce2ccc29... 0.0s
+ => CACHED [2/3] WORKDIR /app                                                                                       0.0s
+ => CACHED [3/3] RUN [ "npm", "install", "-g", "nodemon" ]                                                          0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => writing image sha256:c3cef0d1ca3d2595187841b8b01b70959a381e067d901ac61c408aa574e72de0                        0.0s
+ => => naming to docker.io/library/namer                                                                            0.0s
 ```
 
 A questo punto non ci resta che avviare il container con alcuni parametri aggiuntivi:

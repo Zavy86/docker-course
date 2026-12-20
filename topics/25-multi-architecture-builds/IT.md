@@ -67,30 +67,30 @@ docker buildx build --platform linux/amd64,linux/arm64 --tag zavy86/clock --push
 Avendo cura di sostituire `zavy86` con il vostro username.
 
 ```terminaloutput
-[+] Building 7.6s (9/9) FINISHED                                                                                                             docker-container:serene_blackburn
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 109B                                                                                                                                      0.0s 
- => [linux/arm64 internal] load metadata for docker.io/library/busybox:1                                                                                                  0.3s 
- => [linux/amd64 internal] load metadata for docker.io/library/busybox:1                                                                                                  0.3s
- => [internal] load .dockerignore                                                                                                                                         0.0s
- => => transferring context: 2B                                                                                                                                           0.0s 
- => CACHED [linux/arm64 1/1] FROM docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f8661bb2a7988b269c8b9051e                                     0.0s 
- => => resolve docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f8661bb2a7988b269c8b9051e                                                        0.0s 
- => CACHED [linux/amd64 1/1] FROM docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f8661bb2a7988b269c8b9051e                                     0.0s 
- => => resolve docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f8661bb2a7988b269c8b9051e                                                        0.0s 
- => exporting to image                                                                                                                                                    7.2s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => exporting manifest sha256:a910fac5a49b339df63b77e5158cc7f79ba6f504d09f060f958853c4077cae98                                                                         0.0s 
- => => exporting config sha256:44f02f010b3da74ebff1a90b59ebb86037849279997b7020f4726e7a4ca4005b                                                                           0.0s 
- => => exporting attestation manifest sha256:0715c78aef922bbf2779457ad36f2100a607a18ff9abda5e1715762bd86293e1                                                             0.0s 
- => => exporting manifest sha256:46d2691567eb72d64b0c6b2849b3da995dd50096470abe8a1b867e02a79c1472                                                                         0.0s 
- => => exporting config sha256:f58187802becae2e6b21ee8ae48980e84797d6dcbe9d5794edc2929213935f78                                                                           0.0s 
- => => exporting attestation manifest sha256:7d625c35a7a1dd4855726198d2b33c9a0912bb951cb4536c15f1943c2d298134                                                             0.0s 
- => => exporting manifest list sha256:2b57d212aa537fa532872099f686dce49fc8852627f5858e74d5c4c4e0b31271                                                                    0.0s 
- => => pushing layers                                                                                                                                                     2.8s 
- => => pushing manifest for docker.io/zavy86/clock:latest@sha256:2b57d212aa537fa532872099f686dce49fc8852627f5858e74d5c4c4e0b31271                                         4.3s 
- => [auth] zavy86/clock:pull,push token for registry-1.docker.io                                                                                                          0.0s 
- => [auth] library/busybox:pull zavy86/clock:pull,push token for registry-1.docker.io                                                                                     0.0s
+[+] Building 7.6s (9/9) FINISHED                                                       docker-container:serene_blackburn
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 109B                                                                                0.0s
+ => [linux/arm64 internal] load metadata for docker.io/library/busybox:1                                            0.3s
+ => [linux/amd64 internal] load metadata for docker.io/library/busybox:1                                            0.3s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => CACHED [linux/arm64 1/1] FROM docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f866... 0.0s
+ => => resolve docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f8661bb2a7988b269c8b9051e  0.0s
+ => CACHED [linux/amd64 1/1] FROM docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f866... 0.0s
+ => => resolve docker.io/library/busybox:1@sha256:d82f458899c9696cb26a7c02d5568f81c8c8223f8661bb2a7988b269c8b9051e  0.0s
+ => exporting to image                                                                                              7.2s
+ => => exporting layers                                                                                             0.0s
+ => => exporting manifest sha256:a910fac5a49b339df63b77e5158cc7f79ba6f504d09f060f958853c4077cae98                   0.0s
+ => => exporting config sha256:44f02f010b3da74ebff1a90b59ebb86037849279997b7020f4726e7a4ca4005b                     0.0s
+ => => exporting attestation manifest sha256:0715c78aef922bbf2779457ad36f2100a607a18ff9abda5e1715762bd86293e1       0.0s
+ => => exporting manifest sha256:46d2691567eb72d64b0c6b2849b3da995dd50096470abe8a1b867e02a79c1472                   0.0s
+ => => exporting config sha256:f58187802becae2e6b21ee8ae48980e84797d6dcbe9d5794edc2929213935f78                     0.0s
+ => => exporting attestation manifest sha256:7d625c35a7a1dd4855726198d2b33c9a0912bb951cb4536c15f1943c2d298134       0.0s
+ => => exporting manifest list sha256:2b57d212aa537fa532872099f686dce49fc8852627f5858e74d5c4c4e0b31271              0.0s
+ => => pushing layers                                                                                               2.8s
+ => => pushing manifest for docker.io/zavy86/clock:latest@sha256:2b57d212aa537fa532872099f686dce49fc8852627f5858... 4.3s
+ => [auth] zavy86/clock:pull,push token for registry-1.docker.io                                                    0.0s
+ => [auth] library/busybox:pull zavy86/clock:pull,push token for registry-1.docker.io                               0.0s
 ```
 
 E andiamo poi ad accertarci che il tutto sia stato eseguito correttamente eseguendo il comando:

@@ -122,27 +122,27 @@ docker compose up --build --watch
 [+] Building 0.3s (10/10) FINISHED                                                                  
  => [internal] load local bake definitions                                                                          0.0s
  => => reading from stdin 542B                                                                                      0.0s
- => [internal] load build definition from Dockerfile                                                                0.0s 
- => => transferring dockerfile: 178B                                                                                0.0s 
- => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s 
- => [internal] load .dockerignore                                                                                   0.0s 
- => => transferring context: 2B                                                                                     0.0s 
- => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => => extracting sha256:55d2dadd4bbc7132e31b89f47d8f7cc517cac013563328b707c933d42c4a2c07                           0.0s 
- => [internal] load build context                                                                                   0.0s 
- => => transferring context: 249B                                                                                   0.0s 
- => [2/3] COPY site/ /site/                                                                                         0.0s 
- => [3/3] COPY httpd.conf /etc/httpd.conf                                                                           0.0s 
- => exporting to image                                                                                              0.0s 
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 178B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => => extracting sha256:55d2dadd4bbc7132e31b89f47d8f7cc517cac013563328b707c933d42c4a2c07                           0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 249B                                                                                   0.0s
+ => [2/3] COPY site/ /site/                                                                                         0.0s
+ => [3/3] COPY httpd.conf /etc/httpd.conf                                                                           0.0s
+ => exporting to image                                                                                              0.0s
  => => exporting layers                                                                                             0.0s
- => => exporting manifest sha256:206ccf8c6e599f4f7b0071dbd522b41ca17328d08e9a4e8975826f3df6de                       0.0s 
+ => => exporting manifest sha256:206ccf8c6e599f4f7b0071dbd522b41ca17328d08e9a4e8975826f3df6de                       0.0s
  => => exporting config sha256:47a8cea4a867d0df8b087bcfdae8380f314bf205c01975569d80431219bb43                       0.0s
- => => exporting attestation manifest sha256:b783793db3d74de5570d900d6ed24cccddffa1e1c4c93970                       0.0s 
- => => exporting manifest list sha256:da6a5c9df66fba82c6b18bf28ce6009440c14df5b0dbfb593696a02                       0.0s 
- => => naming to docker.io/library/watch-web:latest                                                                 0.0s 
- => => unpacking to docker.io/library/watch-web:latest                                                              0.0s 
- => resolving provenance for metadata file                                                                          0.0s 
+ => => exporting attestation manifest sha256:b783793db3d74de5570d900d6ed24cccddffa1e1c4c93970                       0.0s
+ => => exporting manifest list sha256:da6a5c9df66fba82c6b18bf28ce6009440c14df5b0dbfb593696a02                       0.0s
+ => => naming to docker.io/library/watch-web:latest                                                                 0.0s
+ => => unpacking to docker.io/library/watch-web:latest                                                              0.0s
+ => resolving provenance for metadata file                                                                          0.0s
 [+] up 3/3
  ✔ Image watch-web       Built                                                                                      1.5s
  ✔ Network watch_default Created                                                                                    0.0s
@@ -228,26 +228,26 @@ docker compose up --build --watch
 [+] Building 0.2s (10/10) FINISHED                                                                  
  => [internal] load local bake definitions                                                                          0.0s
  => => reading from stdin 542B                                                                                      0.0s
- => [internal] load build definition from Dockerfile                                                                0.0s 
- => => transferring dockerfile: 178B                                                                                0.0s 
- => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s 
- => [internal] load .dockerignore                                                                                   0.0s 
- => => transferring context: 2B                                                                                     0.0s 
- => [internal] load build context                                                                                   0.0s 
- => => transferring context: 215B                                                                                   0.0s 
- => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => CACHED [2/3] COPY site/ /site/                                                                                  0.0s 
- => CACHED [3/3] COPY httpd.conf /etc/httpd.conf                                                                    0.0s 
- => exporting to image                                                                                              0.0s 
- => => exporting layers                                                                                             0.0s 
- => => exporting manifest sha256:206ccf8c6e599f4f7b0071dbd522b41ca17328d08e9a4e8975826f3df6de                       0.0s 
- => => exporting config sha256:47a8cea4a867d0df8b087bcfdae8380f314bf205c01975569d80431219bb43                       0.0s 
- => => exporting attestation manifest sha256:1a5ae4dc934983e533be9ca8c04c8cd27d2a1df7eeb62457                       0.0s 
- => => exporting manifest list sha256:4fdf7acaf1da263ed737026495d4445b3f8892442693669f0439c56                       0.0s 
- => => naming to docker.io/library/watch-web:latest                                                                 0.0s 
- => => unpacking to docker.io/library/watch-web:latest                                                              0.0s 
- => resolving provenance for metadata file                                                                          0.0s 
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 178B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 215B                                                                                   0.0s
+ => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => CACHED [2/3] COPY site/ /site/                                                                                  0.0s
+ => CACHED [3/3] COPY httpd.conf /etc/httpd.conf                                                                    0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => exporting manifest sha256:206ccf8c6e599f4f7b0071dbd522b41ca17328d08e9a4e8975826f3df6de                       0.0s
+ => => exporting config sha256:47a8cea4a867d0df8b087bcfdae8380f314bf205c01975569d80431219bb43                       0.0s
+ => => exporting attestation manifest sha256:1a5ae4dc934983e533be9ca8c04c8cd27d2a1df7eeb62457                       0.0s
+ => => exporting manifest list sha256:4fdf7acaf1da263ed737026495d4445b3f8892442693669f0439c56                       0.0s
+ => => naming to docker.io/library/watch-web:latest                                                                 0.0s
+ => => unpacking to docker.io/library/watch-web:latest                                                              0.0s
+ => resolving provenance for metadata file                                                                          0.0s
 [+] up 2/2
  ✔ Image watch-web       Built                                                                                      0.2s
  ✔ Container watch-web-1 Recreated                                                                                  0.0s
@@ -293,26 +293,26 @@ docker compose up --build --watch
 [+] Building 0.2s (10/10) FINISHED                                                                  
  => [internal] load local bake definitions                                                                          0.0s
  => => reading from stdin 542B                                                                                      0.0s
- => [internal] load build definition from Dockerfile                                                                0.0s 
- => => transferring dockerfile: 178B                                                                                0.0s 
- => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s 
- => [internal] load .dockerignore                                                                                   0.0s 
- => => transferring context: 2B                                                                                     0.0s 
- => [internal] load build context                                                                                   0.0s 
- => => transferring context: 215B                                                                                   0.0s 
- => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => CACHED [2/3] COPY site/ /site/                                                                                  0.0s 
- => CACHED [3/3] COPY httpd.conf /etc/httpd.conf                                                                    0.0s 
- => exporting to image                                                                                              0.0s 
- => => exporting layers                                                                                             0.0s 
- => => exporting manifest sha256:206ccf8c6e599f4f7b0071dbd522b41ca17328d08e9a4e8975826f3df6de                       0.0s 
- => => exporting config sha256:47a8cea4a867d0df8b087bcfdae8380f314bf205c01975569d80431219bb43                       0.0s 
- => => exporting attestation manifest sha256:1a5ae4dc934983e533be9ca8c04c8cd27d2a1df7eeb62457                       0.0s 
- => => exporting manifest list sha256:4fdf7acaf1da263ed737026495d4445b3f8892442693669f0439c56                       0.0s 
- => => naming to docker.io/library/watch-web:latest                                                                 0.0s 
- => => unpacking to docker.io/library/watch-web:latest                                                              0.0s 
- => resolving provenance for metadata file                                                                          0.0s 
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 178B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 215B                                                                                   0.0s
+ => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => CACHED [2/3] COPY site/ /site/                                                                                  0.0s
+ => CACHED [3/3] COPY httpd.conf /etc/httpd.conf                                                                    0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => exporting manifest sha256:206ccf8c6e599f4f7b0071dbd522b41ca17328d08e9a4e8975826f3df6de                       0.0s
+ => => exporting config sha256:47a8cea4a867d0df8b087bcfdae8380f314bf205c01975569d80431219bb43                       0.0s
+ => => exporting attestation manifest sha256:1a5ae4dc934983e533be9ca8c04c8cd27d2a1df7eeb62457                       0.0s
+ => => exporting manifest list sha256:4fdf7acaf1da263ed737026495d4445b3f8892442693669f0439c56                       0.0s
+ => => naming to docker.io/library/watch-web:latest                                                                 0.0s
+ => => unpacking to docker.io/library/watch-web:latest                                                              0.0s
+ => resolving provenance for metadata file                                                                          0.0s
 [+] up 2/2
  ✔ Image watch-web       Built                                                                                      0.2s
  ✔ Container watch-web-1 Recreated                                                                                  0.0s
@@ -406,26 +406,26 @@ docker compose up -d --build
 [+] Building 0.2s (10/10) FINISHED                                                                  
  => [internal] load local bake definitions                                                                          0.0s
  => => reading from stdin 542B                                                                                      0.0s
- => [internal] load build definition from Dockerfile                                                                0.0s 
- => => transferring dockerfile: 198B                                                                                0.0s 
- => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s 
- => [internal] load .dockerignore                                                                                   0.0s 
- => => transferring context: 2B                                                                                     0.0s 
- => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s 
- => [internal] load build context                                                                                   0.0s 
- => => transferring context: 89B                                                                                    0.0s 
- => CACHED [2/3] COPY site/ /site/                                                                                  0.0s 
- => CACHED [3/3] COPY httpd.conf /etc/httpd.conf                                                                    0.0s 
- => exporting to image                                                                                              0.0s 
- => => exporting layers                                                                                             0.0s 
- => => exporting manifest sha256:21c85548d7fd9c2f9047628de650bc9896f2eca2412b8c16b88caac2e00c                       0.0s 
- => => exporting config sha256:5055582daddc622d976eeb17c4bf076b1d39fa751620680026538b12a1a4b8                       0.0s 
- => => exporting attestation manifest sha256:4ec67415a53ae42f8cb3f8e49da4e929b929c164de88e257                       0.0s 
- => => exporting manifest list sha256:50c8f3835aafa54b7e36f0d903aa1d20673458829b5e0d9e6ec0c22                       0.0s 
- => => naming to docker.io/library/watch-web:latest                                                                 0.0s 
- => => unpacking to docker.io/library/watch-web:latest                                                              0.0s 
- => resolving provenance for metadata file                                                                          0.0s 
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 198B                                                                                0.0s
+ => [internal] load metadata for docker.io/library/busybox:latest                                                   0.0s
+ => [internal] load .dockerignore                                                                                   0.0s
+ => => transferring context: 2B                                                                                     0.0s
+ => [1/3] FROM docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => => resolve docker.io/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d98963                       0.0s
+ => [internal] load build context                                                                                   0.0s
+ => => transferring context: 89B                                                                                    0.0s
+ => CACHED [2/3] COPY site/ /site/                                                                                  0.0s
+ => CACHED [3/3] COPY httpd.conf /etc/httpd.conf                                                                    0.0s
+ => exporting to image                                                                                              0.0s
+ => => exporting layers                                                                                             0.0s
+ => => exporting manifest sha256:21c85548d7fd9c2f9047628de650bc9896f2eca2412b8c16b88caac2e00c                       0.0s
+ => => exporting config sha256:5055582daddc622d976eeb17c4bf076b1d39fa751620680026538b12a1a4b8                       0.0s
+ => => exporting attestation manifest sha256:4ec67415a53ae42f8cb3f8e49da4e929b929c164de88e257                       0.0s
+ => => exporting manifest list sha256:50c8f3835aafa54b7e36f0d903aa1d20673458829b5e0d9e6ec0c22                       0.0s
+ => => naming to docker.io/library/watch-web:latest                                                                 0.0s
+ => => unpacking to docker.io/library/watch-web:latest                                                              0.0s
+ => resolving provenance for metadata file                                                                          0.0s
 [+] up 2/2                     
  ✔ Image watch-web       Built                                                                                      0.2s
  ✔ Container watch-web-1 Running                                                                                    0.0s
