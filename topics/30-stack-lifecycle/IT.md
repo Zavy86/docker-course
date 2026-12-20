@@ -1,4 +1,4 @@
-# Stack lifecycle
+# Ciclo di vita dello stack
 
 > __managing the stack lifecycle__
 >

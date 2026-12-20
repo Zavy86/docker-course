@@ -1,4 +1,4 @@
-# Service readiness
+# Disponibilità dei servizi
 
 > __startup dependencies and readiness__
 >

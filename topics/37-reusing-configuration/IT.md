@@ -1,4 +1,4 @@
-# Reusing configuration
+# Riutilizzo della configurazione
 
 > __reusing configuration__
 >

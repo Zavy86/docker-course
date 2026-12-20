@@ -1,4 +1,4 @@
-# Compose file syntax
+# Sintassi dei file Compose
 
 > __Compose file syntax__
 >

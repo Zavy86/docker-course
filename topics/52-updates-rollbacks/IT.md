@@ -1,4 +1,4 @@
-# Updates and rollbacks
+# Aggiornamenti e rollback
 
 > __prepare before replacing a service__
 >

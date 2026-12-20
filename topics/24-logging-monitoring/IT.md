@@ -1,4 +1,4 @@
-# Logging and monitoring
+# Registrazione e monitoraggio
 
 ![cover](https://img.youtube.com/vi/sW32Peg83RA/mqdefault.jpg)  
 [https://youtu.be/sW32Peg83RA](https://youtu.be/sW32Peg83RA)

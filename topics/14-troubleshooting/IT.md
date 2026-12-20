@@ -1,4 +1,4 @@
-# Getting inside a container
+# Accedere all'interno di un container
 
 ![cover](https://img.youtube.com/vi/uFvdvlNnb4s/mqdefault.jpg)  
 [https://youtu.be/uFvdvlNnb4s](https://youtu.be/uFvdvlNnb4s)

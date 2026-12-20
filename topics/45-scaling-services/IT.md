@@ -1,4 +1,4 @@
-# Scaling services
+# Scalare i servizi
 
 > __scale a service__
 >

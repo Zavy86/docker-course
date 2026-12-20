@@ -1,4 +1,4 @@
-# Hardening services
+# Sicurezza dei servizi Compose
 
 > __reduce unnecessary access__
 >

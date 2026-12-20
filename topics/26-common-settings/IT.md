@@ -1,4 +1,4 @@
-# Common docker settings
+# Impostazioni comuni di Docker
 
 ![cover](https://img.youtube.com/vi/rHS0t3ynANY/mqdefault.jpg)  
 [https://youtu.be/rHS0t3ynANY](https://youtu.be/rHS0t3ynANY)

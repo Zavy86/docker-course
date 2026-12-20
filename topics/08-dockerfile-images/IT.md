@@ -1,4 +1,4 @@
-# Building images with a Dockerfile
+# Creare immagini con un Dockerfile
 
 ![cover](https://img.youtube.com/vi/_g50G_cA6AA/mqdefault.jpg)  
 [https://youtu.be/_g50G_cA6AA](https://youtu.be/_g50G_cA6AA)

@@ -1,4 +1,4 @@
-# Naming, labeling, and inspecting
+# Nominare, etichettare e ispezionare
 
 ![cover](https://img.youtube.com/vi/uFvdvlNnb4s/mqdefault.jpg)  
 [https://youtu.be/uFvdvlNnb4s](https://youtu.be/uFvdvlNnb4s)

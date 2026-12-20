@@ -1,4 +1,4 @@
-# Running one-off jobs
+# Eseguire job temporanei
 
 > __running one-off jobs__
 >

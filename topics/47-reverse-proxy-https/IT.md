@@ -1,4 +1,4 @@
-# Reverse proxy and HTTPS
+# Reverse proxy e HTTPS
 
 > __one controlled entry point__
 >

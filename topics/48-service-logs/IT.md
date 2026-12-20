@@ -1,4 +1,4 @@
-# Service logs
+# Log dei servizi
 
 > __read what services report__
 >

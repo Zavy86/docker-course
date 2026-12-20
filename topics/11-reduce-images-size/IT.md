@@ -1,4 +1,4 @@
-# Reduce images size
+# Ridurre la dimensione delle immagini
 
 ![cover](https://img.youtube.com/vi/BvRBooSVd-c/mqdefault.jpg)  
 [https://youtu.be/BvRBooSVd-c](https://youtu.be/BvRBooSVd-c)

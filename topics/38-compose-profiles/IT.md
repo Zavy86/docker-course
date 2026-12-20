@@ -1,4 +1,4 @@
-# Compose profiles
+# Profili Compose
 
 > __selecting optional services__
 >

@@ -1,4 +1,4 @@
-# Local development workflow
+# Flusso di sviluppo locale
 
 ![cover](https://img.youtube.com/vi/rTweJwbEH-k/mqdefault.jpg)  
 [https://youtu.be/rTweJwbEH-k](https://youtu.be/rTweJwbEH-k)

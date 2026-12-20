@@ -1,4 +1,4 @@
-# Our training environment
+# L'ambiente di formazione
 
 ![cover](https://img.youtube.com/vi/WPAiDstbm-A/mqdefault.jpg)  
 [https://youtu.be/WPAiDstbm-A](https://youtu.be/WPAiDstbm-A)

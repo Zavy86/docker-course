@@ -1,4 +1,4 @@
-# Understanding Docker images
+# Comprendere le immagini Docker
 
 ![cover](https://img.youtube.com/vi/EeP0TSWABDE/mqdefault.jpg)  
 [https://youtu.be/EeP0TSWABDE](https://youtu.be/EeP0TSWABDE)

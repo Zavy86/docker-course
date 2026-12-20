@@ -1,4 +1,4 @@
-# Compose for development stack
+# Sviluppare tramite Compose
 
 ![cover](https://img.youtube.com/vi/sEiff3wgq_I/mqdefault.jpg)  
 [https://youtu.be/sEiff3wgq_I](https://youtu.be/sEiff3wgq_I)

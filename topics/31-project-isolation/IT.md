@@ -1,4 +1,4 @@
-# Project isolation
+# Isolamento dei progetti
 
 > __project names and stack isolation__
 >

@@ -1,4 +1,4 @@
-# Compose overrides
+# Override di Compose
 
 > __multiple Compose files and environments__
 >

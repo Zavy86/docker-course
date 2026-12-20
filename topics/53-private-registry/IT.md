@@ -1,4 +1,4 @@
-# Private registry
+# Registry privato
 
 > __from a local build to a distributed application__
 >

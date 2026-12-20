@@ -1,4 +1,4 @@
-# Troubleshooting stacks
+# Diagnosi degli stack Compose
 
 > __collect evidence before changing things__
 >

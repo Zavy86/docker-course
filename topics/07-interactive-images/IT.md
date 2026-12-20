@@ -1,4 +1,4 @@
-# Building images interactively
+# Creare immagini in modo interattivo
 
 ![cover](https://img.youtube.com/vi/ZSrs70auxYU/mqdefault.jpg)  
 [https://youtu.be/ZSrs70auxYU](https://youtu.be/ZSrs70auxYU)

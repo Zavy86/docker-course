@@ -1,4 +1,4 @@
-# Resource limits
+# Limiti delle risorse
 
 > __resource budgets__
 >

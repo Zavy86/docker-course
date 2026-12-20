@@ -1,4 +1,4 @@
-# Advanced dockerfile syntax
+# Sintassi avanzata dei Dockerfile
 
 ![cover](https://img.youtube.com/vi/YNBR2B0wpyo/mqdefault.jpg)  
 [https://youtu.be/YNBR2B0wpyo](https://youtu.be/YNBR2B0wpyo)

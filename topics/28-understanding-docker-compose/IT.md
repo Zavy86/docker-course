@@ -1,4 +1,4 @@
-# Understanding Docker Compose
+# Comprendere Docker Compose
 
 > __understanding Docker Compose__
 >

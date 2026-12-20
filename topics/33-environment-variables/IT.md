@@ -1,4 +1,4 @@
-# Environment variables
+# Variabili d’ambiente
 
 > __environment variables and interpolation__
 >

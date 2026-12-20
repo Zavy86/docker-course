@@ -1,4 +1,4 @@
-# Managing secrets
+# Gestione dei secrets
 
 > __managing sensitive data with secrets__
 >

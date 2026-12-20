@@ -1,4 +1,4 @@
-# Persistent data
+# Dati persistenti
 
 > __persistent data__
 >

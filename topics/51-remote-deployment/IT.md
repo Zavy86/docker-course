@@ -1,4 +1,4 @@
-# Remote deployment
+# Distribuzione remota
 
 > __same model, different Docker Engine__
 >

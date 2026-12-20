@@ -1,4 +1,4 @@
-# Limiting resources
+# Limitazione delle risorse
 
 ![cover](https://img.youtube.com/vi/4gUm1eZL6xo/mqdefault.jpg)  
 [https://youtu.be/4gUm1eZL6xo](https://youtu.be/4gUm1eZL6xo)

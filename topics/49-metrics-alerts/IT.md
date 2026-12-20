@@ -1,4 +1,4 @@
-# Metrics and alerts
+# Metriche e alert
 
 > __observe trends and react__
 >

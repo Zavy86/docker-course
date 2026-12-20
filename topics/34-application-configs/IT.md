@@ -1,4 +1,4 @@
-# Application configs
+# Configurazione applicativa
 
 > __managing application configuration with configs__
 >

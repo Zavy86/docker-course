@@ -1,4 +1,4 @@
-# Images with Compose
+# Immagini con Compose
 
 > __building, pulling, and publishing images__
 >
