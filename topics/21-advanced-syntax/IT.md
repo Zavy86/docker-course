@@ -83,7 +83,7 @@ RUN [ "apt-get", "update" ]
 ```
 
 Come dicevamo precedentemente ogni istruzione genera un nuovo layer all'interno della nostra immagine, per cui qualora
-dovessimo eseguire più comandi è buona norma concatenarli in un unica istruzione:
+dovessimo eseguire più comandi è buona norma concatenarli in un'unica istruzione:
 
 ```dockerfile
 RUN apt-get update  && apt-get install -y nginx && apt-get clean

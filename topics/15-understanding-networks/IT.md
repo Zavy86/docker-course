@@ -39,7 +39,7 @@ Andiamo quindi a scoprire cosa sta accadendo:
 docker ps -l
 ```
 
-Come possiamo vedere dall'output di questo comando, nella sezione ports ora vediamo un indicazione particolare:
+Come possiamo vedere dall'output di questo comando, nella sezione ports ora vediamo un'indicazione particolare:
 
 ```terminaloutput
 CONTAINER ID   IMAGE     [...]   PORTS                   [...]
@@ -163,7 +163,7 @@ CONTAINER ID   IMAGE     [...]   PORTS                   [...]
 91a00c1d561c   nginx     [...]   0.0.0.0:50002->80/tcp   [...]
 ```
 
-Se volessimo invece specificare manualmente il numero di porta da utilizzare, anziche utilizzare l'opzione `-P` dovremo 
+Se volessimo invece specificare manualmente il numero di porta da utilizzare, anziché utilizzare l'opzione `-P` dovremo 
 usare l'opzione `-p` (minuscola) e specificare il numero di porta da utilizzare:
 
 ```shell

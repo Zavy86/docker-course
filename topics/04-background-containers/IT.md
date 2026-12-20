@@ -45,8 +45,8 @@ L'unica cosa che possiamo fare è premere `^C` per arrestarlo.
 Non avendo mai utilizzato questa immagine prima d'ora, come già visto precedentemente con l'immagine Alpine, il sistema
 l'ha scaricata in automatico dal registro Docker Hub.
 
-Torneremo più avanti sul concetto di immagini e registri per il momento limitiamoci a considerare che si tratta di un
-immagine personalizzata creata dall'utente `Zavy86`.
+Torneremo più avanti sul concetto di immagini e registri per il momento limitiamoci a considerare che si tratta di
+un'immagine personalizzata creata dall'utente `Zavy86`.
 
 ***
 

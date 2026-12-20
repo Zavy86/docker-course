@@ -109,7 +109,7 @@ security features and capabilities please refer to
 ```
 
 Come possiamo vedere, da dentro alla rete, i container possono comunicare tra loro usando il nome e la porta associati a
-ogni servizio. Mentre se volessimo aprire la stessa pagina sul nostro browser, non potremo usare ne il nome `server` ne
+ogni servizio. Mentre se volessimo aprire la stessa pagina sul nostro browser, non potremmo usare né il nome `server` né
 la porta `80`, ma dovremmo invece puntare all'indirizzo [http://localhost:8080](http://localhost:8080).
 
 Una volta terminate le prove stoppiamo tutto con:
@@ -137,7 +137,7 @@ non al container Nginx e neppure il nostro host. Per comunicare con Nginx dobbia
 
 L'applicazione destinataria deve inoltre ascoltare su un indirizzo raggiungibile del container, normalmente `0.0.0.0`,
 non soltanto sul proprio loopback. Se pubblichiamo una porta di un container che ascolta esclusivamente su `127.0.0.1`
-continuerà a non essere raggiungibile ne dall'interno ne dall'esterno.
+continuerà a non essere raggiungibile né dall'interno né dall'esterno.
 
 Se provate a eliminare il frammento `ports` dal file e a rilanciare lo stack, la richiesta da `client` verso `server` 
 continuerà a funzionare, mentre l'accesso tramite la porta host non sarà più disponibile.
@@ -356,7 +356,7 @@ il servizio raggiungibile dalla rete locale o tramite internet.
 Quando predisponiamo un accesso, proviamo anche da un secondo dispositivo usando la porta e l'indirizzo locale o remoto
 dell'host, non è detto che ciò che funziona in `localhost` funzioni correttamente anche dagli altri indirizzi.
 
-E le risoluzioni DNS dei nomi dei servizi, internamente alle reti Docker sono getiti dal DNS di Docker, non vengono mai
+E le risoluzioni DNS dei nomi dei servizi, internamente alle reti Docker sono gestite dal DNS di Docker, non vengono mai
 automaticamente risolte dal browser che gira sul nostro computer. Se vogliamo un nome leggibile dai client dobbiamo
 configurare un servizio DNS sulla nostra rete interna o su un DNS pubblico.
 

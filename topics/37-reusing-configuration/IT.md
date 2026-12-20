@@ -156,7 +156,7 @@ applica solo alle **mappe** e tratta le liste come valori interi.
 
 Le anchor valgono nel documento YAML in cui sono definite. Un'anchor nella base non diventa disponibile in un altro file
 passato con `-f`. Inoltre vengono risolte prima dell'interpolazione, possiamo usare variabili nei valori condivisi, ma 
-non possiamo usare la sintassi di interpolazionedelle variabili `${...}` per costruire il nome dell'ancora.
+non possiamo usare la sintassi di interpolazione delle variabili `${...}` per costruire il nome dell'ancora.
 
 ***
 
@@ -386,7 +386,7 @@ Container compose-include-web-1 Stopping
 Container compose-include-inspect-1 Stopped
 ```
 
-Al'avvio vedremo i log del container `web` seguiti dala stampa del messaggio da parte di `inspect`.
+All'avvio vedremo i log del container `web` seguiti dalla stampa del messaggio da parte di `inspect`.
 
 Come possiamo notare, il percorso `./demo.env` viene risolto dalla directory `tools`, non da quella del file principale.
 

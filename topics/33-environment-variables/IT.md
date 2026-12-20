@@ -152,7 +152,7 @@ Container compose-env-demo-run-dd5c3022b70e Created
 Hello by shell
 ```
 
-In questo modo, il valore viene assegnato alla singola esecuzione, e come potete verdere non viene apportata nessuna
+In questo modo, il valore viene assegnato alla singola esecuzione, e come potete vedere non viene apportata nessuna
 modifica al file `.env`.
 
 A livello di priorità, la variabile nella shell prevale sul valore inserito nel file.

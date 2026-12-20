@@ -66,7 +66,7 @@ E come possiamo vedere otterremo, come immaginato, il messaggio `Operation compl
 
 ***
 
-Come gia visto nella prima parte di questo corso, anche tramite compose possiamo specificare un comando alternativo
+Come già visto nella prima parte di questo corso, anche tramite compose possiamo specificare un comando alternativo
 all'avvio di un container del nostro stack specificandolo dopo al nome del servizio:
 
 ```shell
@@ -327,7 +327,7 @@ initialization-prepare-1   alpine    "sh -ec 'if [ -f /da…"   prepare   18 sec
 
 Vedremo che lo stato del container `initialization-app-1 ` è rimasto fermo a `created`.
 
-Ricordatevi di fare attenzione che questo vincolo vale solamenta durante l'operazione `up` di Compose, non spegne
+Ricordatevi di fare attenzione che questo vincolo vale solamente durante l'operazione `up` di Compose, non spegne
 un'applicazione già in esecuzione se lanciamo successivamente un altro job che fallisce.
 
 Inoltre non è neppure una garanzia di esecuzione unica per tutta la vita del progetto.

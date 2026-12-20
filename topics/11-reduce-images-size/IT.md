@@ -72,7 +72,7 @@ una compilazione a più stadi, vediamole insieme.
 > - no cache
 
 La prima tecnica consiste nel fare in modo che tutti gli step vengano eseguiti all'interno di un singolo layer, ovvero
-in un unica azione `RUN`, cosicché installeremmo, compileremmo, rimuoveremmo e disinstalleremmo tutto il necessario in 
+in un'unica azione `RUN`, cosicché installeremmo, compileremmo, rimuoveremmo e disinstalleremmo tutto il necessario in 
 un unico passaggio lasciando al termine del nostro comando solamente il programma compilato.
 
 Questa tecnica è sicuramente efficace, tuttavia ci ritroveremmo con un sorgente di questo tipo: 
@@ -130,11 +130,11 @@ CMD /hello
 
 Tuttavia i contro sono molteplici e difficilmente ignorabili.
 
-Ogni macchina sulla quale vorremo andare a effettuare la build dovra necessariamente disporre di un compilatore, delle
+Ogni macchina sulla quale vorremo andare a effettuare la build dovrà necessariamente disporre di un compilatore, delle
 librerie e quant'altro, rendendoci nuovamente dipendenti da un ambiente di sviluppo specifico, tornando quindi al
 possibile problema del _"it works on my machine!"_.
 
-Inoltre qualora l'applicazione venga compilata su un architettura ad esempio `x86` l'immagine non sarebbe compatibile
+Inoltre qualora l'applicazione venga compilata su un'architettura ad esempio `x86` l'immagine non sarebbe compatibile
 poi ad esempio per l'esecuzione su macchine `arm` rendendo di fatto il tutto meno portabile. 
 
 ***
@@ -240,7 +240,7 @@ CMD /hello
 Come possiamo vedere questo codice è sicuramente molto più leggibile e facile da gestire.
 
 E nel momento in cui andremo a effettuare la build ed effettueremo il tag dell'immagine, Docker creerà il primo stage,
-copiera il file nel secondo stage (una nuova immagine pulita in cui c'è solamente l'immagine base di alpine) e una volta
+copierà il file nel secondo stage (una nuova immagine pulita in cui c'è solamente l'immagine base di alpine) e una volta
 terminato il tutto la prima immagine verrà scartata (restando comunque a disposizione per sfruttarne la cache) e il 
 risultato sarà solamente la seconda immagine super leggera.
 

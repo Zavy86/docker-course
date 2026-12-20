@@ -92,7 +92,7 @@ docker run figlet
 A differenza di prima, se ora provassimo a eseguire il container in modalità interattiva, con il solito parametro `-ti`,
 noteremo che non avremo accesso a shell come succedeva prima.
 
-Questo perche l'immagine alpine aveva come comando di default `/bin/sh`, avendo ora noi definito un `CMD` personalizzato
+Questo perché l'immagine alpine aveva come comando di default `/bin/sh`, avendo ora noi definito un `CMD` personalizzato
 abbiamo sovrascritto il comando di default, ricordate che vi avevo detto che fa sempre fede l'ultimo?
 
 Per cui se volessimo avere nuovamente accesso alla shell, dovremmo specificare in fase di run un nuovo comando così da
@@ -144,10 +144,10 @@ ENTRYPOINT [ "figlet", "-f", "script" ]
 ```
 
 Quando eseguiremo il container, ora verrà eseguito il comando presente nell'istruzione `ENTRYPOINT` e qualora sia
-presente anche un istruzione a seguire il nome dell'immagine, essa verrà inserita all'interno del `CMD` verrà accodata
+presente anche un'istruzione a seguire il nome dell'immagine, essa verrà inserita all'interno del `CMD` verrà accodata
 a quanto definito in `ENTRYPOINT`.
 
-Ma perche abbiamo usato la sintassi `exec` e non la `shell` come prima?
+Ma perché abbiamo usato la sintassi `exec` e non la `shell` come prima?
 
 Se avessimo utilizzato la sintassi base il comando sarebbe stato interpretato dalla shell in `sh -c "figlet -f script"` 
 ed essendo racchiuso all'interno degli apici non avremmo potuto passare alcun ulteriore parametro. Utilizzando invece

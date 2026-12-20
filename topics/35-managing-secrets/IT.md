@@ -177,7 +177,7 @@ poi riavvieremo i servizi che lo utilizzano. Verifichiamo poi che il tutto funzi
 
 Per i servizi persistenti che leggono il secret all'avvio, una possibile applicazione della modifica è quella di usare
 l'opzione `--force-recreate` seguita da nome del singolo servizio che vogliamo rilanciare. Attenzione che se il servizio
-non è replicato incorreremo in una interruzione, quindi pianifichiamo questi aggiornamenti avvisando gli utenti.
+non è replicato incorreremo in un'interruzione, quindi pianifichiamo questi aggiornamenti avvisando gli utenti.
 
 Poi in alcuni casi, ad esempio per il PostgreSQL visto precedentemente, cambiare il file della password non modifica la
 password di un database già inizializzato. In quel caso servirebbe anche l'operazione prevista dal database oltre che

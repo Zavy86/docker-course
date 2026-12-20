@@ -14,7 +14,7 @@ Questa capitolo l'ho volutamente tenuto per la fine per non spaventare chi si ap
 volta, nonostante ritengo sia forse una delle prime cose da fare quando si inizia a utilizzare Docker.
 
 Personalizzare la configurazione di Docker ci garantirà fin da subito di non incorrere in problemi difficili da scoprire
-e risolvere per chi è alle prime armi, per cui ora che avrete capito se Docker fa per voi e averete tritato per bene il 
+e risolvere per chi è alle prime armi, per cui ora che avrete capito se Docker fa per voi e avrete tritato per bene il 
 vostro ambiente di test, proseguiamo con la configurazione del nostro ambiente di sviluppo locale reale.
 
 In questo capitolo vedremo come configurare le impostazioni di storage, networking e qualche altro parametro utile.
@@ -76,7 +76,7 @@ specificato tramite l'opzione `--network`.
 
 In questo caso io ho scelto la rete `10.86.0.0/16` perché è una rete privata che non è utilizzata da nessun'altra parte,
 solitamente più i numeri sono alti meno è probabile che siano utilizzati, in ogni caso, due parole in merito davanti
-alla macchinetta del caffé con il vostro amministratore di rete saranno più che sufficienti per accordarsi!
+alla macchinetta del caffè con il vostro amministratore di rete saranno più che sufficienti per accordarsi!
 
 ---
 

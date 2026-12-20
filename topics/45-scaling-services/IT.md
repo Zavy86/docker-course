@@ -167,7 +167,7 @@ docker compose up -d
  ✔ Container scaling-server-2 Started                                                                               0.1s
 ```
 
-Otterreo nuovamente le nostre tre repliche del server.
+Otterremo nuovamente le nostre tre repliche del server.
 
 ***
 
@@ -243,7 +243,7 @@ server:
     - "8080:8080"
 ```
 
-Entrerebbe quindi in conflitto appena Composera provasse ad avviare la seconda replica:
+Entrerebbe quindi in conflitto appena Compose provasse ad avviare la seconda replica:
 
 ```shell
 docker compose up -d

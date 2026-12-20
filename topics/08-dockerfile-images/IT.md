@@ -216,7 +216,7 @@ associato alla nostra istruzione per l'installazione di Figlet.
 Le prime due righe, a differenza dell'ultima, hanno l'ID impostato a `<missing>`, questo succede perché fanno parte
 dell'immagine di base e non sono state create dal nostro builder.
 
-Inoltre se vedete il nostro comando è stato leggermente modificato aggiungendogli davanti `/bin/sh -c`, perchè?
+Inoltre se vedete il nostro comando è stato leggermente modificato aggiungendogli davanti `/bin/sh -c`, perché?
 
 ***
 
@@ -271,18 +271,18 @@ docker build -t figlet .
 Come possiamo vedere, l'output è praticamente identico a prima, a eccezione del comando RUN che abbiamo modificato:
 
 ```terminaloutput
-[+] Building 0.5s (6/6) FINISHED                                                                                                                                  docker:linux
- => [internal] load build definition from Dockerfile                                                                                                                      0.0s
- => => transferring dockerfile: 69B                                                                                                                                       0.0s 
- => [internal] load metadata for docker.io/library/alpine:latest                                                                                                          0.0s 
- => [internal] load .dockerignore                                                                                                                                         0.0s 
- => => transferring context: 2B                                                                                                                                           0.0s 
- => [1/2] FROM docker.io/library/alpine:latest                                                                                                                            0.0s 
- => [2/2] RUN [ "apk", "add", "figlet" ]                                                                                                                                  0.0s 
- => exporting to image                                                                                                                                                    0.0s 
- => => exporting layers                                                                                                                                                   0.0s 
- => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                                                                              0.0s 
- => => naming to docker.io/library/figlet                                                                                                                                 0.0s 
+[+] Building 0.5s (6/6) FINISHED                                                                            docker:linux
+ => [internal] load build definition from Dockerfile                                                                0.0s
+ => => transferring dockerfile: 69B                                                                                 0.0s 
+ => [internal] load metadata for docker.io/library/alpine:latest                                                    0.0s 
+ => [internal] load .dockerignore                                                                                   0.0s 
+ => => transferring context: 2B                                                                                     0.0s 
+ => [1/2] FROM docker.io/library/alpine:latest                                                                      0.0s 
+ => [2/2] RUN [ "apk", "add", "figlet" ]                                                                            0.0s 
+ => exporting to image                                                                                              0.0s 
+ => => exporting layers                                                                                             0.0s 
+ => => writing image sha256:d5e7ae0b40c2cd1ea64a8c2b888c7652bf7a6a7ace92c2f898290c55b87b6856                        0.0s 
+ => => naming to docker.io/library/figlet                                                                           0.0s 
 ```
 
 Se andiamo a vedere la storia della nostra immagine:

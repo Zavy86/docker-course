@@ -22,7 +22,7 @@ stato dei servizi, potremmo leggere i log e confrontare ciò che osserviamo con 
 informazioni ci aiutano a formulare un'ipotesi e a scegliere una modifica mirata.
 
 Ogni modifica che ci viene in mente di provare dovrà essere applicata una alla volta, ripetendo la verifica ogni volta,
-cosi da capire se la correzione ha avuto l'effetto previsto o meno.
+così da capire se la correzione ha avuto l'effetto previsto o meno.
 
 In questo capitolo vedremo quindi come indagarne la causa di un problema. 
 

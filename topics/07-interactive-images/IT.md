@@ -186,7 +186,7 @@ E come potremo vedere Figlet è presente e perfettamente funzionante fin dal pri
 Ora converrete con me che utilizzare l'ID dell'immagine per avviare un container non sia proprio il massimo della vita.
 Per rendere le cose più semplici possiamo infatti assegnare un nome alla nostra immagine o per meglio dire un `tag`.
 
-Per farlo abbiamo due possibilià, direttamente in fase di commit aggiungendo alla fine il nome che vogliamo dare al tag
+Per farlo abbiamo due possibilità, direttamente in fase di commit aggiungendo alla fine il nome che vogliamo dare al tag
 oppure con l'apposito comando tag avendo però l'accortezza di specificare l'ID dell'immagine e non quello del container.
 
 ```shell

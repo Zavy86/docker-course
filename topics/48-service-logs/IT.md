@@ -87,7 +87,7 @@ Oltre che vedere i log in diretta, possiamo anche esportarne una porzione per un
 docker compose logs --no-color --timestamps --since 9m app > logs.txt
 ```
 
-In questo modo, Docker estrare i logs degli ultimi 9 minuti del servizio `app` e li salverà in un file sul nostro host.
+In questo modo, Docker estrarrà i logs degli ultimi 9 minuti del servizio `app` e li salverà in un file sul nostro host.
 
 ***
 
@@ -156,7 +156,7 @@ docker inspect $(docker compose ps -q app) --format '{{json .HostConfig.LogConfi
 }
 ```
 
-Le dimensioni valgono per ogni container, se un servizio dispone di più repliche, ogniuna avrà i suoi tre file di logs.
+Le dimensioni valgono per ogni container, se un servizio dispone di più repliche, ognuna avrà i suoi tre file di logs.
 
 Una volta terminate le prove, stoppiamo lo stack con:
 

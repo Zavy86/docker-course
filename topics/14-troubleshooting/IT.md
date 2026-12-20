@@ -45,7 +45,7 @@ Ma a volte potrebbe essere necessario uscire dagli schemi prefissati...
 
 ***
 
-Lasciamo un attimo da parte gli eventi e i volumi e diamo un occhiata alle informazioni sui processi.
+Lasciamo un attimo da parte gli eventi e i volumi e diamo un'occhiata alle informazioni sui processi.
 
 Se state eseguendo Docker su Linux (vi rimando al [secondo capitolo](../02-training-environment/IT.md) per maggiori 
 informazioni) i processi di Docker sono strettamente interconnessi con quelli del sistema operativo e possono essere 
@@ -178,7 +178,7 @@ cat /var/log/nginx/error.log
 
 ***
 
-Un altra cosa super utile potrebbe essere quella di effettuare un dump dell'intero file system del container.
+Un'altra cosa super utile potrebbe essere quella di effettuare un dump dell'intero file system del container.
 
 Grazie al comando:
 

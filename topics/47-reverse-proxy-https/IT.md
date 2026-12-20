@@ -6,7 +6,7 @@
 > - publish proxy ports only
 > - keep internal services internal
 
-Quando abbiamo la necessita di esporre più servizi web sul nostro host Docker, pubblicare una porta diversa per ogniuno
+Quando abbiamo la necessità di esporre più servizi web sul nostro host Docker, pubblicare una porta diversa per ognuno
 di essi significa dover ricordare indirizzi e porte, gestire più punti di accesso e occuparci della sicurezza delle
 connessioni per ogni servizio.
 
@@ -115,7 +115,7 @@ docker compose up -d
  ✔ Container proxy-info-1    Started                                                                                0.2s
 ```
 
-Una volta partito lo stack, diamo un occhiata ai logs del proxy:
+Una volta partito lo stack, diamo un'occhiata ai logs del proxy:
 
 ```shell
 docker compose logs proxy

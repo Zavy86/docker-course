@@ -69,7 +69,7 @@ docker compose up -d
 E come abbiamo potuto notare, in questo caso il comando `up` è stato immediato in quanto avevamo già precedentemente
 scaricato l'immagine con il comando `pull`.
 
-Como al solito possiamo vedere che il servizio è attivo aprendo il nostro browser all'indirizzo:
+Come al solito possiamo vedere che il servizio è attivo aprendo il nostro browser all'indirizzo:
 [http://localhost:8080](http://localhost:8080).
 
 Come sempre per eliminare lo stack utilizziamo il comando:
@@ -93,7 +93,7 @@ Spostiamoci nella directory:
 cd docker-course/sources/compose/image-build
 ```
 
-Nella quale trovimo il file `index.html`:
+Nella quale troviamo il file `index.html`:
 
 ```html
 <!doctype html>
@@ -121,7 +121,7 @@ services:
       - "8080:80"
 ```
 
-In pratica, in questo esempio, al posto di specificare il nome di un immagine preconfezionata, utilizziamo il comando 
+In pratica, in questo esempio, al posto di specificare il nome di un'immagine preconfezionata, utilizziamo il comando 
 `build` con il punto che indica che il contesto di build è la directory relativa al file di Compose. Il builder cercherà
 qui il `Dockerfile` e i file da copiare.
 
@@ -182,7 +182,7 @@ E riaprendo di nuovo il browser troveremo la pagina personalizzata con il nostro
 ***
 
 Ora, a differenza di un volume mount, se cambiassimo il contenuto di `index.html` e ricaricassimo la pagina, non vedremo
-nessuna differenza, in quanto il file è stato copiato durante la build proprio dentro all'immagine cosi come era.
+nessuna differenza, in quanto il file è stato copiato durante la build proprio dentro all'immagine così come era.
 
 Per cui, dopo aver modificato il file, per ricostruire l'immagine e riavviare lo stack in un unico passaggio usiamo:
 
@@ -447,7 +447,7 @@ la andremo a eseguire potrebbero avere architetture diverse.
 
 Una build locale su AMD64 non garantisce un'immagine eseguibile nativamente su un server ARM.
 
-Se è diponibile un'immagine multi-piattaforma Docker seleziona normalmente la variante adatta all'host, oppure possiamo
+Se è disponibile un'immagine multi-piattaforma Docker seleziona normalmente la variante adatta all'host, oppure possiamo
 specificare ad esempio `platform: linux/amd64`, per richiederne una specifica.
 
 Se vogliamo distribuire la nostra immagine per entrambe le architetture, ripristiniamo la mappa `build` ed aggiungiamoci

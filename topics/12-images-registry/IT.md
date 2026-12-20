@@ -16,7 +16,7 @@ In Docker taggare un'immagine è un po' come in Git quando si tagga un commit. U
 specifica ID immagine. Possiamo quindi aggiungere più tag alla stessa immagine. Questo tag sarà poi quello vedremo come
 se fosse il nome dell'immagine.
 
-Un images registry è un servizio che permette di archiviare, condividere e gestire le immagini Docker.
+Un image registry è un servizio che permette di archiviare, condividere e gestire le immagini Docker.
 
 In pratica, è un "magazzino" online (o in locale) dove puoi salvare le immagini che hai creato, rendendole disponibili 
 per il download e l'utilizzo su altri host o da altri utenti.

@@ -110,7 +110,7 @@ docker compose -p demo-production stop app
  ✔ Container demo-production-app-1 Stopped                                                                          3.1s
 ```
 
-Procediamo poi con l'avvio del tool per effettuare il bakcup:
+Procediamo poi con l'avvio del tool per effettuare il backup:
 
 ```shell
 docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -cf /backup/app-data.tar -C /data .'
@@ -122,7 +122,7 @@ docker compose -p demo-production run --rm --no-deps -T tools sh -ec 'tar -cf /b
 
 Se tutto è andato a buon fine, nella directory corrente sotto a `backups` ci troveremo un file chiamato `app-data.tar`.
 
-Verifichiamo che il file sia stato creto correttamente ispezionandone il contenuto con il comando:
+Verifichiamo che il file sia stato creato correttamente ispezionandone il contenuto con il comando:
 
 ```shell
 docker compose -p demo-production run --rm --no-deps -T tools tar -tf /backup/app-data.tar
@@ -305,7 +305,7 @@ Un riferimento utile è la
 [regola del backup 3-2-1](https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf). Che prevede di
 conservare almeno tre copie dei dati, contando l'originale più due backup, su due tipi di supporto diversi, con almeno
 una copia in un luogo separato da quello in cui si trova il sistema originale. Quest'ultima ci permette per l'appunto di
-proteggerci anche da eventi che coinvolgono un intera sede operativa, come un incendio o un furto.
+proteggerci anche da eventi che coinvolgono un'intera sede operativa, come un incendio o un furto.
 
 Conserviamo inoltre file Compose, configurazione, riferimenti delle immagini, istruzioni, segreti e chiavi necessarie. I
 segreti e le chiavi di cifratura vanno protetti e recuperabili separatamente, non affidati soltanto alla macchina che

@@ -143,7 +143,7 @@ curl --fail http://localhost:5000/v2/
 {}
 ```
 
-Se otteniamno un piccolo oggetto JSON vuoto significa che il registry è pronto e funzionante.
+Se otteniamo un piccolo oggetto JSON vuoto significa che il registry è pronto e funzionante.
 
 ***
 

@@ -55,7 +55,7 @@ Nel file HTML troviamo:
 <h1>version one</h1>
 ```
 
-Un semplice header che ci permetterà di riconoscre quale versione sarà in esecuzione.
+Un semplice header che ci permetterà di riconoscere quale versione sarà in esecuzione.
 
 Un Dockerfile contente:
 
@@ -65,7 +65,7 @@ COPY index.html /www/index.html
 CMD [ "httpd", "-f", "-p", "8080", "-h", "/www" ]
 ```
 
-Un'immagine personalizzata che viene costruira a partire dall'immagine base di `busybox`, prosegue con la copia del file
+Un'immagine personalizzata che viene costruita a partire dall'immagine base di `busybox`, prosegue con la copia del file
 `index.html` e conclude con il comando `CMD` che avvia il server HTTP.
 
 Come sappiamo con `COPY` la pagina viene inclusa direttamente nell'immagine e rimane quindi legata alla versione che
@@ -242,7 +242,7 @@ docker compose up -d
 
 Vedremo nuovamente nel browse la versione precedente con la scritta `version one`.
 
-Questo ovviamente è stato possibile perche sul nostro host era ancora presente l'immagine precedente, se non utilizziamo
+Questo ovviamente è stato possibile perché sul nostro host era ancora presente l'immagine precedente, se non utilizziamo
 un registro, dobbiamo fare molta attenzione a effettuare periodicamente anche i backup delle immagini. Non diamo per
 scontato che saremo sempre in grado di ricostruirle. Ad esempio l'immagine di partenza, in futuro, potrebbe non essere 
 più disponibile se utilizziamo delle immagini particolari.

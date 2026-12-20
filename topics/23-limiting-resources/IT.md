@@ -128,7 +128,7 @@ In ogni caso per verificare lo spazio di storage occupato da ogni container poss
 docker ps -as
 ```
 
-Che ci mostrerà una ulteriore colonna con la dimensione in uso:
+Che ci mostrerà un'ulteriore colonna con la dimensione in uso:
 
 ```terminaloutput
 CONTAINER ID   IMAGE   [...]   SIZE

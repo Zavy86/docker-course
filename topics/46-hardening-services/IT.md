@@ -66,7 +66,7 @@ uid=0(root) gid=0(root) groups=0(root),10(wheel)
 Come possiamo vedere, in questa immagine, il processo parte come utente root.
 
 Questo non significa che ogni container root possa controllare automaticamente tutto l'host, ma possiamo evitare di dare
-privilegi che non sono necesari al nostro piccolo servizio, rendendo il tutto più sicuro.
+privilegi che non sono necessari al nostro piccolo servizio, rendendo il tutto più sicuro.
 
 ***
 
@@ -186,7 +186,7 @@ Le capability permettono di assegnare a un processo specifici privilegi, il nost
 quindi possiamo rimuoverli tutti. Per altre applicazioni dovremmo verificare e aggiungere solo quelli necessari.
 
 L'opzione `no-new-privileges` invece impedisce al processo di acquisire nuovi privilegi, eseguendo per esempio alcuni
-programmi come `setuid`, rimane comunque necessario usare un utente non root per evitare toltalmente questo problema.
+programmi come `setuid`, rimane comunque necessario usare un utente non root per evitare totalmente questo problema.
 
 Riavviamo nuovamente lo stack con:
 
@@ -244,7 +244,7 @@ Evitiamo opzioni come `privileged`, namespace dell'host, dispositivi e directory
 bisogno concreto. Un mount della home può esporre chiavi e credenziali anche in un container che non viene eseguito come
 utente root.
 
-Il socket Docker merita un'attenzione particolare. Applicazioni come Portainer o simiti che possono comandare un daemon
+Il socket Docker merita un'attenzione particolare. Applicazioni come Portainer o simili che possono comandare un daemon
 con privilegi elevati possono ottenere accessi molto ampi verso l'host. E montare il socket in modalità read-only non
 rende di sola lettura le operazioni dell'API Docker, quindi non è da considerarsi una protezione sufficiente.
 

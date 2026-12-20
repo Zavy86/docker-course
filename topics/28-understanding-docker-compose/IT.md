@@ -94,7 +94,7 @@ Oltre ai servizi possiamo anche descrivere tutto ciò di cui essi potranno aver 
 i componenti che vogliamo. Le sezioni principali sono:
 
 Le **reti** (`networks`) che permettono ai container di comunicare. Ma per iniziare non dobbiamo neppure definirne una,
-infatti Compose crea autonomanente una rete predefinita per ogni progetto e vi collega in automatico tutti i servizi.
+infatti Compose crea autonomamente una rete predefinita per ogni progetto e vi collega in automatico tutti i servizi.
 
 I **volumi** (`volumes`) dove andare a conservare i dati indipendentemente dal container. Pensiamo ad esempio ad un
 database, possiamo sostituire il container mantenendo i dati nel volume che gli abbiamo assegnato, come visto nel
@@ -238,7 +238,7 @@ CONTAINER ID   IMAGE   COMMAND                  CREATED          STATUS         
 16de104b1794   nginx   "/docker-entrypoint.…"   27 seconds ago   Up 27 seconds   0.0.0.0:8080->80/tcp   compose-web-1
 ```
 
-Perche ovviamente Compose non fa altro che gestire i container, le reti e i volumi tramite l'Engine di Docker.
+Perché ovviamente Compose non fa altro che gestire i container, le reti e i volumi tramite l'Engine di Docker.
 
 Se lanciamo nuovamente `up` dalla stessa directory, senza modificare nulla, Compose non applicherà nessuna modifica,
 manterrà infatti il container già avviato senza aggiungere un nuovo server web a ogni esecuzione.

@@ -59,7 +59,7 @@ Mentre i servizi `debug` e `info` appartengono al profilo `debug`.
 Il nome del servizio e quello del profilo coincidono per uno dei servizi, ma sono due cose distinte, il profilo è una
 semplice etichetta che può raggruppare più servizi, non è necessario che ci sia un servizio con lo stesso nome.
 
-Il servizio `debug`, tamite il comando `sleep` rimane in esecuzione per permetterci di lanciare comandi al suo interno.
+Il servizio `debug`, tramite il comando `sleep` rimane in esecuzione per permetterci di lanciare comandi al suo interno.
 
 Mentre il servizio `info` stampa l'architettura vista dal container e termina.
 
@@ -186,7 +186,7 @@ Se tutto è andato a buon fine riceveremo l'HTML della pagina.
 
 ***
 
-In casi più complessi potremmo anche avere la necessita di selezionare più profili contemporaneamente, in quei casi ci
+In casi più complessi potremmo anche avere la necessità di selezionare più profili contemporaneamente, in quei casi ci
 basterà ripetere `--profile` più volte, ad esempio `--profile debug --profile tools` oppure possiamo impostare nella
 shell la variabile di ambiente `COMPOSE_PROFILES=debug,tools` direttamente nella console o nel file `.env`.
 
@@ -238,7 +238,7 @@ services:
   [...]
 ```
 
-Avevamo specificicato la dipendenza, e Compose in questo caso l'ha rispettata!
+Avevamo specificato la dipendenza, e Compose in questo caso l'ha rispettata!
 
 Stoppiamo nuovamente tutto con:
 

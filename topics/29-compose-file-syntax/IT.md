@@ -13,7 +13,7 @@ Ora cerchiamo di capire come leggere quelle righe e come modificarle senza andar
 
 Il formato utilizzato dai file di configurazione di Docker Compose è lo **YAML**. Non è un vero e proprio linguaggio di
 programmazione, non dobbiamo scrivere funzioni o algoritmi, dobbiamo semplicemente organizzare dei parametri in maniera
-strutturata, cosìcché Compose leggerà questi dati per capire come dovrà comportasi.
+strutturata, cosicché Compose leggerà questi dati per capire come dovrà comportarsi.
 
 ***
 
@@ -152,7 +152,7 @@ services:
         published: 8080
 ```
 
-In questo caso il trattino introduce una elemento della lista che viene poi descritto da due proprietà: `target` che è 
+In questo caso il trattino introduce un elemento della lista che viene poi descritto da due proprietà: `target` che è 
 la porta del container e `published` che è la porta del nostro host. Le due chiavi come vedete sono allineate perché
 appartengono allo stesso elemento.
 

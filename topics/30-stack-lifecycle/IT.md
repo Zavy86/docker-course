@@ -297,7 +297,7 @@ principale del container deve gestirlo correttamente, e un eventuale script di a
 > - always
 > - unless-stopped
 
-Finora siamo stati noi a decidere manualmente quando riavviare il servizio, tuttavia quando un applicazione è messa in
+Finora siamo stati noi a decidere manualmente quando riavviare il servizio, tuttavia quando un'applicazione è messa in
 produzione, potrebbe interrompersi a causa di un crash, un bug o altri problemi.
 
 In questi casi, se vogliamo che il container torni in esecuzione senza intervento umano, possiamo affidare a Compose una

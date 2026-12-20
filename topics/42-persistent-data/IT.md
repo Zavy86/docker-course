@@ -160,7 +160,7 @@ docker inspect --format '{{json .Mounts}}' "$(docker compose ps -q app)" | jq
 Oppure potete lanciare i due comandi separati, il secondo come già visto nella prima parte del corso serve a ottenere 
 l'ID del container, che verrà poi passato come parametro al primo comando.
 
-In ogni caso il risultato sarà un frammento di codice JSON con al suo interno il nome del volume, il suo persorso sul
+In ogni caso il risultato sarà un frammento di codice JSON con al suo interno il nome del volume, il suo percorso sul
 disco, la directory di destinazione all'interno del container, il driver e la modalità di accesso.
 
 ***
@@ -324,7 +324,7 @@ cat: can't open '/scratch/test.txt': No such file or directory
 
 ***
 
-Un ultima considerazione va fatta sugli **anonymous volumes**, ovvero quei volumi indicati nelle immagini Docker o nel 
+Un'ultima considerazione va fatta sugli **anonymous volumes**, ovvero quei volumi indicati nelle immagini Docker o nel 
 file compose a cui non abbiamo assegnato un nome esplicito.
 
 Possiamo ad esempio chiederne uno indicando anche solo la destinazione nel container, per esempio aggiungendo questa
@@ -368,7 +368,7 @@ docker inspect --format '{{range .Mounts}}{{if eq .Destination "/cache"}}{{json 
 Diversamente da un `tmpfs`, i dati di un volume anonimo non vengono eliminati semplicemente arrestando il container.
 
 Se Compose ricrea un container esistente con `up`, normalmente riutilizza i suoi volumi anonimi. Qualora non volessimo
-questo comportamento doveremo specificare l'opzione `--renew-anon-volumes` per crearne di nuovi.
+questo comportamento dovremo specificare l'opzione `--renew-anon-volumes` per crearne di nuovi.
 
 Con `down`, invece, i container vengono rimossi e i volumi anonimi rimangono su disco, ma un successivo `up` non li
 ricollega automaticamente, perché non avendo un nome stabile nella configurazione Compose non è in grado di farlo.

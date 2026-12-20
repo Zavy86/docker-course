@@ -32,9 +32,9 @@ Ogni container può poi ovviamente avere le sue personali regole di routing, fir
 ---
 
 Se scegliamo di utilizzare il driver di rete `null`, al container non verrà assegnata nessuna interfaccia di rete
-virtuale, disporra solamente dell'interfaccia di loopback.
+virtuale, disporrà solamente dell'interfaccia di loopback.
 
-Il container non potra né inviare né ricevere traffico di rete.
+Il container non potrà né inviare né ricevere traffico di rete.
 
 È spesso utilizzata in contesti di test o per isolare dei container dall'ambiente host.
 

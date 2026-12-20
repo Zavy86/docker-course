@@ -147,7 +147,7 @@ Executing busybox-1.37.0-r18.trigger
 OK: 8 MiB in 17 packages
 ```
 
-Una volta terminata l'installazione, riproviamo a lanciare il comando precedente e questa volta vederemo comparire una
+Una volta terminata l'installazione, riproviamo a lanciare il comando precedente e questa volta vedremo comparire una
 bellissima frase in formato ASCII:
 
 ```terminaloutput
@@ -291,14 +291,14 @@ per ricreare l'ambiente da zero su una nuova macchina senza ricorrere a document
 > - work on a project
 > - repeat
 
-Lo sviluppo con Docker, si trasforma in un ciclo molto più semplice: creiamo un immagine con all'interno tutte le
+Lo sviluppo con Docker, si trasforma in un ciclo molto più semplice: creiamo un'immagine con all'interno tutte le
 dipendenze e le configurazioni dell'ambiente necessari al progetto, avviamo un container da questa immagine e
 proseguiamo con il progetto.
 
 Quando dovremo tornare sul progetto, ed eventualmente modificarne la configurazione, creiamo una nuova immagine e
 avviamo un nuovo container da questa nuova immagine.
 
-Committiamo l'immagine nel repository del progetto cosicché chiunque vorra lavorarci sopra avra sempre a disposizione la 
+Committiamo l'immagine nel repository del progetto cosicché chiunque vorrà lavorarci sopra avrà sempre a disposizione la 
 stessa e identica nostra configurazione, documentata e completamente riproducibile...
 
 Nei prossimi capitoli vedremo come creare un'immagine personalizzata di Alpine con all'interno l'utility Figlet. 

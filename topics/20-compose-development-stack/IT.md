@@ -19,7 +19,7 @@ complicato gestire la compilazione e il lancio di svariati container, gestirne l
 solo replicare eventuali parametri di lancio e variabili di ambiente.
 
 La soluzione a questi "problemi" è offerta da **Docker Compose**, uno strumento che permette di definire e gestire 
-applicazioni e configurazioni tramite un unica configurazione per tutto lo stack.
+applicazioni e configurazioni tramite un'unica configurazione per tutto lo stack.
 
 Vediamolo quindi in azione su uno stack di sviluppo locale per un'applicazione **Node.js** con database **Postgres**.
 
@@ -40,7 +40,7 @@ cd docker-course/source/subscriptions
 In cui è presente il nostro progetto di web application Node/Postgres chiamato **subscriptions** comprensivo del file di
 configurazione di Docker Compose.
 
-Diamo un occhiata in giro:
+Diamo un'occhiata in giro:
 
 ```shell
 tree

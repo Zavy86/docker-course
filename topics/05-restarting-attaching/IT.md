@@ -126,7 +126,7 @@ docker attach 76b
 Come potrete notare siamo nuovamente nella shell del container. 
 
 Tuttavia a volte potrebbe capitare di non visualizzare nulla quando ci colleghiamo a un container, questo succede se ad
-accoglierci c'è un programma che funziona in modalità REPL (Read-Eval-Print-Loop) perche essendo il collegamento un atto 
+accoglierci c'è un programma che funziona in modalità REPL (Read-Eval-Print-Loop) perché essendo il collegamento un atto 
 che non invia comandi, il sistema potrebbe non sapere di doverci rinviare nulla. In questi casi ci basterà inviare il 
 comando `^L` o `Enter` per ripristinare il prompt.
 

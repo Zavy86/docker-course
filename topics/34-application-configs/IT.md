@@ -173,7 +173,7 @@ Io solitamente se l'applicazione accetta una semplice variabile, come un livello
 solitamente opto per gli `environments`, se l'applicazione legge un file strutturato, `configs` rende esplicito che 
 stiamo fornendo configurazione e ci permette di scrivere un file di configurazione più comodamente.
 
-Nel caso invece in cui voglio condividere una intera directory di sorgenti o altri file dell'host utilizzo il bind mount
+Nel caso invece in cui voglio condividere un'intera directory di sorgenti o altri file dell'host utilizzo il bind mount
 che mi permette in un colpo solo di condividere il tutto e mantenerli sincronizzati in entrambe le direzioni.
 
 Nel nostro esempio potremmo infatti ottenere un risultato simile con un volume:

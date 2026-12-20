@@ -9,7 +9,7 @@
 > - inconsistent environments
 > - it works on my machine!
 
-Sfruttare i container nel proprio ambiente di sviluppo locale è un ottima soluzione per risolvere alcuni dei principali
+Sfruttare i container nel proprio ambiente di sviluppo locale è un'ottima soluzione per risolvere alcuni dei principali
 problemi dei più classici workflow di sviluppo, come la gestione delle dipendenze e la coerenza tra ambienti di sviluppo 
 dei vari collaboratori. Come abbiamo già detto per risolvere una volta per tutte il _"It works on my machine!"_.
 
@@ -32,7 +32,7 @@ cd docker-course/source/namer
 
 In cui è presente il nostro progetto di web application Node chiamato **namer** comprensivo di Dockerfile.
 
-Diamo un occhiata in giro:
+Diamo un'occhiata in giro:
 
 ```shell
 tree

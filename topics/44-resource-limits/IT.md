@@ -51,7 +51,7 @@ In questo esempio, tramite la solita BusyBox, avvieremo un container che rimarr�
 perché non svolge un lavoro attivo. Le opzioni impostate definiscono invece i limiti che dovrà rispettare anche quando
 eseguiremo altri processi al suo interno.
 
-Come già visto in un capitolo precedeente `init` aggiunge un piccolo processo che inoltra i segnali e raccoglie i 
+Come già visto in un capitolo precedente `init` aggiunge un piccolo processo che inoltra i segnali e raccoglie i 
 processi figli terminati.
 
 L'opzione `cpus` assegna un tetto equivalente a metà del tempo di una CPU, non seleziona metà dei core e non garantisce
@@ -257,7 +257,7 @@ docker compose down
  ✔ Network resources_default Removed                                                                                0.1s
 ```
 
-Un ultima considerazione da fare è che su Docker Desktop, sia su Windows che su MacOS, i container Linux condividono le
+Un'ultima considerazione da fare è che su Docker Desktop, sia su Windows che su MacOS, i container Linux condividono le
 risorse della VM, non della macchina. Un computer con molta RAM potrebbe comunque aver assegnato a Docker un budget
 inferiore al suo massimale, verifichiamo sempre anche questi valori prima di assegnare dei limiti.
 

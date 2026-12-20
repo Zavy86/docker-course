@@ -94,7 +94,7 @@ esempio aggiungendo l'opzione `--filter` al comando:
 docker ps -a --filter label=owner
 ```
 
-Ci mostrerà tutti i container che hanno un etichetta `owner` con qualsiasi valore:
+Ci mostrerà tutti i container che hanno un'etichetta `owner` con qualsiasi valore:
 
 ```terminaloutput
 CONTAINER ID   IMAGE           [...]

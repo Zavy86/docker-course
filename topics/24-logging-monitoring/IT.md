@@ -38,7 +38,7 @@ Come dovremmo comportarci quindi con quelle applicazioni che possono solamente g
 Una soluzione potrebbe essere quella di utilizzare un volume montato nella directory in cui i logs vengono scritti in
 maniera predefinita dall'applicazione e potremmo lanciare quindi un secondo container che condivida lo stesso volume con
 un'applicazione come `filebeat` che si occupi di raccogliere i log e di inviarli a un server di logs centralizzato.
-Un'altra potrebbe essere quella di usare un volume mappato in una directory locale cosi da poterci accedere direttamente
+Un'altra potrebbe essere quella di usare un volume mappato in una directory locale così da poterci accedere direttamente
 dall'host.
 
 ---
